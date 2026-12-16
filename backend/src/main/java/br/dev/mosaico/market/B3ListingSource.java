@@ -1,5 +1,6 @@
 package br.dev.mosaico.market;
 
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
@@ -25,6 +26,7 @@ class B3ListingSource implements ListingSource {
 	private static final Logger log = LoggerFactory.getLogger(B3ListingSource.class);
 	static final int PAGE = 120;
 	private static final Duration PAUSE = Duration.ofMillis(300);
+	private static final int TRIES = 3;
 	private static final String JSON = "application/json";
 
 	private final WebClient web;
@@ -126,12 +128,25 @@ class B3ListingSource implements ListingSource {
 	private void pages(String base, String bodyTemplate, java.util.function.Consumer<JsonNode> each) {
 		int total = 1;
 		for (int page = 1; page <= total && page <= 100; page++) {
-			JsonNode body = web.json(base + b64(String.format(bodyTemplate, page, PAGE)), JSON, Duration.ofSeconds(30))
+			JsonNode body = listPage(base + b64(String.format(bodyTemplate, page, PAGE)))
 					.orElseThrow(() -> new IllegalStateException("B3 list not found: " + base));
 			Integer pages = body.path("page").path("totalPages").isNumber() ? body.path("page").path("totalPages").asInt() : null;
 			total = pages == null ? page : pages;
 			for (JsonNode r : body.path("results")) each.accept(r);
 			if (page < total) WebClient.pause(PAUSE);
+		}
+	}
+
+	/** O site da B3 tem horas lentas: uma página que não responde ganha mais duas chances antes de a carga desistir. */
+	private Optional<JsonNode> listPage(String url) {
+		for (int attempt = 1; ; attempt++) {
+			try {
+				return web.json(url, JSON, Duration.ofSeconds(60));
+			} catch (UncheckedIOException e) {
+				if (attempt == TRIES) throw e;
+				log.info("B3 list attempt {} failed, trying again: {}", attempt, e.getMessage());
+				WebClient.pause(PAUSE.multipliedBy(10L * attempt));
+			}
 		}
 	}
 

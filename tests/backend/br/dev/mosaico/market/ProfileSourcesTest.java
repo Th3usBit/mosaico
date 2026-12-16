@@ -264,4 +264,18 @@ class ProfileSourcesTest {
 		assertEquals("Amazon.com Inc", Names.display("AMAZON.COM. INC"));
 		assertEquals("XP Inc.", Names.display("XP INC."));
 	}
+
+	@Test
+	void aSlowB3PageIsTriedAgainBeforeGivingUp() {
+		int[] calls = {0};
+		WebClient flaky = new WebClient("teste") {
+			@Override
+			java.util.Optional<JsonNode> json(String url, String accept, java.time.Duration timeout) {
+				if (++calls[0] == 1) throw new java.io.UncheckedIOException(new java.io.IOException("request timed out"));
+				return java.util.Optional.of(read("{'page':{'totalPages':1},'results':[{'acronym':'ABCD','fundName':'FUNDO ABCD'}]}"));
+			}
+		};
+		assertEquals(Map.of("ABCD", "FUNDO ABCD"), new B3ListingSource(flaky, "c/", "f/").funds("ETF"));
+		assertEquals(2, calls[0]);
+	}
 }
