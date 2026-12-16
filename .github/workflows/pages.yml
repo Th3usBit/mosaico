@@ -2,7 +2,7 @@
 # arquivos (data/market.json, data/profile/*.json, logos/*.svg) e termina.
 #
 # Duas cargas:
-#   * completa ("all"): mercado, logos e o "Sobre" de cada ativo. Uma vez por dia, antes do pregão, e a cada push.
+#   * completa ("all"): mercado, logos e o "Sobre" de cada ativo. Em dia útil, antes do pregão e à noite, e a cada push.
 #   * do pregão ("market"): só os preços. Logos, perfis e o histórico da B3 voltam do cache da carga completa.
 #
 # O repositório não guarda dados: tudo é gerado aqui e vai direto para o artefato do Pages. Se o mercado não
@@ -21,6 +21,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 10 * * 1-5"      # 07:17 em Brasília: carga completa do dia
+    - cron: "17 23 * * 1-5"      # 20:17 em Brasília: outra chance, se a da manhã chegar atrasada
     - cron: "47 13-20 * * 1-5"   # de hora em hora no pregão: reserva da carga dos preços
   workflow_dispatch:
     inputs:
@@ -42,7 +43,7 @@ concurrency:
 jobs:
   construir:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       PARTE: ${{ github.event_name == 'workflow_dispatch' && inputs.parte || (github.event_name == 'schedule' && github.event.schedule == '47 13-20 * * 1-5' && 'market') || 'all' }}
       MOSAICO_HISTORY_CACHE: ${{ github.workspace }}/.cache/historico
@@ -53,7 +54,22 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          cache: maven
+
+      # O GitHub já entregou a carga das 07:17 às 16:57. Ela é longa e seguraria os preços: no pregão, vira só preços.
+      - name: Carga completa atrasada não ocupa o pregão
+        if: github.event_name == 'schedule' && env.PARTE == 'all'
+        run: |
+          agora=$((10#$(TZ=America/Sao_Paulo date +%H%M)))
+          if [ "$agora" -ge 930 ] && [ "$agora" -lt 1815 ]; then echo "PARTE=market" >> "$GITHUB_ENV"; fi
+
+      # Uma cópia por tipo de carga: a completa também roda os testes, que usam outras peças.
+      # Com uma só, ficava guardada a primeira, incompleta, e o resto era baixado toda vez (e às vezes recusado).
+      - name: Peças do Maven guardadas
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-pecas-${{ env.PARTE }}-${{ hashFiles('backend/pom.xml') }}
+          restore-keys: maven-pecas-
 
       - name: Maven guardado
         uses: actions/cache@v4
@@ -75,12 +91,12 @@ jobs:
       - name: Testes (só na carga completa)
         if: env.PARTE == 'all'
         run: |
-          bash backend/mvnw -B -q -f backend/pom.xml test
+          bash .github/maven.sh test
           npm run test:unit
 
       - name: Compilar o exportador e a tela
         run: |
-          bash backend/mvnw -B -q -f backend/pom.xml package -DskipTests
+          bash .github/maven.sh package -DskipTests
           npm run build
 
       # Depois do build: o Vite limpa a pasta dist.

@@ -41,7 +41,7 @@ a cada 15 min no pregão (só preços):                   arquivos de dados do m
 - **O mapa abre primeiro.** A tela baixa `data/map.json`, só com os ativos que entram no mapa, e depois o arquivo completo, usado na busca, na tabela e no resumo do dia. Em 4G lento, é o que faz o mapa aparecer antes.
 - **Os preços podem ter até 15 minutos de atraso** (a lista pública da brapi), e o site avisa isso durante o pregão. Depois das 18:15 eles são finais, e o aviso some.
 
-O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`.
+O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`. A carga completa leva uns 20 minutos: se o GitHub a entregar atrasada, com o pregão aberto, ela vira só preços, e a da noite (20:17) refaz o resto.
 
 ## Quais ativos aparecem no mapa
 
