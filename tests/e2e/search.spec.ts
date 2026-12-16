@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { openApp, tiles, searchBox, setLang } from './helpers';
 
-interface A { ticker: string; name: string; change: number; turnover: number; category: string }
+interface A { ticker: string; name: string; aka?: string; change: number; turnover: number; category: string }
 const options = (page: Page) => page.getByRole('listbox').getByRole('option');
 const apiAssets = async (page: Page): Promise<A[]> => (await (await page.request.get('/data/market.json')).json()).assets;
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -117,16 +117,16 @@ test.describe('search: matching and ranking', () => {
     await expect(options(page).first().locator('.t')).toHaveText('PETR4');
   });
 
-  test('every result really contains the query in its ticker or name', async ({ page }) => {
+  test('every result really contains the query in its ticker, name or popular name', async ({ page }) => {
     const all = await apiAssets(page);
     await openApp(page);
     for (const q of ['bb', 'sa', 'cia', 'fundo', 'ib', 'unibanco', 'a3']) {
       await searchBox(page).fill(q);
       for (const t of await tickersShown(page)) {
         const a = all.find((x) => x.ticker === t)!;
-        expect(fold(`${a.ticker} ${a.name}`), `${q} -> ${t}`).toContain(q);
+        expect(fold(`${a.ticker} ${a.name} ${a.aka ?? ''}`), `${q} -> ${t}`).toContain(q);
       }
-      const total = all.filter((a) => fold(`${a.ticker} ${a.name}`).includes(q)).length;
+      const total = all.filter((a) => fold(`${a.ticker} ${a.name} ${a.aka ?? ''}`).includes(q)).length;
       const status = await page.locator('.search [role="status"]').innerText();
       expect(Number(status.replace(/\D/g, '')), `count for ${q}`).toBe(total);
     }
