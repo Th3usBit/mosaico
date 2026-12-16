@@ -385,6 +385,10 @@
     "pt": "Empresa canadense de urânio com sede em Saskatoon, a maior do ramo com ações em bolsa.",
     "es": "Empresa canadiense de uranio con sede en Saskatoon, la mayor del sector que cotiza en bolsa."
   },
+  "C1CO": {
+    "pt": "Distribuidora americana de medicamentos e produtos de saúde, antes chamada AmerisourceBergen, com sede em Conshohocken, Pensilvânia.",
+    "es": "Distribuidora estadounidense de medicamentos y productos de salud, antes llamada AmerisourceBergen, con sede en Conshohocken, Pensilvania."
+  },
   "C1DN": {
     "es": "Multinacional estadounidense con sede en San José, California, que desarrolla programas usados para diseñar chips y sistemas electrónicos."
   },
@@ -1146,6 +1150,10 @@
     "pt": "Empresa americana de infraestrutura de energia, dona de dutos e terminais de petróleo e gás.",
     "es": "Empresa estadounidense de infraestructura energética, dueña de ductos y terminales de petróleo y gas."
   },
+  "L1AM": {
+    "pt": "Empresa americana de publicidade ao ar livre, com outdoors e painéis nos Estados Unidos e no Canadá. Foi fundada em 1902 e tem sede em Baton Rouge, Louisiana.",
+    "es": "Empresa estadounidense de publicidad exterior, con vallas y paneles en Estados Unidos y Canadá. Fue fundada en 1902 y tiene su sede en Baton Rouge, Luisiana."
+  },
   "L1DO": {
     "pt": "Empresa americana de defesa, aviação, tecnologia da informação e pesquisa biomédica, com sede em Reston, Virgínia.",
     "es": "Empresa estadounidense de defensa, aviación, tecnología de la información e investigación biomédica, con sede en Reston, Virginia."
@@ -1338,6 +1346,9 @@
   "MKLC": {
     "pt": "Grupo americano de empresas com sede em Richmond, Virgínia, fundado em 1930 como seguradora.",
     "es": "Grupo estadounidense de empresas con sede en Richmond, Virginia, fundado en 1930 como aseguradora."
+  },
+  "MNDL": {
+    "es": "Grupo industrial brasileño formado por la unión de Eberle, fundada en 1896, y Zivi, de 1931. Produce tijeras, pinzas y otros artículos de belleza, además de botones y remaches para ropa."
   },
   "MNPR": {
     "en": "Brazilian company that raises, processes and sells poultry and meat products and holds stakes in other businesses.",
