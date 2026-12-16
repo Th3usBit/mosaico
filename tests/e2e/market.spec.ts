@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { openApp, tiles, searchBox } from './helpers';
+import { openApp, openAppAt, tiles, searchBox } from './helpers';
 
 test.describe('first load', () => {
   test('shows the map, the summary and the trust notes', async ({ page }) => {
-    await openApp(page);
+    await openAppAt(page);
     await expect(page).toHaveTitle(/Mosaico/);
     await expect(page.getByRole('group', { name: /Mapa com \d+ ativos/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Resumo do dia' })).toBeVisible();
     const source = page.locator('.side .source');
-    await expect(source).toContainText('Atualizado às');
-    await expect(source).toContainText('atraso de até 15 minutos');
+    await expect(source).toContainText('Atualizado às 12:37 (Brasília)');
+    await expect(source).toContainText('Cotações da brapi, com até 15 min de atraso');
     await expect(source).not.toContainText('recomendação de investimento');
     expect(await tiles(page).count()).toBeGreaterThan(40);
   });

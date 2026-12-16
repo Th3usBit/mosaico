@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openApp } from './helpers';
+import { openApp, openAppAt } from './helpers';
 
 test.describe('loading, error and stale states', () => {
   test('shows a clear error with a retry that recovers', async ({ page }) => {
@@ -23,6 +23,21 @@ test.describe('loading, error and stale states', () => {
     });
     await openApp(page);
     await expect(page.locator('.side .source')).toContainText('Atualizado em 11/12 às 18:07 (Brasília)');
+  });
+
+  test('after the close the prices are final, and the update note is gone', async ({ page }) => {
+    await openAppAt(page, '2026-12-18T18:37:00-03:00', '2026-12-20T15:00:00-03:00'); // fechamento de sexta, visto no domingo
+    await expect(page.locator('.side .source')).toHaveCount(0);
+    await expect(page.locator('.top .hours')).toContainText('Pregão fechado');
+  });
+
+  test('says whether the market is open, and switches by itself at the close', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-18T17:54:00-03:00') }); // sexta-feira
+    await openApp(page);
+    const hours = page.locator('.top .hours');
+    await expect(hours).toHaveText('Pregão aberto - fecha às 17:55 (Brasília)');
+    await page.clock.runFor(90_000);
+    await expect(hours).toHaveText('Pregão fechado - abre segunda às 10:00 (Brasília)');
   });
 
   test('keeps the old data and says so when a refresh fails', async ({ page }) => {

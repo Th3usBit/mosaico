@@ -13,8 +13,10 @@ import { Summary } from './components/Summary';
 import { PanelBoundary } from './components/PanelBoundary';
 import { Detail } from './components/Detail';
 import { AssetTable } from './components/AssetTable';
+import { MarketHours } from './components/MarketHours';
 import { parseUrlState, toSearch } from './lib/urlState';
 import { sameB3Day } from './lib/format';
+import { pricesAreFinal } from './lib/b3Hours';
 
 const PALETTE_KEY = 'mosaico.palette';
 const THEME_KEY = 'mosaico.theme';
@@ -155,6 +157,17 @@ export function App() {
     open(ticker);
   }, [all, category, open]);
 
+  /** De quando são os preços. Com o pregão encerrado eles são finais: não há o que avisar, e a linha some. */
+  const sourceNote = (() => {
+    if (market.status !== 'ready') return null;
+    const at = market.data.updatedAt;
+    const when = { time: fmt.clock(at), date: fmt.day(at) };
+    const today = sameB3Day(at);
+    if (market.stale) return t(today ? 'status.stale' : 'status.staleOn', when);
+    if (pricesAreFinal(new Date(at))) return null;
+    return `${t(today ? 'status.updated' : 'status.updatedOn', when)} · ${t('status.delay')}`;
+  })();
+
   const changeLang = (lang: Lang) => { void i18n.changeLanguage(lang); saveLang(lang); };
 
   return (
@@ -169,6 +182,7 @@ export function App() {
         {market.status !== 'error' && (
           <Search assets={all} query={query} onQuery={setQuery} onPick={pick} inputRef={searchRef} />
         )}
+        <MarketHours />
         <div className="prefs">
           <label className="field">
             <span className="sr">{t('header.palette')}</span>
@@ -259,16 +273,7 @@ export function App() {
                       liquidTotal={all.filter((x) => x.liquid && x.category === selectedAsset.category).length} />
                   : <Summary assets={filtered} onSelect={pick} />}
               </PanelBoundary>
-              <p className={market.stale ? 'source stale' : 'source'}>
-                {(() => {
-                  // Fora do pregão (fim de semana, feriado) os dados são de outro dia: a data aparece junto.
-                  const at = market.data.updatedAt;
-                  const when = { time: fmt.clock(at), date: fmt.day(at) };
-                  const today = sameB3Day(at);
-                  if (market.stale) return t(today ? 'status.stale' : 'status.staleOn', when);
-                  return `${t('status.delay')} · ${t(today ? 'status.updated' : 'status.updatedOn', when)}`;
-                })()}
-              </p></>}
+              {sourceNote && <p className={market.stale ? 'source stale' : 'source'}>{sourceNote}</p>}</>}
             </aside>
           </>
         )}

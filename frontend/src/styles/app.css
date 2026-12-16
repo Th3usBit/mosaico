@@ -35,18 +35,21 @@ button { cursor: pointer; }
   padding: 6px 8px; min-height: 34px;
 }
 
+/* Pregão aberto ou fechado, numa linha só: ponto cheio quando aberto, vazado quando fechado */
+.hours { flex: none; margin: 0 auto; white-space: nowrap; font-size: 13.5px; line-height: 1.4; color: var(--chrome-muted); }
+.hours strong { font-weight: 600; color: var(--chrome-ink); }
+.hours::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; border: 2px solid var(--chrome-muted); }
+.hours.open::before { border-color: var(--up); background: var(--up); }
+.hours + .prefs { margin-left: 0; } /* só o horário tem margem automática: fica no meio do espaço livre */
+
 /* Busca */
 .search { position: relative; flex: 0 1 380px; min-width: 200px; }
 .search input {
-  width: 100%; min-height: 36px; padding: 6px 30px 6px 32px; border-radius: var(--radius);
+  width: 100%; min-height: 36px; padding: 6px 12px 6px 32px; border-radius: var(--radius);
   background: var(--chrome-field); border: 1px solid var(--chrome-line); color: var(--chrome-ink);
 }
 .search input::placeholder { color: var(--chrome-muted); }
 .search .mag { position: absolute; left: 10px; top: 10px; color: var(--chrome-muted); pointer-events: none; }
-.search kbd {
-  position: absolute; right: 8px; top: 7px; font: 600 12px 'IBM Plex Sans Condensed', sans-serif;
-  padding: 2px 6px; border: 1px solid var(--chrome-line); border-radius: 4px; color: var(--chrome-muted);
-}
 .results {
   position: absolute; z-index: 15; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
@@ -57,6 +60,14 @@ button { cursor: pointer; }
 .results .t { font: 700 15px 'IBM Plex Sans Condensed', sans-serif; }
 .results .n { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .results .none { display: block; color: var(--ink-2); cursor: default; }
+
+/* Janela estreita: o horário continua inteiro numa linha; o fuso sai (está no pé do painel) e a busca e as cores encolhem. */
+@media (min-width: 901px) and (max-width: 1280px) { .hours .zone { display: none; } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .top { gap: 12px; }
+  .search { min-width: 140px; }
+  .prefs select { width: 120px; text-overflow: ellipsis; }
+}
 
 /* Barra de ferramentas */
 .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -194,6 +205,7 @@ td a { color: var(--ink); }
 
 @media (max-width: 900px) {
   .top { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+  .hours { flex: 1 1 100%; margin: 0; font-size: 13px; } /* linha própria, logo abaixo do logo */
   .prefs { margin-left: 0; width: 100%; }
   .prefs .field { flex: 1; min-width: 0; }
   .prefs select { width: 100%; text-overflow: ellipsis; }
@@ -301,6 +313,8 @@ td a { color: var(--ink); }
   .side .detail .about { grid-column: 2; grid-row: 3 / span 3; }
   .side .detail .cta { position: static; box-shadow: none; }
 }
+@media (max-width: 380px) { .hours .zone { display: none; } }
+@media (max-width: 400px) { .hours:lang(es) .zone { display: none; } } /* a frase em espanhol é a mais comprida */
 /* Tabela no celular: código com o nome embaixo, preço e variação à vista. As outras colunas vêm ao deslizar, com o código preso. */
 @media (max-width: 640px) {
   .table-wrap { padding: 0 0 20px; }

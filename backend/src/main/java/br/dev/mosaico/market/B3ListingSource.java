@@ -88,26 +88,17 @@ class B3ListingSource implements ListingSource {
 
 	static CompanyDetail detailOf(JsonNode d) {
 		String activity = blankToNull(d.path("activity").asString(""));
-		if (activity != null) activity = cleanActivity(activity);
+		if (activity != null) activity = B3Text.activity(activity);
 		String industry = blankToNull(d.path("industryClassification").asString(""));
 		if (industry != null && industry.startsWith("Não Classificad")) industry = null;
+		if (industry != null) industry = B3Text.industry(industry);
 		String listing = blankToNull(d.path("market").asString(""));
 		if (listing != null && listing.contains("BDR")) listing = null;
+		if (listing != null) listing = B3Text.listing(listing);
 		String site = blankToNull(d.path("website").asString(""));
 		if (site != null && !site.startsWith("http")) site = "https://" + site.replaceFirst("^/+", "");
 		if (site != null && !site.startsWith("https://")) site = null;
 		return new CompanyDetail(activity, industry, listing, site);
-	}
-
-	/**
-	 * A B3 troca as vírgulas da atividade por pontos ("Projeto. desenvolvimento. fabricação"):
-	 * ponto seguido de palavra minúscula volta a ser vírgula, e o texto termina com ponto.
-	 */
-	static String cleanActivity(String s) {
-		String t = s.strip().replaceAll("\\s+", " ").replaceAll("\\.\\s+(?=\\p{javaLowerCase})", ", ");
-		t = t.replaceAll("\\s*;\\s*", "; ");
-		if (!t.isEmpty()) t = Character.toUpperCase(t.charAt(0)) + t.substring(1);
-		return t.endsWith(".") ? t : t + ".";
 	}
 
 	@Override

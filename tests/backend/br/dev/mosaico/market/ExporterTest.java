@@ -37,7 +37,7 @@ class ExporterTest {
 	private Exporter exporter(Path dir, String parts, AssetSource source, LogoSource logos) {
 		var liquidity = new LiquidityService(Map::of, e -> { });
 		return new Exporter(new MarketService(source, Clock.systemUTC(), liquidity), liquidity,
-				new LogoService(logos, Clock.systemUTC()), null, json, dir.toString(), parts);
+				new LogoService(logos, Clock.systemUTC()), null, json, dir.toString(), parts, "");
 	}
 
 	@Test
@@ -115,8 +115,55 @@ class ExporterTest {
 		};
 		var liquidity = new LiquidityService(Map::of, e -> { });
 		new Exporter(new MarketService(ExporterTest::market, Clock.systemUTC(), liquidity), liquidity,
-				new LogoService(t -> Optional.empty(), Clock.systemUTC()), profiles, json, dir.toString(), "all").run(null);
+				new LogoService(t -> Optional.empty(), Clock.systemUTC()), profiles, json, dir.toString(), "all", "").run(null);
 		assertEquals("<svg>antigo</svg>", Files.readString(dir.resolve("logos/AAAA3.svg")));
+	}
+
+	@Test
+	void aPoorerProfileDoesNotReplaceTheOneAlreadySavedWhenASourceFails(@TempDir Path dir) throws Exception {
+		Files.createDirectories(dir.resolve("data/profile"));
+		String good = json.writeValueAsString(new ProfileService.Profile("AAAA3", "company", "wikipedia", "pt", "Texto de ontem.", "https://x", Facts.empty()));
+		for (String t : List.of("AAAA3", "CCCC3")) Files.writeString(dir.resolve("data/profile/" + t + ".pt.json"), good);
+		String report = dir.resolve("cobertura.md").toString();
+		var profiles = new ProfileService(null, null, null, null, Clock.systemUTC()) {
+			@Override
+			public void reload() {
+			}
+
+			@Override
+			public boolean complete() {
+				return true;
+			}
+
+			@Override
+			public boolean lookupFailed(String ticker) {
+				return ticker.equals("AAAA3") || ticker.equals("BBBB3");
+			}
+
+			@Override
+			public Optional<Profile> profileOf(String ticker, String lang) {
+				return Optional.of(new Profile(ticker, "company", "b3", null, null, "https://x", Facts.empty()));
+			}
+
+			@Override
+			public void prepare(List<Asset> assets) {
+			}
+
+			@Override
+			public String akaOf(Asset a, String shownName) {
+				return null;
+			}
+		};
+		var liquidity = new LiquidityService(Map::of, e -> { });
+		new Exporter(new MarketService(ExporterTest::market, Clock.systemUTC(), liquidity), liquidity,
+				new LogoService(t -> Optional.empty(), Clock.systemUTC()), profiles, json, dir.toString(), "all", report).run(null);
+		assertEquals(good, Files.readString(dir.resolve("data/profile/AAAA3.pt.json")), "a fonte falhou: fica o texto de ontem");
+		assertNotEquals(good, Files.readString(dir.resolve("data/profile/CCCC3.pt.json")), "nada falhou: vale o novo");
+		assertTrue(Files.exists(dir.resolve("data/profile/BBBB3.pt.json")), "sem nada gravado, o perfil simples é melhor que nenhum");
+		String coverage = Files.readString(Path.of(report));
+		assertTrue(coverage.startsWith("Ações: 1 de 63 com descrição\n"), coverage);
+		assertTrue(coverage.contains("sem descrição (62):** "), coverage);
+		assertTrue(coverage.contains("CCCC3") && !coverage.contains("AAAA3"), "lista só quem falta");
 	}
 
 	@Test

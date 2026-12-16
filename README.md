@@ -19,7 +19,7 @@ O mapa do mercado da B3: ações, FIIs, ETFs e BDRs numa tela só. O tamanho de 
 | **Ativo** | Preço, variação, quanto foi negociado, valor de mercado e posição no ranking do tipo. Embaixo, o **Sobre**: um resumo da empresa ou do fundo, com a ficha e a fonte. |
 | **Tabela e busca** | Os mesmos dados, ordenáveis e navegáveis pelo teclado. A busca acha por código, nome ou nome popular ("Google" acha a Alphabet), sem se importar com acento (atalho `/`). |
 
-Em português, inglês e espanhol. O horário é sempre o de Brasília, com o fuso escrito, e a data aparece quando os dados não são de hoje (fim de semana, feriado).
+Em português, inglês e espanhol. O horário é sempre o de Brasília, com o fuso escrito. A tela também diz se o pregão está aberto e a que horas fecha ou abre, já contando os feriados da B3 e o horário de verão dos Estados Unidos, que muda o fechamento.
 Tem paleta para daltonismo (azul e laranja), tema claro e escuro (no botão do topo) e movimento reduzido para quem pede.
 
 ## Como fica no ar sem servidor
@@ -39,13 +39,13 @@ a cada 15 min no pregão (só preços):                   arquivos de dados do m
 - **O repositório não guarda dados.** Tudo é gerado a cada execução e vai direto para o Pages.
 - **Se o mercado não carregar, a publicação para e o site anterior continua no ar.** A tela mostra a hora dos dados e avisa quando não conseguiu atualizar.
 - **O mapa abre primeiro.** A tela baixa `data/map.json`, só com os ativos que entram no mapa, e depois o arquivo completo, usado na busca, na tabela e no resumo do dia. Em 4G lento, é o que faz o mapa aparecer antes.
-- **Os preços podem ter até 15 minutos de atraso** (a lista pública da brapi), e o site avisa isso.
+- **Os preços podem ter até 15 minutos de atraso** (a lista pública da brapi), e o site avisa isso durante o pregão. Depois das 18:15 eles são finais, e o aviso some.
 
-O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`.
+O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`. A carga completa leva uns 20 minutos: se o GitHub a entregar atrasada, com o pregão aberto, ela vira só preços, e a da noite (20:17) refaz o resto.
 
 ## Quais ativos aparecem no mapa
 
-O mercado fracionário (PETR4F) fica de fora de tudo: é a mesma ação do lote padrão e contaria duas vezes nos totais.
+O mercado fracionário (PETR4F) fica de fora de tudo: é a mesma ação do lote padrão e contaria duas vezes nos totais. Também ficam fora os códigos só de letras (BOVA), que são o valor de referência de um ETF, sem negócios.
 
 O mapa mostra os **ativos de maior negociação** de cada tipo; os demais ficam na tabela e na busca. O critério (`LiquidityScorer`) segue a lógica do Índice de Negociabilidade da B3:
 
@@ -59,18 +59,18 @@ O mapa ainda tira os blocos pequenos demais para logo, código e variação, sem
 
 ## O "Sobre" de cada ativo
 
-Todo ativo do mapa tem um resumo, montado só com fontes públicas, gratuitas e sem chave:
+Todo ativo tem um resumo, montado só com fontes públicas, gratuitas e sem chave:
 
 | Tipo | Texto | Ficha |
 |---|---|---|
-| Ações | Introdução do artigo da **Wikipédia**; sem artigo, a atividade que a empresa declara à **B3** | Nome oficial, fundação, setor, segmento de listagem, site |
+| Ações | Introdução do artigo da **Wikipédia**; sem artigo, a atividade que a empresa declara à **B3**, com a escrita corrigida (`B3Text`) | Nome oficial, fundação, setor, segmento de listagem, site |
 | BDRs | Wikipédia da empresa estrangeira, achada pelo nome oficial na lista de BDRs da B3 | Origem, fundação, site |
 | FIIs | Montado com o informe mensal da **CVM**: segmento, gestão, início, cotistas e patrimônio | Nome oficial, segmento, administrador, patrimônio, cotistas |
 | ETFs | Texto do tipo (ações, renda fixa, cripto ou FII, pelas listas da B3) | Tipo, administrador, gestor e patrimônio, do cadastro da CVM |
 
 Do texto da Wikipédia saem só as sobras da página: códigos de bolsa e pronúncia entre parênteses, e avisos como "Este artigo é sobre…" (`WikiText`).
 
-A **Wikidata** liga cada empresa aos seus códigos na B3 e dá o artigo em pt, en e es, o ano de fundação e o site. Quando o código não está lá, a empresa é procurada pelo nome oficial e pelo nome de pregão, e só vale um resultado que seja empresa, tenha o mesmo nome (ou apelido) e, para ações, seja do Brasil. Sem artigo no idioma da pessoa, vale o português, com aviso na tela. Ativo que não aparece em nenhuma lista ganha o texto geral do seu tipo, sem dado inventado.
+A **Wikidata** liga cada empresa aos seus códigos na B3 e dá o artigo em pt, en e es, o ano de fundação e o site. Quando o código não está lá, a empresa é procurada pelo nome oficial e pelo nome de pregão, e só vale um resultado que seja empresa, tenha o mesmo nome (ou apelido) e, para ações, seja do Brasil. Para BDRs, quem tem ações em bolsa na Wikidata vem primeiro: sem isso, "Rollins" trazia a faculdade, e não a empresa. Os poucos nomes que a busca não resolve têm o item certo anotado e conferido à mão (`artigos.json`). Sem artigo no idioma da pessoa, vale o português, depois o inglês e o espanhol, com aviso na tela. Para as poucas empresas sem artigo e sem atividade na B3, o texto é nosso, escrito a partir do site oficial delas (`sobre.json`). Se uma fonte não responder, fica o texto da carga anterior, e cada carga completa lista na página da execução quem ficou sem descrição. Ativo que não aparece em nenhuma lista ganha o texto geral do seu tipo, sem dado inventado.
 
 ## Rodando localmente
 

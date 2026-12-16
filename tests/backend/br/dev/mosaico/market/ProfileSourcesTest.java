@@ -81,6 +81,8 @@ class ProfileSourcesTest {
 				+ "'industryClassification':'Bens Industriais / Material de Transporte','market':'NOVO MERCADO','website':'www.embraer.com.br'}"));
 		assertEquals("Projeto, desenvolvimento, fabricação e venda de aeronaves.", d.activity());
 		assertEquals("Bens Industriais / Material de Transporte", d.industry());
+		assertEquals("Petróleo, Gás e Biocombustíveis / Exploração, Refino e Distribuição", B3ListingSource.detailOf(read("{'industryClassification':"
+				+ "'Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição'}")).industry());
 		assertEquals("NOVO MERCADO", d.listing());
 		assertEquals("https://www.embraer.com.br", d.website());
 
@@ -104,8 +106,8 @@ class ProfileSourcesTest {
 
 	@Test
 	void b3ActivityKeepsRealSentencesAndEndsWithAPeriod() {
-		assertEquals("Banco múltiplo. Seguros e previdência.", B3ListingSource.cleanActivity("banco múltiplo. Seguros e previdência"));
-		assertEquals("Varejo; e-commerce.", B3ListingSource.cleanActivity("varejo ;e-commerce."));
+		assertEquals("Banco múltiplo. Seguros e previdência.", B3Text.activity("banco múltiplo. Seguros e previdência"));
+		assertEquals("Varejo; e-commerce.", B3Text.activity("varejo ;e-commerce."));
 	}
 
 	@Test
@@ -256,6 +258,48 @@ class ProfileSourcesTest {
 		assertEquals("Q1", WikiProfileSource.pick(entities, List.of("Q2", "Q1"), "WALMART INC.", false).orElseThrow().id(),
 				"a filial vem antes na busca, mas a empresa tem o nome exato");
 		assertTrue(WikiProfileSource.pick(entities, List.of("Q3"), "SNOWFLAKE INC", false).isEmpty(), "personagem não é empresa");
+	}
+
+	/** Casos reais que a primeira busca de BDRs errou: o nome começa igual, mas é outra coisa. */
+	@Test
+	void foreignCompaniesAreOnesListedOnAStockExchange() {
+		String college = "{'labels':{'en':{'value':'Rollins College'}},'aliases':{'en':[{'value':'Rollins'}]},"
+				+ "'claims':{'P1128':[],'P31':[{'mainsnak':{'datavalue':{'value':{'id':'Q43229'}}}}]},'sitelinks':{'enwiki':{'title':'Rollins College'}}}";
+		String company = "{'labels':{'en':{'value':'Rollins, Inc.'}},'claims':{'P414':[]},'sitelinks':{'enwiki':{'title':'Rollins, Inc.'}}}";
+		assertEquals("Q2", pickForeign("{'Q1':" + college + ",'Q2':" + company + "}", "Rollins Inc"));
+		assertNull(pickForeign("{'Q1':" + college + "}", "Rollins Inc"), "melhor sem texto do que o da faculdade");
+
+		String index = "{'labels':{'en':{'value':'Dow Jones'}},'aliases':{'en':[{'value':'Dow'}]},"
+				+ "'claims':{'P414':[],'P31':[{'mainsnak':{'datavalue':{'value':{'id':'Q223371'}}}}]},'sitelinks':{'ptwiki':{'title':'Dow Jones'}}}";
+		assertNull(pickForeign("{'Q1':" + index + "}", "Dow Inc"), "índice de bolsa não é empresa");
+
+		String longer = "{'labels':{'en':{'value':'EVE Energy'}},'claims':{'P414':[]},'sitelinks':{'enwiki':{'title':'EVE Energy'}}}";
+		assertNull(pickForeign("{'Q1':" + longer + "}", "Eve Holding Inc."), "uma palavra só não basta");
+
+		String extinct = "{'labels':{'en':{'value':'Iron Mountain'}},'claims':{'P414':[],'P576':[]},'sitelinks':{'enwiki':{'title':'Iron Mountain Railway'}}}";
+		assertNull(pickForeign("{'Q1':" + extinct + "}", "Iron Mountain Inc"), "empresa extinta");
+
+		String two = "{'labels':{'en':{'value':'BP'}},'claims':{'P414':[]},'sitelinks':{'enwiki':{'title':'BP'}}}";
+		assertEquals("Q1", pickForeign("{'Q1':" + two + "}", "BP Plc"), "nome de duas letras");
+
+		String unlisted = "{'labels':{'en':{'value':'PayPal'}},'claims':{'P452':[]},'sitelinks':{'enwiki':{'title':'PayPal'}}}";
+		assertEquals("Q1", pickForeign("{'Q1':" + unlisted + "}", "PayPal Holdings Inc"), "sem bolsa na Wikidata, mas com o nome igual");
+	}
+
+	private String pickForeign(String entities, String name) {
+		JsonNode all = read(entities);
+		return WikiProfileSource.pick(all, all.propertyNames().stream().toList(), name, false).map(CompanyRef::id).orElse(null);
+	}
+
+	@Test
+	void theHandCheckedArticlesAreWellFormed() {
+		Map<String, WikiProfileSource.Checked> items = WikiProfileSource.checkedItems();
+		assertFalse(items.isEmpty());
+		items.forEach((ticker, c) -> {
+			assertTrue(ticker.matches("[A-Z0-9]{4}\\d{2}"), ticker);
+			assertTrue(c.item().matches("Q\\d+"), ticker + ": " + c.item());
+			assertTrue(WikiProfileSource.LANGS.containsAll(c.skip()), ticker + ": " + c.skip());
+		});
 	}
 
 	@Test

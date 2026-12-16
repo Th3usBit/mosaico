@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,9 +34,11 @@ public class ProfileService {
 
 	private static final Logger log = LoggerFactory.getLogger(ProfileService.class);
 	static final List<String> LANGS = List.of("pt", "en", "es");
-	static final List<String> FALLBACK = List.of("pt", "en");
+	static final List<String> FALLBACK = List.of("pt", "en", "es");
 	private static final Duration MISS_TTL = Duration.ofHours(6);
 	private static final int MAX_LAZY = 5_000;
+	/** Depois de tantos pedidos seguidos sem resposta, a fonte está fora do ar: a carga para de esperar por ela. */
+	static final int MAX_FAILURES = 5;
 
 	/** Listas de ETFs da B3: ações, renda fixa, criptoativos e fundos imobiliários. */
 	static final List<String> ETF_LISTS = List.of("ETF", "ETF-RF", "ETF-CRIPTO", "ETF-FII");
@@ -45,8 +48,8 @@ public class ProfileService {
 	static final String CVM_FUNDS_URL = "https://dados.cvm.gov.br/dataset/fi-cad";
 
 	/**
-	 * O que a interface mostra. `kind`: company, bdr, bdr-etf, fii ou etf. `source`: wikipedia, b3 ou cvm.
-	 * `lang` e `summary` só existem quando há texto da Wikipédia; `url` é o link da fonte.
+	 * O que a interface mostra. `kind`: company, bdr, bdr-etf, fii ou etf. `source`: wikipedia, b3, cvm ou site (o da empresa).
+	 * `lang` e `summary` só existem quando há texto da Wikipédia ou nosso; `url` é o link da fonte.
 	 */
 	public record Profile(String ticker, String kind, String source, String lang, String summary, String url, Facts facts) {
 	}
@@ -78,6 +81,11 @@ public class ProfileService {
 	private final ConcurrentHashMap<String, Lazy<CompanyRef>> named = new ConcurrentHashMap<>();
 	private final ConcurrentHashMap<String, Lazy<CompanySummary>> lazySummaries = new ConcurrentHashMap<>();
 
+	/** Raízes em que alguma fonte falhou nesta carga (diferente de a fonte não ter nada). */
+	private final Set<String> missed = ConcurrentHashMap.newKeySet();
+	private final AtomicInteger b3Failures = new AtomicInteger();
+	private final AtomicInteger wikiFailures = new AtomicInteger();
+
 	public ProfileService(ProfileSource wiki, ListingSource listing, FundSource funds, MarketService market, Clock clock) {
 		this.wiki = wiki;
 		this.listing = listing;
@@ -87,6 +95,9 @@ public class ProfileService {
 	}
 
 	public void reload() {
+		b3Failures.set(0);
+		wikiFailures.set(0);
+		missed.clear();
 		// Cada fonte por conta própria: uma fora do ar não impede as outras.
 		step("Wikidata/Wikipedia", this::reloadWiki);
 		step("B3 listings", () -> {
@@ -172,8 +183,33 @@ public class ProfileService {
 		return Map.copyOf(out);
 	}
 
-	public Optional<Profile> profileOf(String ticker, String lang) {
-		return profileOf(ticker, lang, true);
+	/** Alguma fonte não respondeu sobre este ativo agora? Então o perfil já gravado pode ser melhor que o novo. */
+	public boolean lookupFailed(String ticker) {
+		return ticker.length() >= 5 && missed.contains(ticker.substring(0, 4));
+	}
+
+	/**
+	 * Acha a empresa de cada ativo e baixa os textos que faltam em lotes de 20, e não um a um: são centenas de BDRs.
+	 * Vale para todos, dentro ou fora do mapa.
+	 */
+	public void prepare(List<Asset> assets) {
+		Map<String, Set<String>> missing = new HashMap<>();
+		for (Asset a : assets) {
+			boolean bdr = "bdr".equals(a.category());
+			if (a.ticker().length() < 5 || !bdr && !"stock".equals(a.category())) continue;
+			CompanyRef ref = refOf(a.ticker(), bdr);
+			if (ref == null) continue;
+			ref.titles().forEach((lang, title) -> {
+				if (!summaries.getOrDefault(lang, Map.of()).containsKey(title)) missing.computeIfAbsent(lang, k -> new TreeSet<>()).add(title);
+			});
+		}
+		Map<String, Map<String, CompanySummary>> next = new HashMap<>(summaries);
+		missing.forEach((lang, titles) -> {
+			Map<String, CompanySummary> merged = new HashMap<>(next.getOrDefault(lang, Map.of()));
+			merged.putAll(wiki.summaries(lang, titles));
+			next.put(lang, Map.copyOf(merged));
+		});
+		summaries = Map.copyOf(next);
 	}
 
 	/**
@@ -184,46 +220,51 @@ public class ProfileService {
 		return !byTicker.isEmpty() && !listed.isEmpty() && !fiis.isEmpty() && !fiiNames.isEmpty() && !etfNames.isEmpty();
 	}
 
-	/**
-	 * `lookups`: pode pedir algo só deste ativo (ficha da B3, busca por nome, texto avulso)?
-	 * Sem isso, vale só o que veio nas cargas em lote: é o caso dos ativos fora do mapa, que são milhares.
-	 */
-	public Optional<Profile> profileOf(String ticker, String lang, boolean lookups) {
+	public Optional<Profile> profileOf(String ticker, String lang) {
 		String category = market.current().flatMap(s -> s.assets().stream().filter(a -> a.ticker().equals(ticker)).findFirst())
 				.map(Asset::category).orElse(null);
 		if (category == null || ticker.length() < 5) return Optional.empty();
 		return switch (category) {
-			case "stock" -> company(ticker, lang, false, lookups);
-			case "bdr" -> company(ticker, lang, true, lookups);
+			case "stock" -> company(ticker, lang, false);
+			case "bdr" -> company(ticker, lang, true);
 			case "fii" -> fii(ticker);
 			case "etf" -> etf(ticker);
 			default -> Optional.empty();
 		};
 	}
 
-	private Optional<Profile> company(String ticker, String lang, boolean bdr, boolean lookups) {
+	private Optional<Profile> company(String ticker, String lang, boolean bdr) {
 		String root = ticker.substring(0, 4);
 		Listed l = listed.get(root);
-		boolean fund = bdr && l != null && l.etf();
-		CompanyRef ref = refOf(ticker, bdr, lookups);
-		Optional<Lang> text = ref == null ? Optional.empty() : summaryOf(ref, lang, lookups);
-		CompanyDetail d = !bdr && l != null && lookups ? detailOf(l.codeCvm()) : null;
+		boolean fund = bdr && isFund(ticker, l);
+		CompanyRef ref = refOf(ticker, bdr);
+		Optional<Lang> text = ref == null ? Optional.empty() : summaryOf(ref, lang);
+		CompanyDetail d = !bdr && l != null ? detailOf(root, l.codeCvm()) : null;
 		Facts facts = new Facts(l == null ? null : Names.display(l.name()), ref == null ? null : ref.founded(),
 				ref != null && ref.website() != null ? ref.website() : d == null ? null : d.website(),
 				d == null ? null : d.activity(), d == null ? null : d.industry(), d == null ? null : d.listing(),
 				null, null, null, null, null, null, null, null, bdr);
 		String kind = fund ? "bdr-etf" : bdr ? "bdr" : "company";
+		// Há artigo, mas o texto não veio: foi falha, não falta.
+		if (text.isEmpty() && ref != null && order(lang).stream().anyMatch(ref.titles()::containsKey)) missed.add(root);
+		CompanySummary own = text.isEmpty() && facts.activity() == null ? OwnTexts.of(root, lang) : null;
+		if (own != null) return Optional.of(new Profile(ticker, kind, "site", lang, own.text(), own.url(), facts));
 		return Optional.of(text
 				.map(t -> new Profile(ticker, kind, "wikipedia", t.lang, t.summary.text(), t.summary.url(), facts))
 				.orElseGet(() -> new Profile(ticker, kind, "b3", null, null, B3_URL, facts)));
 	}
 
-	private CompanyRef refOf(String ticker, boolean bdr, boolean lookups) {
+	/** Na B3, BDR com final 39 é de fundo de índice, mesmo quando o cadastro não diz. */
+	private static boolean isFund(String ticker, Listed l) {
+		return ticker.endsWith("39") || l != null && l.etf();
+	}
+
+	private CompanyRef refOf(String ticker, boolean bdr) {
 		String root = ticker.substring(0, 4);
 		Listed l = listed.get(root);
 		CompanyRef ref = byTicker.get(ticker);
 		if (ref == null) ref = byRoot.get(root);
-		if (ref == null && l != null && !(bdr && l.etf()) && lookups) ref = findByName(l, bdr);
+		if (ref == null && l != null && !(bdr && isFund(ticker, l))) ref = findByName(l, bdr);
 		return ref;
 	}
 
@@ -237,7 +278,7 @@ public class ProfileService {
 	public String akaOf(Asset a, String shownName) {
 		boolean bdr = "bdr".equals(a.category());
 		if (a.ticker().length() < 5 || !bdr && !"stock".equals(a.category())) return null;
-		CompanyRef ref = refOf(a.ticker(), bdr, a.liquid());
+		CompanyRef ref = refOf(a.ticker(), bdr);
 		Set<String> names = new LinkedHashSet<>();
 		if (ref != null) for (String lang : FALLBACK) {
 			String title = ref.titles().get(lang);
@@ -283,33 +324,51 @@ public class ProfileService {
 	private record Lang(String lang, CompanySummary summary) {
 	}
 
-	/** Resumo no idioma pedido; sem ele, em português e depois em inglês. */
-	private Optional<Lang> summaryOf(CompanyRef ref, String lang, boolean lookups) {
+	private static Set<String> order(String lang) {
 		Set<String> order = new LinkedHashSet<>(List.of(lang));
 		order.addAll(FALLBACK);
-		for (String l : order) {
+		return order;
+	}
+
+	/** Resumo no idioma pedido; sem ele, em português, depois em inglês e por fim em espanhol. */
+	private Optional<Lang> summaryOf(CompanyRef ref, String lang) {
+		for (String l : order(lang)) {
 			String title = ref.titles().get(l);
 			if (title == null) continue;
 			CompanySummary s = summaries.getOrDefault(l, Map.of()).get(title);
-			if (s == null && lookups) s = lazy(lazySummaries, l + ":" + title, () -> Optional.ofNullable(wiki.summaries(l, List.of(title)).get(title)));
+			if (s == null) s = lazy(lazySummaries, l + ":" + title, () -> Optional.ofNullable(wiki.summaries(l, List.of(title)).get(title)));
 			if (s != null) return Optional.of(new Lang(l, s));
 		}
 		return Optional.empty();
 	}
 
 	private CompanyRef findByName(Listed l, boolean bdr) {
-		return lazy(named, l.root(), () -> {
+		return lazy(named, l.root(), () -> guarded(l.root(), "Wikidata", wikiFailures, () -> {
 			Optional<CompanyRef> r = wiki.findByName(l.name(), bdr ? "en" : "pt", !bdr);
-			// O nome de pregão ("AMAZON") acha o que o nome oficial ("AMAZON.COM. INC") não acha.
-			if (r.isEmpty() && l.tradingName() != null && !Names.key(l.tradingName()).equals(Names.key(l.name()))) {
+			// O nome de pregão acha o que o nome oficial não acha. Nos BDRs ele é só uma sigla ("GDS"), que é de muita coisa.
+			if (!bdr && r.isEmpty() && l.tradingName() != null && !Names.key(l.tradingName()).equals(Names.key(l.name()))) {
 				r = wiki.findByName(l.tradingName(), bdr ? "en" : "pt", !bdr);
 			}
 			return r;
-		});
+		}));
 	}
 
-	private CompanyDetail detailOf(String codeCvm) {
-		return lazy(details, codeCvm, () -> listing.detail(codeCvm));
+	private CompanyDetail detailOf(String root, String codeCvm) {
+		return lazy(details, codeCvm, () -> guarded(root, "B3", b3Failures, () -> listing.detail(codeCvm)));
+	}
+
+	/** Faz o pedido, anota de quem ele falhou e, depois de muitas falhas seguidas, nem tenta mais nesta carga. */
+	private <T> Optional<T> guarded(String root, String source, AtomicInteger failures, Fetch<T> fetch) {
+		try {
+			if (failures.get() >= MAX_FAILURES) throw new IllegalStateException(source + " is not answering");
+			Optional<T> r = fetch.get();
+			failures.set(0);
+			return r;
+		} catch (RuntimeException e) {
+			if (failures.get() < MAX_FAILURES) failures.incrementAndGet();
+			missed.add(root);
+			throw e;
+		}
 	}
 
 	interface Fetch<T> {

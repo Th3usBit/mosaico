@@ -75,4 +75,10 @@ class AssetNormalizerTest {
 			assertTrue(AssetNormalizer.normalize(raw(t, 10.0, 1.0, 1.0, null, null, "stock", "stock")).isPresent(), t);
 		}
 	}
+
+	@Test
+	void dropsTheReferenceValueOfEtfsWhichNobodyTrades() {
+		assertTrue(AssetNormalizer.normalize(raw("BOVA", 160.8, 1.0, 0.0, null, null, "fund", "etf")).isEmpty());
+		assertTrue(AssetNormalizer.normalize(raw("BOVA11", 160.8, 1.0, 10.0, null, null, "fund", "etf")).isPresent());
+	}
 }

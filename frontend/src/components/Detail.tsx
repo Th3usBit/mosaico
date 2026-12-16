@@ -57,7 +57,9 @@ function aboutText(p: Profile, t: TFunction, fmt: Fmt): { text: string; lang: st
       return { text: t('detail.bdrNoText', { name: f.name ?? p.ticker }), lang: null };
     default:
       // Sem artigo: a atividade que a empresa declara à B3 (só existe em português).
-      return f.activity ? { text: f.activity, lang: 'pt' } : { text: t('detail.companyNoText'), lang: null };
+      if (f.activity) return { text: f.activity, lang: 'pt' };
+      // Nem atividade: ao menos o setor, no nível mais específico.
+      return { text: f.industry ? t('detail.companyInSector', { industry: f.industry.split(' / ').at(-1)!.toLocaleLowerCase('pt') }) : t('detail.companyNoText'), lang: null };
   }
 }
 

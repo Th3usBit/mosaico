@@ -1,5 +1,8 @@
 package br.dev.mosaico.market;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -8,10 +11,14 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,11 +26,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Empresas pela Wikidata e resumos pela Wikipédia: abertos, gratuitos e sem chave.
  * A Wikidata liga cada empresa aos seus códigos na B3 (bolsa Q796297, propriedade "ticker" P249);
  * quem não está lá é procurado pelo nome oficial, com conferência de que o item é mesmo uma empresa.
+ * Para os nomes que a busca não resolve, `artigos.json` diz o item certo, conferido à mão.
  * Os resumos vêm em lotes de 20 artigos por pedido, com pausa entre os pedidos, como a Wikimedia pede.
  */
 @Component
@@ -42,6 +51,8 @@ class WikiProfileSource implements ProfileSource {
 			"Q2005696", "Q219577", "Q1137109", "Q658255", "Q18388277", "Q167037", "Q43229",
 			"Q1058914", "Q210167", "Q13235160", "Q161726", "Q2659904", "Q1194970");
 	private static final String BRAZIL = "Q155";
+	private static final String STOCK_INDEX = "Q223371"; // o índice Dow Jones também tem "bolsa" na Wikidata
+	private static final String ORGANIZATION = "Q43229"; // genérico demais para empresa estrangeira: universidades, associações
 
 	private static final String QUERY = """
 			SELECT ?item ?ticker ?pt ?en ?es ?inception ?site WHERE {
@@ -73,7 +84,46 @@ class WikiProfileSource implements ProfileSource {
 		String url = sparqlUrl + "?query=" + enc(QUERY);
 		JsonNode body = web.json(url, "application/sparql-results+json", Duration.ofSeconds(60))
 				.orElseThrow(() -> new IllegalStateException("Wikidata query failed"));
-		return parse(body);
+		Map<String, CompanyRef> out = new HashMap<>(parse(body));
+		out.putAll(checked());
+		return out;
+	}
+
+	/** As ligações conferidas à mão (`artigos.json`: código na B3 -> item da Wikidata) valem mais que qualquer busca. */
+	private Map<String, CompanyRef> checked() {
+		Map<String, Checked> items = checkedItems();
+		Map<String, CompanyRef> out = new HashMap<>();
+		List<String> ids = items.values().stream().map(Checked::item).distinct().toList();
+		for (int i = 0; i < ids.size(); i += 50) { // limite da Wikidata por pedido
+			JsonNode entities = entities(ids.subList(i, Math.min(ids.size(), i + 50)))
+					.orElseThrow(() -> new IllegalStateException("Wikidata items failed"));
+			items.forEach((ticker, c) -> {
+				if (entities.has(c.item())) refOf(c.item(), entities.path(c.item())).ifPresent(ref -> {
+					Map<String, String> titles = new HashMap<>(ref.titles());
+					titles.keySet().removeAll(c.skip());
+					out.put(ticker, new CompanyRef(ref.id(), Map.copyOf(titles), ref.founded(), ref.website()));
+				});
+			});
+		}
+		return out;
+	}
+
+	/** `skip`: idiomas em que o artigo do item é só um desvio para outra empresa (GE HealthCare leva à antiga General Electric). */
+	record Checked(String item, Set<String> skip) {
+	}
+
+	static Map<String, Checked> checkedItems() {
+		try (InputStream in = WikiProfileSource.class.getResourceAsStream("/artigos.json")) {
+			Map<String, Checked> out = new HashMap<>();
+			for (var e : JsonMapper.builder().build().readTree(in).properties()) {
+				Set<String> skip = new HashSet<>();
+				for (JsonNode lang : e.getValue().path("ignora")) skip.add(lang.asString(""));
+				out.put(e.getKey(), new Checked(e.getValue().path("item").asString(""), Set.copyOf(skip)));
+			}
+			return Map.copyOf(out);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	/** Junta as linhas da consulta (uma por combinação de código, artigo, data e site) em uma empresa por código. */
@@ -135,19 +185,26 @@ class WikiProfileSource implements ProfileSource {
 	}
 
 	private Optional<CompanyRef> search(String query, String name, String lang, boolean brazil) {
-		if (query.length() < 3) return Optional.empty();
-		JsonNode found = web.json(wikidataApi + "?action=wbsearchentities&format=json&type=item&limit=5&language=" + lang
+		if (query.length() < 2) return Optional.empty();
+		Set<String> ids = new LinkedHashSet<>();
+		// Estrangeira: primeiro só entre quem tem ações em bolsa. Sem isso, "Rollins" traz a faculdade e "F5", a tecla.
+		if (!brazil) {
+			JsonNode listed = web.json(wikidataApi + "?action=query&format=json&list=search&srlimit=10&srsearch="
+					+ enc(query + " haswbstatement:P414"), JSON, Duration.ofSeconds(20)).orElse(null);
+			if (listed != null) for (JsonNode s : listed.path("query").path("search")) ids.add(s.path("title").asString(""));
+		}
+		JsonNode found = web.json(wikidataApi + "?action=wbsearchentities&format=json&type=item&limit=" + (brazil ? 5 : 10) + "&language=" + lang
 				+ "&uselang=" + lang + "&search=" + enc(query), JSON, Duration.ofSeconds(20)).orElse(null);
-		if (found == null) return Optional.empty();
-		List<String> ids = new ArrayList<>();
-		for (JsonNode s : found.path("search")) ids.add(s.path("id").asString(""));
+		if (found != null) for (JsonNode s : found.path("search")) ids.add(s.path("id").asString(""));
 		ids.removeIf(String::isEmpty);
 		if (ids.isEmpty()) return Optional.empty();
-		JsonNode entities = web.json(wikidataApi + "?action=wbgetentities&format=json&props=claims%7Csitelinks%7Clabels%7Caliases"
+		return entities(ids).flatMap(entities -> pick(entities, List.copyOf(ids), name, brazil));
+	}
+
+	private Optional<JsonNode> entities(Collection<String> ids) {
+		return web.json(wikidataApi + "?action=wbgetentities&format=json&props=claims%7Csitelinks%7Clabels%7Caliases"
 				+ "&sitefilter=ptwiki%7Cenwiki%7Ceswiki&languages=pt%7Cen%7Ces%7Cmul&ids=" + enc(String.join("|", ids)),
-				JSON, Duration.ofSeconds(20)).orElse(null);
-		if (entities == null) return Optional.empty();
-		return pick(entities.path("entities"), ids, name, brazil);
+				JSON, Duration.ofSeconds(20)).map(body -> body.path("entities"));
 	}
 
 	/**
@@ -155,9 +212,49 @@ class WikiProfileSource implements ProfileSource {
 	 * e, se pedido, que é do Brasil. Sem isso, nada: melhor sem resumo do que o resumo de outra coisa.
 	 */
 	static Optional<CompanyRef> pick(JsonNode entities, List<String> ids, String name, boolean brazil) {
+		if (!brazil) return pickForeign(entities, ids, name);
 		// Primeiro quem tem exatamente o nome; só depois quem tem palavras a mais (filiais e marcas moram aí).
 		Optional<CompanyRef> exact = pick(entities, ids, name, brazil, true);
 		return exact.isPresent() ? exact : pick(entities, ids, name, brazil, false);
+	}
+
+	/**
+	 * Empresa de BDR: todas têm ações em bolsa, então quem tem bolsa na Wikidata vem antes, nesta ordem:
+	 * rótulo igual, apelido igual, nome com palavras a mais. Quem não tem bolsa só vale com o rótulo igual.
+	 */
+	private static Optional<CompanyRef> pickForeign(JsonNode entities, List<String> ids, String name) {
+		List<String> listed = new ArrayList<>(), others = new ArrayList<>();
+		for (String id : ids) {
+			JsonNode claims = entities.path(id).path("claims");
+			Set<String> kinds = ids(claims, "P31");
+			if (claims.has("P576") || kinds.contains(STOCK_INDEX)) continue; // extinta, ou índice de bolsa
+			if (claims.has("P414")) listed.add(id);
+			else if (claims.has("P452") || kinds.stream().anyMatch(k -> COMPANY.contains(k) && !ORGANIZATION.equals(k))) others.add(id);
+		}
+		return first(entities, listed, e -> labels(e).anyMatch(l -> Names.exact(l, name)))
+				.or(() -> first(entities, listed, e -> aliases(e).anyMatch(l -> Names.exact(l, name))))
+				.or(() -> first(entities, listed, e -> Stream.concat(labels(e), aliases(e)).anyMatch(l -> longer(l, name))))
+				.or(() -> first(entities, others, e -> labels(e).anyMatch(l -> Names.exact(l, name))));
+	}
+
+	/** Um nome é o outro com mais palavras. Se o oficial tem uma palavra só, não vale: "Eve" não é a "EVE Energy". */
+	private static boolean longer(String label, String name) {
+		String official = Names.key(name);
+		return Names.same(label, name) && (official.contains(" ") || official.startsWith(Names.key(label)));
+	}
+
+	private static Optional<CompanyRef> first(JsonNode entities, List<String> ids, Predicate<JsonNode> ok) {
+		return ids.stream().filter(id -> ok.test(entities.path(id))).map(id -> refOf(id, entities.path(id)))
+				.flatMap(Optional::stream).findFirst();
+	}
+
+	private static Stream<String> labels(JsonNode e) {
+		return StreamSupport.stream(e.path("labels").spliterator(), false).map(l -> l.path("value").asString(""));
+	}
+
+	private static Stream<String> aliases(JsonNode e) {
+		return StreamSupport.stream(e.path("aliases").spliterator(), false)
+				.flatMap(lang -> StreamSupport.stream(lang.spliterator(), false)).map(a -> a.path("value").asString(""));
 	}
 
 	private static Optional<CompanyRef> pick(JsonNode entities, List<String> ids, String name, boolean brazil, boolean exact) {
@@ -174,25 +271,32 @@ class WikiProfileSource implements ProfileSource {
 			boolean company = kinds.stream().anyMatch(COMPANY::contains) || claims.has("P414") || claims.has("P452") || claims.has("P1128");
 			if (!company) continue;
 			if (brazil && !ids(claims, "P17").contains(BRAZIL)) continue;
-			Map<String, String> titles = new HashMap<>();
-			for (String lang : LANGS) {
-				String t = e.path("sitelinks").path(lang + "wiki").path("title").asString("");
-				if (!t.isEmpty()) titles.put(lang, t);
-			}
-			if (titles.isEmpty()) continue;
-			Integer founded = null;
-			for (JsonNode c : claims.path("P571")) {
-				Integer y = yearOf(c.path("mainsnak").path("datavalue").path("value").path("time").asString("").replaceFirst("^\\+", ""));
-				if (y != null && (founded == null || y < founded)) founded = y;
-			}
-			String site = null;
-			for (JsonNode c : claims.path("P856")) {
-				String s = c.path("mainsnak").path("datavalue").path("value").asString("");
-				if (s.startsWith("https://")) { site = s; break; }
-			}
-			return Optional.of(new CompanyRef(id, Map.copyOf(titles), founded, site));
+			Optional<CompanyRef> ref = refOf(id, e);
+			if (ref.isPresent()) return ref;
 		}
 		return Optional.empty();
+	}
+
+	/** Artigos, fundação e site do item; vazio se ele não tem artigo em nenhum dos três idiomas. */
+	private static Optional<CompanyRef> refOf(String id, JsonNode e) {
+		JsonNode claims = e.path("claims");
+		Map<String, String> titles = new HashMap<>();
+		for (String lang : LANGS) {
+			String t = e.path("sitelinks").path(lang + "wiki").path("title").asString("");
+			if (!t.isEmpty()) titles.put(lang, t);
+		}
+		if (titles.isEmpty()) return Optional.empty();
+		Integer founded = null;
+		for (JsonNode c : claims.path("P571")) {
+			Integer y = yearOf(c.path("mainsnak").path("datavalue").path("value").path("time").asString("").replaceFirst("^\\+", ""));
+			if (y != null && (founded == null || y < founded)) founded = y;
+		}
+		String site = null;
+		for (JsonNode c : claims.path("P856")) {
+			String s = c.path("mainsnak").path("datavalue").path("value").asString("");
+			if (s.startsWith("https://")) { site = s; break; }
+		}
+		return Optional.of(new CompanyRef(id, Map.copyOf(titles), founded, site));
 	}
 
 	private static boolean matches(JsonNode label, String name, boolean exact) {

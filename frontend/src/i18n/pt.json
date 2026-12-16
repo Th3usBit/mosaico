@@ -96,7 +96,7 @@
     "chart": "Ver gráfico",
     "newTab": "(abre em nova aba)",
     "rankValue": "{{rank}}º de {{total}}",
-    "rankNone": "Fora dos mais negociados do tipo",
+    "rankNone": "Fora do ranking",
     "rankShort": "Ranking no tipo",
     "tags": "Tipo e setor",
     "otherLang": "Resumo disponível só em {{lang}}.",
@@ -104,6 +104,7 @@
     "aboutCompany": "Sobre a empresa",
     "aboutFund": "Sobre o fundo",
     "sourceName": {
+      "site": "site da empresa",
       "wikipedia": "Wikipédia",
       "b3": "B3",
       "cvm": "CVM"
@@ -139,6 +140,7 @@
     "bdrEtfText": "Recibo (BDR) de um fundo de índice estrangeiro, negociado na B3 em reais.",
     "bdrNoText": "Recibo (BDR) de ações da {{name}}, empresa estrangeira, negociado na B3 em reais.",
     "companyNoText": "Empresa listada na B3.",
+    "companyInSector": "Empresa listada na B3, no setor de {{industry}}.",
     "segments": {
       "Multicategoria": "multicategoria",
       "Outros": "outros",
@@ -187,11 +189,20 @@
     "empty": "Nenhum ativo neste filtro.",
     "rank": "Ranking"
   },
+  "hours": {
+    "open": "Pregão aberto",
+    "closed": "Pregão fechado",
+    "closes": "fecha às {{time}}",
+    "today": "abre hoje às {{time}}",
+    "tomorrow": "abre amanhã às {{time}}",
+    "later": "abre {{day}} às {{time}}",
+    "zone": "(Brasília)"
+  },
   "status": {
     "updatedOn": "Atualizado em {{date}} às {{time}} (Brasília)",
     "staleOn": "Mostrando os dados de {{date}} às {{time}} (Brasília). Não conseguimos atualizar agora.",
     "updated": "Atualizado às {{time}} (Brasília)",
-    "delay": "Dados com atraso de até 15 minutos",
+    "delay": "Cotações da brapi, com até 15 min de atraso",
     "stale": "Mostrando os dados das {{time}} (Brasília). Não conseguimos atualizar agora."
   },
   "state": {
