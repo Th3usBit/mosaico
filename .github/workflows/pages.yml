@@ -81,6 +81,7 @@ jobs:
           path: |
             frontend/dist/logos
             frontend/dist/data/profile
+            frontend/dist/data/names.json
             .cache/historico
           key: mosaico-dados-${{ github.run_id }}
           restore-keys: mosaico-dados-
@@ -100,6 +101,7 @@ jobs:
           path: |
             frontend/dist/logos
             frontend/dist/data/profile
+            frontend/dist/data/names.json
             .cache/historico
           key: mosaico-dados-${{ github.run_id }}
 

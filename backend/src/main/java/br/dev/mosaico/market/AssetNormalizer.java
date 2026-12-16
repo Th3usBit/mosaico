@@ -3,6 +3,7 @@ package br.dev.mosaico.market;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /** Converte o item bruto no modelo da interface. Nunca produz NaN nem infinito. */
 public final class AssetNormalizer {
@@ -18,6 +19,12 @@ public final class AssetNormalizer {
 	/** Tipos que o produto não mostra: units, Fiagro, Fi-Infra e outros fundos ficam de fora. */
 	private static final Set<String> HIDDEN = Set.of("unit", "fiagro", "fi-infra", OTHER);
 
+	/**
+	 * Mercado fracionário (PETR4F): é a mesma ação, vendida em menos de 100 unidades. Contar os dois códigos
+	 * dobraria as altas, as quedas e os totais.
+	 */
+	private static final Pattern FRACTIONAL = Pattern.compile("^[A-Z0-9]{4}\\d{1,2}B?F$");
+
 	private AssetNormalizer() {
 	}
 
@@ -27,6 +34,7 @@ public final class AssetNormalizer {
 		String category = categoryOf(raw);
 		if (HIDDEN.contains(category)) return Optional.empty();
 		String ticker = raw.stock().trim().toUpperCase();
+		if (FRACTIONAL.matcher(ticker).matches()) return Optional.empty();
 		long volume = finite(raw.volume()) ? Math.max(0, Math.round(raw.volume())) : 0L;
 		String name = raw.name() == null ? ticker : raw.name().replace("\uFFFD", "").trim();
 		if (name.isEmpty()) name = ticker;
@@ -34,7 +42,7 @@ public final class AssetNormalizer {
 		return Optional.of(new Asset(
 				ticker, name, round(raw.close(), 4), round(raw.change(), 2), volume,
 				round(raw.close() * volume, 2), cap, category,
-				sectorCode(raw.sector()), hasRealLogo(raw.logo()), false, 0));
+				sectorCode(raw.sector()), hasRealLogo(raw.logo()), false, 0, null));
 	}
 
 	/** A origem devolve um ícone genérico (BRAPI.svg) quando não tem o logo do ativo; esse não vale. */

@@ -46,6 +46,7 @@ class ExporterTest {
 		Files.writeString(dir.resolve("logos/AAAA3.svg"), "<svg>antigo</svg>");
 		Files.createDirectories(dir.resolve("data/profile"));
 		Files.writeString(dir.resolve("data/profile/AAAA3.pt.json"), "{\"perfil\":\"de ontem\"}");
+		Files.writeString(dir.resolve("data/names.json"), "{\"BBBB3\":{\"name\":\"Empresa B\",\"aka\":\"Apelido\"}}");
 		AtomicInteger asked = new AtomicInteger();
 		LogoSource logos = t -> {
 			asked.incrementAndGet();
@@ -59,6 +60,13 @@ class ExporterTest {
 		assertTrue(m.path("updatedAt").isString(), "data em texto ISO, como a tela lê");
 		Map<String, Boolean> logo = new java.util.HashMap<>();
 		for (JsonNode a : m.path("assets")) logo.put(a.path("ticker").asString(), a.path("hasLogo").asBoolean());
+		for (JsonNode a : m.path("assets")) {
+			if (a.path("ticker").asString().equals("BBBB3")) {
+				assertEquals("Empresa B", a.path("name").asString(), "no pregão valem os nomes da carga do dia");
+				assertEquals("Apelido", a.path("aka").asString());
+			}
+			if (a.path("ticker").asString().equals("AAAA3")) assertFalse(a.has("aka"), "sem apelido, o campo nem vai para o arquivo");
+		}
 		assertTrue(logo.get("AAAA3"), "o logo já gravado vale, mesmo que a lista diga que não");
 		assertTrue(logo.get("BBBB3"), "o que faltava e a lista diz existir é buscado");
 		assertFalse(logo.get("CCCC3"));

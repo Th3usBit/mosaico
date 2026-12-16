@@ -244,4 +244,24 @@ class ProfileSourcesTest {
 		assertEquals("Q713418", WikiProfileSource.pick(entities, List.of("Q713418"), "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD", false)
 				.orElseThrow().id());
 	}
+
+	@Test
+	void wikidataPrefersTheCompanyItselfOverItsBranchesAndIgnoresCharacters() {
+		JsonNode entities = read("{"
+				+ "'Q2':{'labels':{'en':{'value':'Walmart Canada'}},'aliases':{'en':[{'value':'Walmart'}]},"
+				+ "'claims':{'P452':[]},'sitelinks':{'enwiki':{'title':'Walmart Canada'}}},"
+				+ "'Q1':{'labels':{'mul':{'value':'Walmart'}},'claims':{'P414':[]},'sitelinks':{'ptwiki':{'title':'Walmart'}}},"
+				+ "'Q3':{'labels':{'en':{'value':'Snegurochka'}},'aliases':{'en':[{'value':'Snowflake'}]},"
+				+ "'claims':{'P31':[{'mainsnak':{'datavalue':{'value':{'id':'Q15711870'}}}}]},'sitelinks':{'ptwiki':{'title':'Snegurochka'}}}}");
+		assertEquals("Q1", WikiProfileSource.pick(entities, List.of("Q2", "Q1"), "WALMART INC.", false).orElseThrow().id(),
+				"a filial vem antes na busca, mas a empresa tem o nome exato");
+		assertTrue(WikiProfileSource.pick(entities, List.of("Q3"), "SNOWFLAKE INC", false).isEmpty(), "personagem não é empresa");
+	}
+
+	@Test
+	void foreignNamesLoseTheDotB3PutsInPlaceOfTheComma() {
+		assertEquals("Tesla Inc", Names.display("TESLA. INC"));
+		assertEquals("Amazon.com Inc", Names.display("AMAZON.COM. INC"));
+		assertEquals("XP Inc.", Names.display("XP INC."));
+	}
 }

@@ -24,7 +24,7 @@ class ProfileServiceTest {
 	private static final CompanyRef B = new CompanyRef("Q5", Map.of("pt", "B"), null, null);
 
 	private static Asset asset(String ticker, String category) {
-		return new Asset(ticker, ticker, 10, 1, 100, 1000, null, category, "none", true, true, 1);
+		return new Asset(ticker, ticker, 10, 1, 100, 1000, null, category, "none", true, true, 1, null);
 	}
 
 	/** Mercado de teste: só os ativos dados, sem buscar nada. */

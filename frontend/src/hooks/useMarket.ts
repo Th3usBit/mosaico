@@ -7,6 +7,15 @@ export type MarketState =
   | { status: 'ready'; data: Market; stale: boolean }
   | { status: 'error'; data: null; stale: false };
 
+/** O index.html já pede o arquivo enquanto o programa baixa; aqui só se aproveita a resposta, uma vez. */
+declare global { interface Window { __market?: Promise<Response | null> } }
+async function fetchMarket(): Promise<Response> {
+  const early = window.__market;
+  window.__market = undefined;
+  // no-cache: o navegador confere com o servidor se há versão nova, em vez de usar a cópia de até 10 min.
+  return (await early) ?? fetch(marketUrl(), { cache: 'no-cache' });
+}
+
 const REFRESH_MS = 120_000;
 
 export function useMarket() {
@@ -16,8 +25,7 @@ export function useMarket() {
   const load = useCallback(async () => {
     window.clearTimeout(timer.current);
     try {
-      // no-cache: o navegador confere com o servidor se há versão nova, em vez de usar a cópia de até 10 min.
-      const res = await fetch(marketUrl(), { cache: 'no-cache' });
+      const res = await fetchMarket();
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as Market;
       setState({ status: 'ready', data, stale: false });

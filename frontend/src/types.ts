@@ -11,6 +11,7 @@ export interface Asset {
   hasLogo: boolean;
   liquid: boolean;  // entre os de maior negociação do tipo
   rank: number;     // posição entre os líquidos do tipo (1 = mais negociado)
+  aka?: string;     // como as pessoas chamam o ativo ("Google"): só serve à busca
 }
 
 export interface Market {

@@ -16,6 +16,8 @@
     <meta property="og:image" content="https://th3usbit.github.io/mosaico/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Mosaico</title>
+    <!-- Os dados começam a baixar junto com o programa, e não depois dele (useMarket aproveita a resposta). -->
+    <script>window.__market = fetch('./data/market.json', { cache: 'no-cache' }).catch(() => null);</script>
   </head>
   <body>
     <div id="root"></div>

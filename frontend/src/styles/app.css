@@ -66,6 +66,7 @@ button { cursor: pointer; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 0 1 auto; }
 .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; min-height: 30px; color: var(--ink-2); }
 .chip small { color: var(--ink-2); margin-left: 4px; font-size: 12px; }
+.chip small.wait { visibility: hidden; }
 .chip[aria-pressed='true'] { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
 .chip[aria-pressed='true'] small { color: inherit; opacity: .85; }
 .metric { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--ink-2); }

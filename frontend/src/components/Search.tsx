@@ -25,7 +25,8 @@ export function Search({ assets, query, onQuery, onPick, inputRef }: Props) {
   const found = useMemo(() => findMatches(assets, query), [assets, query]);
   const shown = found.slice(0, 8);
   const wrap = useRef<HTMLDivElement>(null);
-  const expanded = open && query.trim().length > 0;
+  // Sem ativos, os dados ainda estão chegando: não é hora de dizer "nenhum resultado".
+  const expanded = open && assets.length > 0 && query.trim().length > 0;
 
   const choose = (a: Asset) => { onPick(a.ticker); setOpen(false); };
 
@@ -50,9 +51,9 @@ export function Search({ assets, query, onQuery, onPick, inputRef }: Props) {
         }}
       />
       <kbd aria-hidden="true">/</kbd>
-      <span className="sr" role="status" aria-live="polite">
+      {assets.length > 0 && <span className="sr" role="status" aria-live="polite">
         {expanded ? (found.length ? t('search.count', { count: found.length }) : t('search.none', { query: query.trim().slice(0, MAX_QUERY) })) : ''}
-      </span>
+      </span>}
       {expanded && (
         <ul id={listId} role="listbox" aria-label={t('search.results')} className="results">
           {shown.map((a, i) => (

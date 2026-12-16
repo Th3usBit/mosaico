@@ -21,6 +21,7 @@
     "count_other": "{{count}} resultados"
   },
   "toolbar": {
+    "label": "Filtros e visualização",
     "view": "Visualização",
     "map": "Mapa",
     "table": "Tabela",

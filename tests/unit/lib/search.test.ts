@@ -20,6 +20,12 @@ const universe = [
   a('MGLU3', 'MAGAZINE LUIZA S.A.', 3e8),
   a('CASH3', 'MELIUZ S.A.', 1e7),
 ];
+it('finds an asset by the name people use, even when the official name is another', () => {
+  const list = [{ ...a('GOGL34', 'Alphabet Inc.'), aka: 'Google YouTube' }, { ...a('BBAS3', 'BCO BRASIL S.A.'), aka: 'Banco do Brasil' }];
+  expect(findMatches(list, 'google').map((x) => x.ticker)).toEqual(['GOGL34']);
+  expect(findMatches(list, 'banco do brasil').map((x) => x.ticker)).toEqual(['BBAS3']);
+});
+
 const tickers = (q: string) => findMatches(universe, q).map((x) => x.ticker);
 
 describe('normalize', () => {

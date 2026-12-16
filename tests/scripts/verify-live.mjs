@@ -33,7 +33,8 @@ const expectedCategory = (s) => {
   return 'other';
 };
 const shown = new Set(['stock', 'fii', 'etf', 'bdr']);
-const valid = (s) => s.stock && Number.isFinite(s.close) && Number.isFinite(s.change);
+// O fracionário (PETR4F) é a mesma ação: fica de fora de propósito.
+const valid = (s) => s.stock && !/^[A-Z0-9]{4}\d{1,2}B?F$/.test(s.stock.trim().toUpperCase()) && Number.isFinite(s.close) && Number.isFinite(s.change);
 const expectedTickers = [...raw.values()].filter((s) => valid(s) && shown.has(expectedCategory(s))).map((s) => s.stock.trim().toUpperCase());
 if (expectedTickers.length !== ours.count) fail(`quantidade: origem filtrada ${expectedTickers.length} x Mosaico ${ours.count}`);
 const ourSet = new Set(ours.assets.map((a) => a.ticker));

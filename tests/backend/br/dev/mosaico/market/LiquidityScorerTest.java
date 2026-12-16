@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 class LiquidityScorerTest {
 
 	private static Asset asset(String t, String cat, double turnover) {
-		return new Asset(t, t, 10, 0, 1, turnover, null, cat, "none", true, false, 0);
+		return new Asset(t, t, 10, 0, 1, turnover, null, cat, "none", true, false, 0, null);
 	}
 
 	private static Map<LocalDate, Map<String, TradingDay>> history(int sessions, Map<String, TradingDay> typical) {

@@ -205,9 +205,7 @@ public class ProfileService {
 		String root = ticker.substring(0, 4);
 		Listed l = listed.get(root);
 		boolean fund = bdr && l != null && l.etf();
-		CompanyRef ref = byTicker.get(ticker);
-		if (ref == null) ref = byRoot.get(root);
-		if (ref == null && l != null && !fund && lookups) ref = findByName(l, bdr);
+		CompanyRef ref = refOf(ticker, bdr, lookups);
 		Optional<Lang> text = ref == null ? Optional.empty() : summaryOf(ref, lang, lookups);
 		CompanyDetail d = !bdr && l != null && lookups ? detailOf(l.codeCvm()) : null;
 		Facts facts = new Facts(l == null ? null : Names.display(l.name()), ref == null ? null : ref.founded(),
@@ -218,6 +216,37 @@ public class ProfileService {
 		return Optional.of(text
 				.map(t -> new Profile(ticker, kind, "wikipedia", t.lang, t.summary.text(), t.summary.url(), facts))
 				.orElseGet(() -> new Profile(ticker, kind, "b3", null, null, B3_URL, facts)));
+	}
+
+	private CompanyRef refOf(String ticker, boolean bdr, boolean lookups) {
+		String root = ticker.substring(0, 4);
+		Listed l = listed.get(root);
+		CompanyRef ref = byTicker.get(ticker);
+		if (ref == null) ref = byRoot.get(root);
+		if (ref == null && l != null && !(bdr && l.etf()) && lookups) ref = findByName(l, bdr);
+		return ref;
+	}
+
+	/** Marcas mais conhecidas que o nome da empresa, pela raiz do código. */
+	private static final Map<String, String> BRANDS = Map.of("GOGL", "Google YouTube", "M1TA", "Facebook Instagram WhatsApp");
+
+	/**
+	 * Como as pessoas chamam a empresa, para a busca: os títulos dos artigos ("Banco do Brasil", "Nubank") e marcas.
+	 * O que já está no nome fica de fora; nulo quando não há nada a acrescentar.
+	 */
+	public String akaOf(Asset a, String shownName) {
+		boolean bdr = "bdr".equals(a.category());
+		if (a.ticker().length() < 5 || !bdr && !"stock".equals(a.category())) return null;
+		CompanyRef ref = refOf(a.ticker(), bdr, a.liquid());
+		Set<String> names = new LinkedHashSet<>();
+		if (ref != null) for (String lang : FALLBACK) {
+			String title = ref.titles().get(lang);
+			if (title != null) names.add(title.replaceAll("\\s*\\([^)]*\\)$", ""));
+		}
+		String brand = BRANDS.get(a.ticker().substring(0, 4));
+		if (brand != null) names.add(brand);
+		names.removeIf(n -> Names.key(n).isEmpty() || Names.key(shownName).contains(Names.key(n)));
+		return names.isEmpty() ? null : String.join(" ", names);
 	}
 
 	private Optional<Profile> fii(String ticker) {

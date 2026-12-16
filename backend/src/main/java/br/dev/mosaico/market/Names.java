@@ -42,10 +42,17 @@ final class Names {
 		return x.equals(y) || x.replace(" ", "").equals(y.replace(" ", "")) || x.startsWith(y + " ") || y.startsWith(x + " ");
 	}
 
+	/** Mesmo nome, sem aceitar palavras a mais: "Walmart" é "Walmart Inc."; "Walmart Canada" não é. */
+	static boolean exact(String a, String b) {
+		String x = key(a).replace(" ", ""), y = key(b).replace(" ", "");
+		return x.length() >= 3 && x.equals(y);
+	}
+
 	/** "ISHARES IBOVESPA FUNDO DE ÍNDICE" -> "Ishares Ibovespa Fundo de Índice"; siglas conhecidas ficam em maiúsculas. */
 	static String display(String name) {
 		if (name == null || name.isBlank()) return name;
-		String[] words = name.trim().replaceAll("\\s+", " ").split(" ");
+		// A B3 troca a vírgula por ponto em nomes estrangeiros: "TESLA. INC" -> "Tesla Inc".
+		String[] words = name.trim().replaceAll("\\s+", " ").replaceAll("(?i)\\. (?=(inc|corp|ltd|llc)\\b)", " ").split(" ");
 		StringBuilder out = new StringBuilder();
 		for (int i = 0; i < words.length; i++) {
 			String w = words[i].toLowerCase(Locale.ROOT);

@@ -17,7 +17,7 @@ O mapa do mercado da B3: ações, FIIs, ETFs e BDRs numa tela só. O tamanho de 
 | **Mapa** | Um bloco por ativo, agrupado por tipo e setor. A variação vem escrita dentro do bloco, então a leitura não depende só da cor. |
 | **Resumo do dia** | Quantos ativos sobem, caem ou ficam estáveis, e as maiores altas e quedas entre os que têm negociação relevante. |
 | **Ativo** | Preço, variação, quanto foi negociado, valor de mercado e posição no ranking do tipo. Embaixo, o **Sobre**: um resumo da empresa ou do fundo, com a ficha e a fonte. |
-| **Tabela e busca** | Os mesmos dados, ordenáveis e navegáveis pelo teclado. A busca acha por código ou nome, sem se importar com acento (atalho `/`). |
+| **Tabela e busca** | Os mesmos dados, ordenáveis e navegáveis pelo teclado. A busca acha por código, nome ou nome popular ("Google" acha a Alphabet), sem se importar com acento (atalho `/`). |
 
 Em português, inglês e espanhol. O horário é sempre o de Brasília, com o fuso escrito, e a data aparece quando os dados não são de hoje (fim de semana, feriado).
 Tem paleta para daltonismo (azul e laranja), tema claro e escuro (no botão do topo) e movimento reduzido para quem pede.
@@ -43,6 +43,8 @@ a cada 15 min no pregão (só preços):                   arquivos de dados do m
 O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`.
 
 ## Quais ativos aparecem no mapa
+
+O mercado fracionário (PETR4F) fica de fora de tudo: é a mesma ação do lote padrão e contaria duas vezes nos totais.
 
 O mapa mostra os **ativos de maior negociação** de cada tipo; os demais ficam na tabela e na busca. O critério (`LiquidityScorer`) segue a lógica do Índice de Negociabilidade da B3:
 

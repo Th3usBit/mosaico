@@ -39,7 +39,7 @@ class WikiProfileSource implements ProfileSource {
 
 	/** Tipos de item que contam como empresa (empresa, empresa de capital aberto, negócio, banco, conglomerado…). */
 	static final Set<String> COMPANY = Set.of("Q4830453", "Q891723", "Q6881511", "Q783794", "Q22687", "Q1589009",
-			"Q2005696", "Q219577", "Q1137109", "Q658255", "Q15711870", "Q1631111", "Q18388277", "Q167037", "Q43229",
+			"Q2005696", "Q219577", "Q1137109", "Q658255", "Q18388277", "Q167037", "Q43229",
 			"Q1058914", "Q210167", "Q13235160", "Q161726", "Q2659904", "Q1194970");
 	private static final String BRAZIL = "Q155";
 
@@ -144,7 +144,7 @@ class WikiProfileSource implements ProfileSource {
 		ids.removeIf(String::isEmpty);
 		if (ids.isEmpty()) return Optional.empty();
 		JsonNode entities = web.json(wikidataApi + "?action=wbgetentities&format=json&props=claims%7Csitelinks%7Clabels%7Caliases"
-				+ "&sitefilter=ptwiki%7Cenwiki%7Ceswiki&languages=pt%7Cen%7Ces&ids=" + enc(String.join("|", ids)),
+				+ "&sitefilter=ptwiki%7Cenwiki%7Ceswiki&languages=pt%7Cen%7Ces%7Cmul&ids=" + enc(String.join("|", ids)),
 				JSON, Duration.ofSeconds(20)).orElse(null);
 		if (entities == null) return Optional.empty();
 		return pick(entities.path("entities"), ids, name, brazil);
@@ -155,12 +155,19 @@ class WikiProfileSource implements ProfileSource {
 	 * e, se pedido, que é do Brasil. Sem isso, nada: melhor sem resumo do que o resumo de outra coisa.
 	 */
 	static Optional<CompanyRef> pick(JsonNode entities, List<String> ids, String name, boolean brazil) {
+		// Primeiro quem tem exatamente o nome; só depois quem tem palavras a mais (filiais e marcas moram aí).
+		Optional<CompanyRef> exact = pick(entities, ids, name, brazil, true);
+		return exact.isPresent() ? exact : pick(entities, ids, name, brazil, false);
+	}
+
+	private static Optional<CompanyRef> pick(JsonNode entities, List<String> ids, String name, boolean brazil, boolean exact) {
 		for (String id : ids) {
 			JsonNode e = entities.path(id);
 			boolean labelOk = false;
 			// Rótulo ou apelido: "TSMC" tem "Taiwan Semiconductor Manufacturing Company" entre os apelidos.
-			for (JsonNode l : e.path("labels")) labelOk |= Names.same(l.path("value").asString(""), name);
-			for (JsonNode lang : e.path("aliases")) for (JsonNode a : lang) labelOk |= Names.same(a.path("value").asString(""), name);
+			for (JsonNode l : e.path("labels")) labelOk |= matches(l, name, exact);
+			// Na busca exata, o apelido não conta: "Walmart" é apelido da Walmart Canada.
+			if (!exact) for (JsonNode lang : e.path("aliases")) for (JsonNode a : lang) labelOk |= matches(a, name, false);
 			if (!labelOk) continue;
 			JsonNode claims = e.path("claims");
 			Set<String> kinds = ids(claims, "P31");
@@ -186,6 +193,11 @@ class WikiProfileSource implements ProfileSource {
 			return Optional.of(new CompanyRef(id, Map.copyOf(titles), founded, site));
 		}
 		return Optional.empty();
+	}
+
+	private static boolean matches(JsonNode label, String name, boolean exact) {
+		String text = label.path("value").asString("");
+		return exact ? Names.exact(text, name) : Names.same(text, name);
 	}
 
 	private static Set<String> ids(JsonNode claims, String property) {

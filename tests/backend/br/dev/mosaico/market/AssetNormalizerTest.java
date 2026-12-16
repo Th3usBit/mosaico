@@ -65,4 +65,14 @@ class AssetNormalizerTest {
 		assertFalse(AssetNormalizer.hasRealLogo("https://icons.brapi.dev/icons/BRAPI.svg"));
 		assertTrue(AssetNormalizer.hasRealLogo(null));
 	}
+
+	@Test
+	void dropsTheFractionalMarketSoNoShareCountsTwice() {
+		for (String t : new String[] {"PETR4F", "TAEE11F", "MRSA5BF", "b3sa3f"}) {
+			assertTrue(AssetNormalizer.normalize(raw(t, 10.0, 1.0, 1.0, null, null, "stock", "stock")).isEmpty(), t);
+		}
+		for (String t : new String[] {"PETR4", "TAEE11", "BOVA11", "A1MD34", "CASF3"}) {
+			assertTrue(AssetNormalizer.normalize(raw(t, 10.0, 1.0, 1.0, null, null, "stock", "stock")).isPresent(), t);
+		}
+	}
 }

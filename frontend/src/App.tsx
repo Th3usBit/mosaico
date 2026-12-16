@@ -19,6 +19,8 @@ import { sameB3Day } from './lib/format';
 const PALETTE_KEY = 'mosaico.palette';
 const THEME_KEY = 'mosaico.theme';
 type Theme = 'light' | 'dark';
+/** Enquanto os dados chegam, a barra já ocupa o lugar dela: nada pula quando o mapa aparece. */
+const EXPECTED: Array<[string, number]> = [['bdr', 0], ['stock', 0], ['fii', 0], ['etf', 0]];
 
 /** Tema salvo; sem escolha, o padrão é o claro. */
 function loadTheme(): Theme {
@@ -49,13 +51,18 @@ export function App() {
   const [palette, setPalette] = useState<Palette>(loadPalette);
   const [theme, setTheme] = useState<Theme>(loadTheme);
   const searchRef = useRef<HTMLInputElement>(null);
+  const all = useMemo(() => market.data?.assets ?? [], [market.data]);
+  const selectedAsset = useMemo(() => all.find((a) => a.ticker === selected) ?? null, [all, selected]);
+  const ready = market.status === 'ready';
 
   // Idioma, paleta e título refletidos no documento.
   useEffect(() => {
     document.documentElement.lang = i18n.language;
-    document.title = t('meta.title');
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
   }, [i18n.language, t]);
+  useEffect(() => {
+    document.title = selectedAsset ? `${selectedAsset.ticker} ${fmt.pct(selectedAsset.change)} · Mosaico` : t('meta.title');
+  }, [selectedAsset, fmt, t]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignora */ }
@@ -65,10 +72,41 @@ export function App() {
     try { localStorage.setItem(PALETTE_KEY, palette); } catch { /* ignora */ }
   }, [palette]);
 
+  // Ao fechar o detalhe, o foco volta para onde estava antes de abrir.
+  const refocus = useCallback(() => {
+    const back = opener.current;
+    if (back) window.requestAnimationFrame(() => { if (back.isConnected) back.focus(); });
+  }, []);
+
+  // A URL acompanha a tela. Abrir um ativo cria um passo no histórico, para o botão voltar (do celular, sobretudo)
+  // fechar o painel em vez de sair do site; trocar de ativo ou de filtro só atualiza o passo atual.
   const search = toSearch({ view, category, metric, selected });
+  const filters = useRef({ view, category, metric });
+  filters.current = { view, category, metric };
+  const shown = useRef(initial.selected);
   useEffect(() => {
-    try { window.history.replaceState(null, '', window.location.pathname + search + window.location.hash); } catch { /* ignora */ }
-  }, [search]);
+    const url = window.location.pathname + search + window.location.hash;
+    const before = shown.current;
+    shown.current = selected;
+    try {
+      if (selected && !before) window.history.pushState({ panel: true }, '', url);
+      else if (!selected && before && window.history.state?.panel) window.history.back();
+      else window.history.replaceState(window.history.state, '', url);
+    } catch { /* ignora */ }
+  }, [search, selected]);
+  useEffect(() => {
+    const onPop = () => {
+      const ticker = parseUrlState(window.location.search).selected;
+      const closing = shown.current !== null && ticker === null;
+      shown.current = ticker;
+      setSelected(ticker);
+      // Os filtros podem ter mudado com o painel aberto: o passo anterior passa a dizer o que está na tela.
+      window.history.replaceState(window.history.state, '', window.location.pathname + toSearch({ ...filters.current, selected: ticker }) + window.location.hash);
+      if (closing) refocus();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [refocus]);
 
   // Atalhos: "/" foca a busca, Esc fecha o detalhe.
   useEffect(() => {
@@ -81,8 +119,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const all = market.data?.assets ?? [];
   const categories = useMemo(() => {
+    if (!all.length) return EXPECTED;
     const counts = new Map<string, number>();
     for (const a of all) counts.set(a.category, (counts.get(a.category) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1]);
@@ -92,7 +130,6 @@ export function App() {
     const found = findMatches(filtered, query);
     return query.trim() ? new Set(found.map((a) => a.ticker)) : null;
   }, [filtered, query]);
-  const selectedAsset = useMemo(() => all.find((a) => a.ticker === selected) ?? null, [all, selected]);
 
   // Link com tipo ou ativo que não existem mais: volta ao padrão em vez de mostrar tela vazia.
   useEffect(() => {
@@ -101,12 +138,7 @@ export function App() {
     if (selected && !all.some((a) => a.ticker === selected)) setSelected(null);
   }, [market.status, all, categories, category, selected]);
 
-  // Ao fechar o detalhe pelo botão, o foco volta para onde estava antes de abrir.
-  const closeDetail = useCallback(() => {
-    setSelected(null);
-    const back = opener.current;
-    if (back) window.requestAnimationFrame(() => { if (back.isConnected) back.focus(); });
-  }, []);
+  const closeDetail = useCallback(() => { setSelected(null); refocus(); }, [refocus]);
   const open = useCallback((ticker: string | null) => {
     if (ticker) opener.current = document.activeElement as HTMLElement | null;
     setSelected(ticker);
@@ -126,10 +158,11 @@ export function App() {
       <a className="skip" href="#content">{t('skip')}</a>
 
       <header className="top">
+        <h1 className="sr">{t('meta.title')}</h1>
         <div className="brand">
           <Brand height={26} />
         </div>
-        {market.status === 'ready' && (
+        {market.status !== 'error' && (
           <Search assets={all} query={query} onQuery={setQuery} onPick={pick} inputRef={searchRef} />
         )}
         <div className="prefs">
@@ -159,8 +192,8 @@ export function App() {
         </div>
       </header>
 
-      {market.status === 'ready' && (
-        <div className="toolbar">
+      {market.status !== 'error' && (
+        <section className="toolbar" aria-label={t('toolbar.label')}>
           <div className="seg" role="group" aria-label={t('toolbar.view')}>
             {(['map', 'table'] as View[]).map((v) => (
               <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{t(`toolbar.${v}`)}</button>
@@ -168,11 +201,11 @@ export function App() {
           </div>
           <div className="chips" role="group" aria-label={t('toolbar.filter')}>
             <button type="button" className="chip" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
-              {t('toolbar.all')} <small>{fmt.count(all.length)}</small>
+              {t('toolbar.all')} {ready ? <small>{fmt.count(all.length)}</small> : <small className="wait" aria-hidden="true">0.000</small>}
             </button>
             {categories.map(([code, n]) => (
               <button key={code} type="button" className="chip" aria-pressed={category === code} onClick={() => setCategory(code)}>
-                {t(`category.${code}`)} <small>{fmt.count(n)}</small>
+                {t(`category.${code}`)} {ready ? <small>{fmt.count(n)}</small> : <small className="wait" aria-hidden="true">000</small>}
               </button>
             ))}
           </div>
@@ -186,7 +219,7 @@ export function App() {
               </select>
             </label>
           )}
-        </div>
+        </section>
       )}
 
       <main id="content" className="content">

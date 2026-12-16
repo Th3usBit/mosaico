@@ -40,7 +40,7 @@ export function findMatches(assets: Asset[], query: string): Asset[] {
   const tokens = q.split(' ');
   const hits: { a: Asset; s: number }[] = [];
   for (const a of assets) {
-    const s = score(normalize(a.ticker), normalize(a.name), tokens);
+    const s = score(normalize(a.ticker), normalize(a.aka ? `${a.name} ${a.aka}` : a.name), tokens);
     if (s !== null) hits.push({ a, s });
   }
   hits.sort((x, y) => x.s - y.s || y.a.turnover - x.a.turnover || x.a.ticker.localeCompare(y.a.ticker));

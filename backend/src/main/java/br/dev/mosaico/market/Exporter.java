@@ -10,8 +10,10 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
@@ -21,6 +23,8 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 /**
@@ -29,6 +33,7 @@ import tools.jackson.databind.ObjectMapper;
  * <pre>
  * data/market.json                 mercado (sempre)
  * data/profile/TICKER.LANG.json    "Sobre" de cada ativo em pt, en e es (só em `parts=all`)
+ * data/names.json                  nome oficial e apelidos de busca (só em `parts=all`; o pregão reaproveita)
  * logos/TICKER.svg                 logos (os que faltam; em `parts=all`, todos de novo)
  * </pre>
  *
@@ -52,6 +57,10 @@ class Exporter implements ApplicationRunner {
 
 	/** O que o site lê como mercado: o mesmo formato que a tela sempre leu. */
 	public record MarketFile(Instant updatedAt, int count, String rankBasis, List<Asset> assets) {
+	}
+
+	/** Nome e apelidos de busca de um ativo. */
+	record Named(String name, String aka) {
 	}
 
 	private final MarketService market;
@@ -85,11 +94,14 @@ class Exporter implements ApplicationRunner {
 			log.warn("{} assets with a malformed code were left out.", snapshot.assets().size() - valid.size());
 		}
 		Set<String> withLogo = exportLogos(valid);
-		List<Asset> assets = valid.stream().map(a -> a.withLogo(withLogo.contains(a.ticker()))).toList();
+		if (all) exportProfiles(valid);
+		Map<String, Named> names = readNames();
+		List<Asset> assets = valid.stream().map(a -> {
+			Named n = names.get(a.ticker());
+			return (n == null ? a : a.withNames(n.name(), n.aka())).withLogo(withLogo.contains(a.ticker()));
+		}).toList();
 		write(out.resolve("data/market.json"), new MarketFile(snapshot.updatedAt(), assets.size(), market.rankBasis(), assets));
 		log.info("Market written: {} assets, {} with a logo.", assets.size(), withLogo.size());
-
-		if (all) exportProfiles(assets);
 	}
 
 	/** Grava os logos e devolve os ativos que têm um. Um logo já gravado vale enquanto não houver um novo. */
@@ -136,20 +148,43 @@ class Exporter implements ApplicationRunner {
 		}
 		Path dir = out.resolve("data/profile");
 		int written = 0;
+		Map<String, Named> names = new TreeMap<>();
 		for (Asset a : assets) {
+			String official = null;
 			for (String lang : LANGS) {
 				// Ficha da B3 e busca por nome só para os ativos do mapa; os demais, só com as cargas em lote.
 				var p = profiles.profileOf(a.ticker(), lang, a.liquid());
 				Path file = dir.resolve(a.ticker() + "." + lang + ".json");
 				if (p.isPresent()) {
 					write(file, p.get());
+					if (p.get().facts() != null) official = p.get().facts().name();
 					written++;
 				} else {
 					delete(file);
 				}
 			}
+			// A lista de preços traz só o código no nome de quase todo BDR: vale o nome da B3.
+			String name = a.name().equals(a.ticker()) && official != null && !official.isBlank() ? official : a.name();
+			String aka = profiles.akaOf(a, name);
+			if (aka != null || !name.equals(a.name())) names.put(a.ticker(), new Named(name, aka));
 		}
+		write(namesFile(), names);
 		log.info("Profiles written: {} files.", written);
+	}
+
+	private Path namesFile() {
+		return out.resolve("data/names.json");
+	}
+
+	private Map<String, Named> readNames() {
+		if (!Files.isRegularFile(namesFile())) return Map.of();
+		try {
+			return json.readValue(namesFile().toFile(), new TypeReference<Map<String, Named>>() {
+			});
+		} catch (JacksonException e) {
+			log.warn("Names file is unreadable; using the names from the price list: {}", e.toString());
+			return Map.of();
+		}
 	}
 
 	private void write(Path file, Object value) {
