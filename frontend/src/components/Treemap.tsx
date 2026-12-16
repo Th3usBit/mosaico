@@ -11,6 +11,7 @@ import { logoUrl } from '../lib/paths';
 interface Props {
   assets: Asset[];              // já filtrados por tipo
   metric: Metric;
+  totals: Map<string, number>;  // quantos ativos existem em cada tipo (o mapa mostra só os que cabem)
   matches: Set<string> | null;  // resultado da busca; null = sem busca
   selected: string | null;
   onSelect: (ticker: string | null) => void;
@@ -27,18 +28,26 @@ const MIN_TILE_W = 50;
 const MIN_TILE_H = 44;
 const MIN_TYPE_SHARE = 0.14;
 
-function buildGroups(assets: Asset[], metric: Metric, skip: Set<string>): GroupNode[] {
-  const cats = new Map<string, Map<string, { id: string; weight: number }[]>>();
+interface Weighted { id: string; category: string; sector: string; weight: number }
+
+/** O peso de cada ativo no mapa. Conta uma vez só: o encaixe repete o cálculo dos grupos dezenas de vezes. */
+function weigh(assets: Asset[], metric: Metric): Weighted[] {
+  const out: Weighted[] = [];
   for (const a of assets) {
     const raw = metric === 'turnover' ? a.turnover : a.marketCap ?? 0;
-    // O mapa mostra só ativos com logo de verdade; os demais seguem na tabela e na busca.
-    if (!(raw > 0) || !a.hasLogo || skip.has(a.ticker)) continue;
+    // Expoente menor que 1/2 aproxima o tamanho dos blocos: os pequenos continuam visíveis.
+    if (raw > 0) out.push({ id: a.ticker, category: a.category, sector: a.sector, weight: Math.pow(raw, 0.4) });
+  }
+  return out;
+}
+
+function buildGroups(items: Weighted[]): GroupNode[] {
+  const cats = new Map<string, Map<string, Weighted[]>>();
+  for (const a of items) {
     let secs = cats.get(a.category);
     if (!secs) cats.set(a.category, (secs = new Map()));
-    let leaves = secs.get(a.sector);
-    if (!leaves) secs.set(a.sector, (leaves = []));
-    // Expoente menor que 1/2 aproxima o tamanho dos blocos: os pequenos continuam visíveis.
-    leaves.push({ id: a.ticker, weight: Math.pow(raw, 0.4) });
+    const leaves = secs.get(a.sector);
+    if (leaves) leaves.push(a); else secs.set(a.sector, [a]);
   }
   // Cada tipo ocupa pelo menos uma fatia mínima do mapa, para os blocos dele também comportarem logo e dados.
   const totals = new Map<string, number>();
@@ -51,7 +60,7 @@ function buildGroups(assets: Asset[], metric: Metric, skip: Set<string>): GroupN
   }
   return [...cats].map(([key, secs]) => {
     const boost = Math.max(1, (MIN_TYPE_SHARE * grand) / (totals.get(key) || 1));
-    return { key, sectors: [...secs].map(([k, leaves]) => ({ key: k, leaves: leaves.map((l) => ({ ...l, weight: l.weight * boost })) })) };
+    return { key, sectors: [...secs].map(([k, leaves]) => ({ key: k, leaves: leaves.map((l) => ({ id: l.id, weight: l.weight * boost })) })) };
   });
 }
 
@@ -63,22 +72,22 @@ function fitLayout(assets: Asset[], metric: Metric, w: number, h: number) {
   // Só entram no mapa os ativos de maior negociação (classificados pelo exportador) e com logo de verdade.
   // O resto segue na tabela e na busca.
   const pool = assets.filter((x) => x.hasLogo && x.liquid);
-  const poolIds = new Set(pool.map((x) => x.ticker));
-  const skip = new Set(assets.filter((x) => !poolIds.has(x.ticker)).map((x) => x.ticker));
+  let items = weigh(pool, metric);
   // Posição relativa dentro do tipo (0 = o mais negociado, 1 = o menos), para sair primeiro o menos negociado de cada tipo.
   const size = new Map<string, number>();
   for (const x of pool) size.set(x.category, (size.get(x.category) ?? 0) + 1);
   const relative = new Map(pool.map((x) => [x.ticker, x.rank / (size.get(x.category) ?? 1)]));
   // Cada tipo mantém pelo menos o ativo mais negociado, para nenhum sumir do mapa.
   const protectedIds = new Set(pool.filter((x) => x.rank === 1).map((x) => x.ticker));
-  let result = layoutMap(buildGroups(assets, metric, skip), w, h);
+  let result = layoutMap(buildGroups(items), w, h);
   for (let round = 0; round < 80; round++) {
     const bad = result.tiles.filter((t) => (t.w < MIN_TILE_W || t.h < MIN_TILE_H) && !protectedIds.has(t.id));
     if (!bad.length) break;
     // Quando falta espaço, saem primeiro os menos negociados; o espaço volta aos que ficam.
     bad.sort((x, y) => (relative.get(y.id) ?? 1) - (relative.get(x.id) ?? 1));
-    for (const t of bad.slice(0, Math.max(1, Math.ceil(bad.length / 3)))) skip.add(t.id);
-    result = layoutMap(buildGroups(assets, metric, skip), w, h);
+    const out = new Set(bad.slice(0, Math.max(1, Math.ceil(bad.length / 3))).map((t) => t.id));
+    items = items.filter((x) => !out.has(x.id));
+    result = layoutMap(buildGroups(items), w, h);
   }
   return result;
 }
@@ -144,7 +153,7 @@ const Tile = memo(function Tile({ rect: t, asset: a, dim, kin, pulse, hot }: Til
   );
 });
 
-function TreemapImpl({ assets, metric, matches, selected, onSelect, onDrill }: Props) {
+function TreemapImpl({ assets, totals, metric, matches, selected, onSelect, onDrill }: Props) {
   const { t } = useTranslation();
   const fmt = useFmt();
   const host = useRef<HTMLDivElement>(null);
@@ -164,12 +173,6 @@ function TreemapImpl({ assets, metric, matches, selected, onSelect, onDrill }: P
   );
   // Se nenhum resultado da busca está no mapa, o mapa não escurece à toa.
   const dimming = !!matches && result.tiles.some((tl) => matches.has(tl.id));
-  // Quantos ativos existem em cada tipo (o mapa mostra só os que cabem).
-  const totals = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const a of assets) m.set(a.category, (m.get(a.category) ?? 0) + 1);
-    return m;
-  }, [assets]);
   const tileById = useMemo(() => new Map(result.tiles.map((tile) => [tile.id, tile])), [result]);
   // Depois de uma atualização, destaca por um instante só os ativos que mudaram de faixa de cor.
   useEffect(() => {

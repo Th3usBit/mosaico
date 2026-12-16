@@ -19,7 +19,7 @@ test.describe('brand', () => {
 
   test('the loading state shows the animated logo', async ({ page }) => {
     // O arquivo do mercado demora a chegar: enquanto isso, o logo animado.
-    await page.route('**/data/market.json', () => new Promise(() => { }));
+    await page.route('**/data/ma*.json', () => new Promise(() => { }));
     await page.goto('/');
     await expect(page.locator('.state .logo.loop')).toBeVisible();
     await expect(page.getByRole('status')).toContainText('Carregando o mercado');
@@ -91,7 +91,7 @@ test.describe('motion with purpose', () => {
     await page.clock.install();
     await openApp(page);
     await page.waitForTimeout(300);
-    await page.route('**/data/market.json', async (route) => {
+    await page.route('**/data/ma*.json', async (route) => {
       const response = await route.fetch();
       const body = await response.json();
       const a = body.assets[0];

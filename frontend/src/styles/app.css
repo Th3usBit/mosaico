@@ -177,6 +177,7 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: le
 th { position: sticky; top: 0; background: var(--paper); padding: 0; z-index: 1; }
 th button { width: 100%; padding: 10px; text-align: inherit; background: transparent; border: 0; font-weight: 600; color: var(--ink-2); }
 th.num button, td.num { text-align: right; }
+td .nm-short { display: none; }
 td.nm { max-width: 300px; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
 tr.sel td { background: color-mix(in srgb, var(--brand) 16%, transparent); }
 .code { background: transparent; border: 0; padding: 2px 4px; font: 700 15px 'IBM Plex Sans Condensed', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
@@ -200,6 +201,8 @@ td a { color: var(--ink); }
   .toolbar { padding: 10px 14px; gap: 10px; }
   .chips { flex: 1 1 100%; order: 3; }
   .content { grid-template-columns: 1fr; }
+  /* O mapa já nasce da altura final: o resumo, que chega depois, entra embaixo sem empurrar nada. */
+  .content:has(> .main) { align-content: start; }
   .side { border-left: 0; border-top: 1px solid var(--line); }
   .treemap { min-height: 460px; }
   .main { min-height: 0; }
@@ -260,7 +263,7 @@ td a { color: var(--ink); }
 .asset-logo { object-fit: contain; display: block; }
 .logo-fallback { display: inline-grid; place-items: center; font: 700 12px 'IBM Plex Sans Condensed', sans-serif; color: var(--ink-2); background: var(--paper); }
 .tile-logo { pointer-events: none; clip-path: inset(0 round 5px); }
-.codecell { display: flex; align-items: center; gap: 10px; }
+.codecell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .summary ol button { align-items: center; gap: 8px; }
 .summary ol button .t { margin-right: auto; }
 
@@ -284,6 +287,34 @@ td a { color: var(--ink); }
   /* O botão fica preso no pé da folha: sempre à mão, mesmo com o texto longo. */
   .side .detail .cta { position: sticky; bottom: -24px; z-index: 1; box-shadow: 0 12px 0 12px var(--surface); }
   .prefs .field:first-child { flex: 1.5; }
+}
+/* Celular deitado: pouca altura. O painel vira duas colunas e o botão fica no lugar dele, sem cobrir os números. */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .side .detail {
+    display: grid; grid-template-columns: minmax(190px, 2fr) 3fr; grid-template-rows: auto auto auto auto 1fr; gap: 10px 24px;
+    max-height: 88dvh; padding: 14px 20px 18px;
+  }
+  .side .detail > * { grid-column: 1; }
+  .side .detail .close { grid-column: 2; right: 12px; top: 8px; z-index: 1; }
+  .side .detail .ident { padding: 0; }
+  .side .detail .stats { grid-column: 2; grid-row: 1 / span 2; padding-right: 36px; align-self: start; }
+  .side .detail .about { grid-column: 2; grid-row: 3 / span 3; }
+  .side .detail .cta { position: static; box-shadow: none; }
+}
+/* Tabela no celular: código com o nome embaixo, preço e variação à vista. As outras colunas vêm ao deslizar, com o código preso. */
+@media (max-width: 640px) {
+  .table-wrap { padding: 0 0 20px; }
+  .table-wrap > .more, .table-wrap > .empty { margin-left: 14px; }
+  th.c-name, td.nm, th.c-category, td.ty { display: none; }
+  th.c-ticker, td.codetd { position: sticky; left: 0; }
+  th.c-ticker { z-index: 2; }
+  td.codetd { background: var(--surface); padding-left: 14px; z-index: 1; }
+  tr.sel td.codetd { background: color-mix(in srgb, var(--brand) 16%, var(--surface)); }
+  th button, td { padding-left: 6px; padding-right: 6px; }
+  th.c-ticker button { padding-left: 14px; }
+  .codecell > div { width: clamp(76px, 29vw, 190px); min-width: 0; }
+  .code { padding-left: 0; }
+  td .nm-short { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 1.3; color: var(--ink-2); }
 }
 @keyframes sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .side .detail { animation: none; } }

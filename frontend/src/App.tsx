@@ -51,9 +51,11 @@ export function App() {
   const [palette, setPalette] = useState<Palette>(loadPalette);
   const [theme, setTheme] = useState<Theme>(loadTheme);
   const searchRef = useRef<HTMLInputElement>(null);
-  const all = useMemo(() => market.data?.assets ?? [], [market.data]);
+  // Só o arquivo completo serve à busca, à tabela e ao resumo: com o do mapa, faltariam ativos.
+  const all = useMemo(() => (market.status === 'ready' ? market.data.assets : []), [market.status, market.data]);
   const selectedAsset = useMemo(() => all.find((a) => a.ticker === selected) ?? null, [all, selected]);
   const ready = market.status === 'ready';
+  const counted = market.data !== null;
 
   // Idioma, paleta e título refletidos no documento.
   useEffect(() => {
@@ -120,11 +122,13 @@ export function App() {
   }, []);
 
   const categories = useMemo(() => {
-    if (!all.length) return EXPECTED;
-    const counts = new Map<string, number>();
+    if (!market.data) return EXPECTED;
+    const counts = new Map<string, number>(market.status === 'map' ? Object.entries(market.data.totals) : []);
     for (const a of all) counts.set(a.category, (counts.get(a.category) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1]);
-  }, [all]);
+  }, [all, market.status, market.data]);
+  const totals = useMemo(() => new Map(categories), [categories]);
+  const mapAssets = useMemo(() => (market.mapAssets ?? []).filter((a) => category === 'all' || a.category === category), [market.mapAssets, category]);
   const filtered = useMemo(() => (category === 'all' ? all : all.filter((a) => a.category === category)), [all, category]);
   const matches = useMemo(() => {
     const found = findMatches(filtered, query);
@@ -201,11 +205,11 @@ export function App() {
           </div>
           <div className="chips" role="group" aria-label={t('toolbar.filter')}>
             <button type="button" className="chip" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
-              {t('toolbar.all')} {ready ? <small>{fmt.count(all.length)}</small> : <small className="wait" aria-hidden="true">0.000</small>}
+              {t('toolbar.all')} {counted ? <small>{fmt.count(market.data?.count ?? 0)}</small> : <small className="wait" aria-hidden="true">0.000</small>}
             </button>
             {categories.map(([code, n]) => (
               <button key={code} type="button" className="chip" aria-pressed={category === code} onClick={() => setCategory(code)}>
-                {t(`category.${code}`)} {ready ? <small>{fmt.count(n)}</small> : <small className="wait" aria-hidden="true">000</small>}
+                {t(`category.${code}`)} {counted ? <small>{fmt.count(n)}</small> : <small className="wait" aria-hidden="true">000</small>}
               </button>
             ))}
           </div>
@@ -223,7 +227,7 @@ export function App() {
       )}
 
       <main id="content" className="content">
-        {market.status === 'loading' && (
+        {(market.status === 'loading' || (market.status === 'map' && view === 'table')) && (
           <div className="state" role="status">
             <Logo size={64} loop />
             <p>{t('state.loading')}</p>
@@ -236,12 +240,12 @@ export function App() {
             <button type="button" className="primary" onClick={market.retry}>{t('state.retry')}</button>
           </div>
         )}
-        {market.status === 'ready' && (
+        {(ready || (market.status === 'map' && view === 'map')) && (
           <>
             <section className="main" aria-label={t(`toolbar.${view}`)}>
               {view === 'map' ? (
                 <>
-                  <Treemap assets={filtered} metric={metric} matches={matches} selected={selected}
+                  <Treemap assets={mapAssets} totals={totals} metric={metric} matches={matches} selected={selected}
                     onSelect={open} onDrill={setCategory} />
                 </>
               ) : (
@@ -249,7 +253,7 @@ export function App() {
               )}
             </section>
             <aside className="side" aria-live="polite">
-              <PanelBoundary resetKey={selectedAsset?.ticker ?? ''} fallback={<p className="panel-error" role="alert">{t('state.panelError')}</p>}>
+              {market.status === 'ready' && <><PanelBoundary resetKey={selectedAsset?.ticker ?? ''} fallback={<p className="panel-error" role="alert">{t('state.panelError')}</p>}>
                 {selectedAsset
                   ? <Detail asset={selectedAsset} onClose={closeDetail}
                       liquidTotal={all.filter((x) => x.liquid && x.category === selectedAsset.category).length} />
@@ -264,7 +268,7 @@ export function App() {
                   if (market.stale) return t(today ? 'status.stale' : 'status.staleOn', when);
                   return `${t('status.delay')} · ${t(today ? 'status.updated' : 'status.updatedOn', when)}`;
                 })()}
-              </p>
+              </p></>}
             </aside>
           </>
         )}

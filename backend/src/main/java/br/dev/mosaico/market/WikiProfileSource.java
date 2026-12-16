@@ -222,7 +222,7 @@ class WikiProfileSource implements ProfileSource {
 		Map<String, CompanySummary> byFinal = new HashMap<>();
 		for (JsonNode page : q.path("pages")) {
 			if (page.path("missing").asBoolean(false) || page.path("pageprops").has("disambiguation")) continue;
-			String text = shorten(page.path("extract").asString("").strip());
+			String text = shorten(WikiText.clean(page.path("extract").asString("")));
 			String url = page.path("fullurl").asString("");
 			if (text.isEmpty() || !url.startsWith("https://")) continue;
 			byFinal.put(page.path("title").asString(""), new CompanySummary(text, url));

@@ -21,6 +21,14 @@ export interface Market {
   assets: Asset[];
 }
 
+/** O arquivo menor, que abre o mapa antes de o completo chegar: só os ativos do mapa e quantos há em cada tipo. */
+export interface MapData {
+  updatedAt: string;
+  count: number;
+  totals: Record<string, number>;
+  assets: Asset[];
+}
+
 /** Resumo da empresa (Wikipédia). `lang` é o idioma em que o texto veio de fato. */
 /** Dados públicos de um ativo (B3, CVM e Wikidata); o que a origem não informa vem nulo. */
 export interface Facts {

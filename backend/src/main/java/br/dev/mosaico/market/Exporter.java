@@ -59,6 +59,13 @@ class Exporter implements ApplicationRunner {
 	public record MarketFile(Instant updatedAt, int count, String rankBasis, List<Asset> assets) {
 	}
 
+	/**
+	 * O que o mapa precisa para aparecer, umas quatro vezes menor que o arquivo completo: só os ativos que podem entrar nele,
+	 * mais quantos existem em cada tipo. A tela abre com este e busca o completo em seguida (tabela, busca e resumo do dia).
+	 */
+	public record MapFile(Instant updatedAt, int count, Map<String, Integer> totals, List<Asset> assets) {
+	}
+
 	/** Nome e apelidos de busca de um ativo. */
 	record Named(String name, String aka) {
 	}
@@ -100,6 +107,10 @@ class Exporter implements ApplicationRunner {
 			Named n = names.get(a.ticker());
 			return (n == null ? a : a.withNames(n.name(), n.aka())).withLogo(withLogo.contains(a.ticker()));
 		}).toList();
+		Map<String, Integer> totals = new TreeMap<>();
+		for (Asset a : assets) totals.merge(a.category(), 1, Integer::sum);
+		write(out.resolve("data/map.json"), new MapFile(snapshot.updatedAt(), assets.size(), totals,
+				assets.stream().filter(a -> a.liquid() && a.hasLogo()).toList()));
 		write(out.resolve("data/market.json"), new MarketFile(snapshot.updatedAt(), assets.size(), market.rankBasis(), assets));
 		log.info("Market written: {} assets, {} with a logo.", assets.size(), withLogo.size());
 	}

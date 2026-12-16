@@ -38,6 +38,7 @@ a cada 15 min no pregão (só preços):                   arquivos de dados do m
 - **O Java não é um servidor**: roda no Actions, grava os arquivos e termina. Quem abre o site só baixa arquivos; nenhum pedido sai do navegador para a B3, a CVM ou a Wikipédia.
 - **O repositório não guarda dados.** Tudo é gerado a cada execução e vai direto para o Pages.
 - **Se o mercado não carregar, a publicação para e o site anterior continua no ar.** A tela mostra a hora dos dados e avisa quando não conseguiu atualizar.
+- **O mapa abre primeiro.** A tela baixa `data/map.json`, só com os ativos que entram no mapa, e depois o arquivo completo, usado na busca, na tabela e no resumo do dia. Em 4G lento, é o que faz o mapa aparecer antes.
 - **Os preços podem ter até 15 minutos de atraso** (a lista pública da brapi), e o site avisa isso.
 
 O agendamento do GitHub não é garantido: em horário cheio ele descarta execuções. Por isso o pregão é disparado de fora, com `gh workflow run "Publicar no Pages"` a cada 15 minutos, e o agendamento do próprio workflow fica de reserva, de hora em hora. Repositório público sem atividade por 60 dias tem o agendamento desligado; para religar, `gh workflow enable "Publicar no Pages"`.
@@ -66,6 +67,8 @@ Todo ativo do mapa tem um resumo, montado só com fontes públicas, gratuitas e 
 | BDRs | Wikipédia da empresa estrangeira, achada pelo nome oficial na lista de BDRs da B3 | Origem, fundação, site |
 | FIIs | Montado com o informe mensal da **CVM**: segmento, gestão, início, cotistas e patrimônio | Nome oficial, segmento, administrador, patrimônio, cotistas |
 | ETFs | Texto do tipo (ações, renda fixa, cripto ou FII, pelas listas da B3) | Tipo, administrador, gestor e patrimônio, do cadastro da CVM |
+
+Do texto da Wikipédia saem só as sobras da página: códigos de bolsa e pronúncia entre parênteses, e avisos como "Este artigo é sobre…" (`WikiText`).
 
 A **Wikidata** liga cada empresa aos seus códigos na B3 e dá o artigo em pt, en e es, o ano de fundação e o site. Quando o código não está lá, a empresa é procurada pelo nome oficial e pelo nome de pregão, e só vale um resultado que seja empresa, tenha o mesmo nome (ou apelido) e, para ações, seja do Brasil. Sem artigo no idioma da pessoa, vale o português, com aviso na tela. Ativo que não aparece em nenhuma lista ganha o texto geral do seu tipo, sem dado inventado.
 

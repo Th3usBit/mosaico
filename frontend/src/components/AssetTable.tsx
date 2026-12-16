@@ -57,7 +57,7 @@ export function AssetTable({ assets, selected, onSelect }: Props) {
         <thead>
           <tr>
             {COLUMNS.map((c) => (
-              <th key={c.key} scope="col" className={c.numeric ? 'num' : ''}
+              <th key={c.key} scope="col" className={`c-${c.key}${c.numeric ? ' num' : ''}`}
                 aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
                 <button type="button" onClick={() => sortBy(c.key, c.numeric)}>
                   {t(`table.${c.label}`)}
@@ -71,9 +71,18 @@ export function AssetTable({ assets, selected, onSelect }: Props) {
         <tbody>
           {rows.slice(0, limit).map((a) => (
             <tr key={a.ticker} className={a.ticker === selected ? 'sel' : ''}>
-              <td className="codecell"><AssetLogo ticker={a.ticker} size={24} has={a.hasLogo} /><button type="button" className="code" onClick={() => onSelect(a.ticker)}>{a.ticker}</button></td>
+              <td className="codetd">
+                <div className="codecell">
+                  <AssetLogo ticker={a.ticker} size={24} has={a.hasLogo} />
+                  <div>
+                    <button type="button" className="code" onClick={() => onSelect(a.ticker)}>{a.ticker}</button>
+                    {/* No celular o nome fica aqui, e a coluna dele some: preço e variação cabem na tela. */}
+                    <span className="nm-short">{a.name}</span>
+                  </div>
+                </div>
+              </td>
               <td className="nm">{a.name}</td>
-              <td>{t(`category.${a.category}`)}</td>
+              <td className="ty">{t(`category.${a.category}`)}</td>
               <td className="num">{fmt.price(a.price)}</td>
               <td className={`num ${toneOf(a.change)}`}>{fmt.pct(a.change)}</td>
               <td className="num">{a.turnover > 0 ? fmt.money(a.turnover) : '—'}</td>

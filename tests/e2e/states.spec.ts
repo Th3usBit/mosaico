@@ -3,19 +3,19 @@ import { openApp } from './helpers';
 
 test.describe('loading, error and stale states', () => {
   test('shows a clear error with a retry that recovers', async ({ page }) => {
-    await page.route('**/data/market.json', (route) => route.fulfill({ status: 500, body: 'boom' }));
+    await page.route('**/data/ma*.json', (route) => route.fulfill({ status: 500, body: 'boom' }));
     await page.goto('/');
     const alert = page.getByRole('alert');
     await expect(alert).toContainText('Não conseguimos carregar o mercado');
     await expect(alert).toContainText('Verifique sua conexão');
-    await page.unroute('**/data/market.json');
+    await page.unroute('**/data/ma*.json');
     await alert.getByRole('button', { name: 'Tentar de novo' }).click();
     await expect(page.locator('.tile').first()).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
   });
 
   test('data from another day (weekend, holiday) shows the date too', async ({ page }) => {
-    await page.route('**/data/market.json', async (route) => {
+    await page.route('**/data/ma*.json', async (route) => {
       const response = await route.fetch();
       const body = await response.json();
       body.updatedAt = '2026-12-11T21:07:00Z'; // sexta-feira, 18:07 em Brasília
@@ -29,7 +29,7 @@ test.describe('loading, error and stale states', () => {
     await page.clock.install();
     await openApp(page);
     await page.waitForTimeout(300); // deixa o timer de atualização ser registrado antes de avançar o relógio
-    await page.route('**/data/market.json', (route) => route.abort());
+    await page.route('**/data/ma*.json', (route) => route.abort());
     await page.clock.fastForward(125_000);
     const source = page.locator('.side .source');
     await expect(source).toContainText('Mostrando os dados das');

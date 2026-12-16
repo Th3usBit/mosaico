@@ -4,6 +4,8 @@ import { expect, type Page } from '@playwright/test';
 export async function openApp(page: Page) {
   await page.goto('/');
   await expect(page.locator('.tile').first()).toBeVisible();
+  // O mapa aparece antes; a busca, a tabela e o resumo, quando o arquivo completo chega.
+  await expect(page.locator('.side .source')).toBeVisible();
 }
 
 const LANG_NAMES = { pt: 'Português', en: 'English', es: 'Español' } as const;

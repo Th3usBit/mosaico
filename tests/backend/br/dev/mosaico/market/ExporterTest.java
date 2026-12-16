@@ -67,6 +67,15 @@ class ExporterTest {
 			}
 			if (a.path("ticker").asString().equals("AAAA3")) assertFalse(a.has("aka"), "sem apelido, o campo nem vai para o arquivo");
 		}
+		JsonNode map = json.readTree(dir.resolve("data/map.json").toFile());
+		assertEquals(m.path("updatedAt"), map.path("updatedAt"));
+		assertEquals(m.path("count"), map.path("count"));
+		int counted = 0;
+		for (JsonNode n : map.path("totals")) counted += n.asInt();
+		assertEquals(m.path("count").asInt(), counted, "os totais por tipo contam todos, não só os do mapa");
+		java.util.List<JsonNode> expected = new java.util.ArrayList<>();
+		for (JsonNode a : m.path("assets")) if (a.path("liquid").asBoolean() && a.path("hasLogo").asBoolean()) expected.add(a);
+		assertEquals(expected, map.path("assets").valueStream().toList(), "o arquivo do mapa traz só quem pode entrar nele");
 		assertTrue(logo.get("AAAA3"), "o logo já gravado vale, mesmo que a lista diga que não");
 		assertTrue(logo.get("BBBB3"), "o que faltava e a lista diz existir é buscado");
 		assertFalse(logo.get("CCCC3"));
