@@ -23,6 +23,15 @@ jobs:
           java-version: "21"
           cache: maven
 
+      - name: Maven guardado
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper/dists
+          key: maven-programa-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Preparar o Maven
+        run: bash .github/baixar-maven.sh
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
