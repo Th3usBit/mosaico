@@ -26,7 +26,7 @@ class B3ListingSource implements ListingSource {
 	private static final Logger log = LoggerFactory.getLogger(B3ListingSource.class);
 	static final int PAGE = 120;
 	private static final Duration PAUSE = Duration.ofMillis(300);
-	private static final int TRIES = 3;
+	private static final int TRIES = 5;
 	private static final String JSON = "application/json";
 
 	private final WebClient web;
@@ -128,7 +128,7 @@ class B3ListingSource implements ListingSource {
 		}
 	}
 
-	/** O site da B3 tem horas lentas: uma página que não responde ganha mais duas chances antes de a carga desistir. */
+	/** O site da B3 tem horas lentas: uma página que não responde ganha mais quatro chances, cada vez com mais espera. */
 	private Optional<JsonNode> listPage(String url) {
 		for (int attempt = 1; ; attempt++) {
 			try {
@@ -136,7 +136,7 @@ class B3ListingSource implements ListingSource {
 			} catch (UncheckedIOException e) {
 				if (attempt == TRIES) throw e;
 				log.info("B3 list attempt {} failed, trying again: {}", attempt, e.getMessage());
-				WebClient.pause(PAUSE.multipliedBy(10L * attempt));
+				WebClient.pause(PAUSE.multipliedBy(10L * attempt * attempt));
 			}
 		}
 	}

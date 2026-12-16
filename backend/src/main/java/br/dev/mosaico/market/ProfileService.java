@@ -249,9 +249,16 @@ public class ProfileService {
 		if (text.isEmpty() && ref != null && order(lang).stream().anyMatch(ref.titles()::containsKey)) missed.add(root);
 		CompanySummary own = text.isEmpty() && facts.activity() == null ? OwnTexts.of(root, lang) : null;
 		if (own != null) return Optional.of(new Profile(ticker, kind, "site", lang, own.text(), own.url(), facts));
-		return Optional.of(text
-				.map(t -> new Profile(ticker, kind, "wikipedia", t.lang, t.summary.text(), t.summary.url(), facts))
-				.orElseGet(() -> new Profile(ticker, kind, "b3", null, null, B3_URL, facts)));
+		String translated = Translations.of(root, lang);
+		if (text.isPresent()) {
+			Lang t = text.get();
+			// O artigo no idioma da pessoa vale mais; sem ele, a nossa versão do artigo que existe.
+			boolean ours = !t.lang.equals(lang) && translated != null;
+			return Optional.of(new Profile(ticker, kind, "wikipedia", ours ? lang : t.lang, ours ? translated : t.summary.text(), t.summary.url(), facts));
+		}
+		// A atividade da B3 só existe em português: nos outros idiomas, o texto é a nossa versão dela.
+		boolean ours = facts.activity() != null && !"pt".equals(lang) && translated != null;
+		return Optional.of(new Profile(ticker, kind, "b3", ours ? lang : null, ours ? translated : null, B3_URL, facts));
 	}
 
 	/** Na B3, BDR com final 39 é de fundo de índice, mesmo quando o cadastro não diz. */

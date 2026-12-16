@@ -69,6 +69,8 @@ test.describe('sobre o ativo', () => {
     await setLang(page, 'en');
     await expect(about.locator('.summary-text')).toHaveAttribute('lang', 'pt');
     await expect(about.locator('.other-lang')).toHaveCount(0);
+    await expect(fact(page, 'Legal name')).toBeVisible();
+    await expect(fact(page, 'B3 sector')).toHaveCount(0); // a B3 só escreve o setor em português
   });
 
   test('BDR mostra o resumo da empresa estrangeira', async ({ page }) => {

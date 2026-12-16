@@ -175,6 +175,8 @@ class Exporter implements ApplicationRunner {
 					boolean keep = profiles.lookupFailed(a.ticker()) && hasText(file) && !hasText(p.get());
 					if (!keep) write(file, p.get());
 					if (lang.equals("pt")) coverage.add(a, p.get().kind(), keep || hasText(p.get()));
+					// Sem `lang`, o texto é a atividade da B3, que só existe em português.
+					if (!keep && hasText(p.get())) coverage.addLanguage(a, p.get().kind(), lang, p.get().lang() == null ? "pt" : p.get().lang());
 					if (p.get().facts() != null) official = p.get().facts().name();
 					written++;
 				} else {

@@ -167,12 +167,15 @@ class ProfileServiceTest {
 	void withoutAnArticleTheB3ActivityIsTheSummary() {
 		var b3 = new B3();
 		var s = service(new Wiki(Map.of()), b3, asset("LAVV3", "stock"));
-		var p = s.profileOf("LAVV3", "es").orElseThrow();
+		var p = s.profileOf("LAVV3", "pt").orElseThrow();
 		assertEquals("b3", p.source());
 		assertNull(p.summary());
 		assertEquals("Incorporação de imóveis residenciais.", p.facts().activity());
 		assertEquals("NOVO MERCADO", p.facts().listing());
-		s.profileOf("LAVV3", "pt");
+		var es = s.profileOf("LAVV3", "es").orElseThrow();
+		assertEquals("b3", es.source());
+		assertEquals("es", es.lang());
+		assertEquals(Translations.of("LAVV", "es"), es.summary(), "a B3 só escreve em português: entra a nossa versão");
 		assertEquals(1, b3.detailCalls.get(), "a ficha da B3 é pedida uma vez só");
 	}
 
@@ -264,6 +267,36 @@ class ProfileServiceTest {
 		assertEquals("b3", s.profileOf("LAVV3", "en").orElseThrow().source());
 		var withArticle = service(new Wiki(Map.of("MATD3", VALE)), new B3(), asset("MATD3", "stock"));
 		assertEquals("wikipedia", withArticle.profileOf("MATD3", "pt").orElseThrow().source());
+	}
+
+	@Test
+	void translationsFillOnlyTheLanguagesTheSourceDoesNotHave() {
+		String root = Translations.all().entrySet().stream().filter(e -> e.getValue().keySet().equals(java.util.Set.of("es")))
+				.map(Map.Entry::getKey).sorted().findFirst().orElseThrow();
+		var s = service(new Wiki(Map.of(root + "3", ITAU)), new B3(), asset(root + "3", "stock"));
+		var es = s.profileOf(root + "3", "es").orElseThrow();
+		assertEquals(Translations.of(root, "es"), es.summary());
+		assertEquals("es", es.lang());
+		assertEquals("wikipedia", es.source());
+		assertTrue(es.url().startsWith("https://pt.wikipedia.org"), "o link continua sendo o do artigo que existe");
+		assertEquals("en text of Itaú Unibanco", s.profileOf(root + "3", "en").orElseThrow().summary());
+
+		var inSpanish = new CompanyRef("Q9", Map.of("pt", "X", "es", "X"), null, null);
+		var own = service(new Wiki(Map.of(root + "3", inSpanish)), new B3(), asset(root + "3", "stock"));
+		assertEquals("es text of X", own.profileOf(root + "3", "es").orElseThrow().summary(), "o artigo no idioma vale mais");
+	}
+
+	@Test
+	void everyTranslationIsASentenceInAKnownLanguage() {
+		assertTrue(Translations.all().size() > 500);
+		Translations.all().forEach((root, texts) -> {
+			assertEquals(4, root.length(), root);
+			assertFalse(texts.isEmpty(), root);
+			texts.forEach((lang, text) -> {
+				assertTrue(ProfileService.LANGS.contains(lang), root + " " + lang);
+				assertTrue(text.length() >= 25 && text.length() <= 260 && text.endsWith("."), root + " " + lang + ": " + text);
+			});
+		});
 	}
 
 	@Test

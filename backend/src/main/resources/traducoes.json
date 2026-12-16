@@ -1,0 +1,2204 @@
+{
+  "A1AP": {
+    "pt": "Rede americana de autopeças com sede em Raleigh, Carolina do Norte. Atende oficinas e quem conserta o próprio carro.",
+    "es": "Cadena estadounidense de repuestos para autos con sede en Raleigh, Carolina del Norte. Atiende a talleres y a quienes reparan su propio auto."
+  },
+  "A1CR": {
+    "pt": "Multinacional de embalagens fundada na Austrália. Produz embalagens flexíveis, recipientes rígidos e tampas para alimentos, bebidas e remédios.",
+    "es": "Multinacional de envases fundada en Australia. Produce envases flexibles, recipientes rígidos y tapas para alimentos, bebidas y medicamentos."
+  },
+  "A1DI": {
+    "pt": "Multinacional americana de chips com sede em Wilmington, Massachusetts. É especializada em conversão de dados, processamento de sinais e controle de energia."
+  },
+  "A1EN": {
+    "pt": "Empresa americana de serviços públicos com sede em Madison, Wisconsin, que fornece energia em Iowa e Wisconsin.",
+    "es": "Empresa estadounidense de servicios públicos con sede en Madison, Wisconsin, que suministra energía en Iowa y Wisconsin."
+  },
+  "A1EP": {
+    "pt": "Empresa americana de energia elétrica, uma das maiores do setor nos Estados Unidos.",
+    "es": "Empresa estadounidense de energía eléctrica, una de las mayores del sector en Estados Unidos."
+  },
+  "A1FL": {
+    "pt": "Seguradora americana fundada em 1955, a maior fornecedora de seguros complementares dos Estados Unidos.",
+    "es": "Aseguradora estadounidense fundada en 1955, la mayor proveedora de seguros complementarios de Estados Unidos."
+  },
+  "A1GI": {
+    "es": "Empresa estadounidense de instrumentos y tecnología para laboratorios, con sede en Santa Clara, California. Nació en 1999 de una división de Hewlett-Packard."
+  },
+  "A1IV": {
+    "pt": "Fundo imobiliário americano, conhecido como Aimco, que investe em conjuntos de apartamentos.",
+    "es": "Fondo inmobiliario estadounidense, conocido como Aimco, que invierte en conjuntos de apartamentos."
+  },
+  "A1LB": {
+    "pt": "Empresa americana de química e mineração com sede em Charlotte, Carolina do Norte. Produz compostos de lítio usados em baterias de carros elétricos.",
+    "es": "Empresa estadounidense de química y minería con sede en Charlotte, Carolina del Norte. Produce compuestos de litio usados en baterías de autos eléctricos."
+  },
+  "A1LG": {
+    "pt": "Empresa americana fundada em 1997 que fabrica os alinhadores dentários transparentes Invisalign e scanners 3D para dentistas.",
+    "es": "Empresa estadounidense fundada en 1997 que fabrica los alineadores dentales transparentes Invisalign y escáneres 3D para dentistas."
+  },
+  "A1LL": {
+    "pt": "Empresa americana que oferece cartões de crédito com a marca de lojas e programas de fidelidade.",
+    "es": "Empresa estadounidense que ofrece tarjetas de crédito con la marca de tiendas y programas de fidelidad."
+  },
+  "A1LN": {
+    "pt": "Empresa biofarmacêutica americana que desenvolve tratamentos para doenças genéticas com a técnica de interferência de RNA.",
+    "es": "Empresa biofarmacéutica estadounidense que desarrolla tratamientos para enfermedades genéticas con la técnica de interferencia de ARN."
+  },
+  "A1ME": {
+    "pt": "Multinacional americana que projeta e fabrica instrumentos eletrônicos e dispositivos eletromecânicos.",
+    "es": "Multinacional estadounidense que diseña y fabrica instrumentos electrónicos y dispositivos electromecánicos."
+  },
+  "A1MP": {
+    "pt": "Empresa americana de serviços financeiros com sede em Minneapolis, Minnesota. Oferece planejamento financeiro e gestão de patrimônio.",
+    "es": "Empresa estadounidense de servicios financieros con sede en Minneapolis, Minnesota. Ofrece planificación financiera y gestión de patrimonio."
+  },
+  "A1MT": {
+    "es": "Empresa estadounidense que fabrica equipos y programas usados en la producción de chips, pantallas de computadoras y teléfonos inteligentes."
+  },
+  "A1NE": {
+    "es": "Empresa estadounidense con sede en Santa Clara, California. Desarrolla equipos y programas para redes de computadoras, como los que conectan servidores en centros de datos."
+  },
+  "A1OS": {
+    "pt": "Fabricante americana de aquecedores de água e caldeiras para casas e empresas, a maior do ramo na América do Norte. Também vende produtos para tratamento de água."
+  },
+  "A1PD": {
+    "pt": "Empresa americana que vende gases e produtos químicos para uso industrial em vários países, com sede na Pensilvânia.",
+    "es": "Empresa estadounidense que vende gases y productos químicos para uso industrial en varios países, con sede en Pensilvania."
+  },
+  "A1PH": {
+    "pt": "Empresa americana com sede em Wallingford, Connecticut. É uma das maiores fabricantes de conectores elétricos, eletrônicos e de fibra óptica, além de antenas e sensores."
+  },
+  "A1PO": {
+    "pt": "Gestora de investimentos americana que aplica principalmente em investimentos alternativos, como crédito e participações em empresas."
+  },
+  "A1PP": {
+    "pt": "Empresa americana de publicidade para celular com sede em Palo Alto, Califórnia, fundada em 2012.",
+    "es": "Empresa estadounidense de publicidad para móviles con sede en Palo Alto, California, fundada en 2012."
+  },
+  "A1RE": {
+    "pt": "Fundo imobiliário com sede em Pasadena, Califórnia. Investe em escritórios e laboratórios alugados para empresas de ciências da vida e tecnologia.",
+    "es": "Fondo inmobiliario con sede en Pasadena, California. Invierte en oficinas y laboratorios alquilados a empresas de ciencias de la vida y tecnología."
+  },
+  "A1RG": {
+    "pt": "Farmacêutica belgo-holandesa que desenvolve tratamentos com anticorpos para doenças autoimunes e câncer.",
+    "es": "Farmacéutica belga-neerlandesa que desarrolla tratamientos con anticuerpos para enfermedades autoinmunes y cáncer."
+  },
+  "A1SU": {
+    "pt": "Empresa com sede em Atlanta que oferece seguros especializados e produtos de gestão de riscos em vários países.",
+    "es": "Empresa con sede en Atlanta que ofrece seguros especializados y productos de gestión de riesgos en varios países."
+  },
+  "A1TM": {
+    "pt": "Distribuidora de gás natural com sede em Dallas, Texas, uma das maiores dos Estados Unidos.",
+    "es": "Distribuidora de gas natural con sede en Dallas, Texas, una de las mayores de Estados Unidos."
+  },
+  "A1TT": {
+    "pt": "Seguradora americana com sede em Illinois. Foi fundada em 1931 como parte da rede de lojas Sears e se separou em 1993."
+  },
+  "A1WK": {
+    "pt": "Empresa americana de serviço público que fornece água e tratamento de esgoto nos Estados Unidos por meio de suas subsidiárias."
+  },
+  "A2LC": {
+    "es": "Empresa suizo-estadounidense especializada en productos para los ojos, con sede en Ginebra."
+  },
+  "A2MB": {
+    "pt": "Empresa americana que projeta chips para vídeo em alta definição, processamento de imagens e visão computacional.",
+    "es": "Empresa estadounidense que diseña chips para video de alta definición, procesamiento de imágenes y visión por computadora."
+  },
+  "A2RE": {
+    "pt": "Gestora global de investimentos alternativos fundada em 1997. Atua em crédito, participações em empresas e imóveis.",
+    "es": "Gestora mundial de inversiones alternativas fundada en 1997. Actúa en crédito, participaciones en empresas e inmuebles."
+  },
+  "A2RR": {
+    "pt": "Empresa biofarmacêutica com sede em Pasadena, Califórnia, que desenvolve tratamentos com a técnica de interferência de RNA.",
+    "es": "Empresa biofarmacéutica con sede en Pasadena, California, que desarrolla tratamientos con la técnica de interferencia de ARN."
+  },
+  "A2RW": {
+    "es": "Empresa estadounidense con sede en Centennial, Colorado, que distribuye componentes electrónicos y productos informáticos."
+  },
+  "A2SO": {
+    "pt": "Rede americana de lojas de artigos esportivos com sede no Texas.",
+    "es": "Cadena estadounidense de tiendas de artículos deportivos con sede en Texas."
+  },
+  "A2XO": {
+    "es": "Empresa estadounidense, antes llamada Taser International, que desarrolla tecnología y armas para policías, militares y civiles. Su producto más conocido es la pistola eléctrica Taser."
+  },
+  "A2ZT": {
+    "pt": "Empresa americana fundada em 1978, antes chamada Brooks Automation. Presta serviços para ciências da vida, como genômica e armazenamento de amostras a frio.",
+    "es": "Empresa estadounidense fundada en 1978, antes llamada Brooks Automation. Presta servicios para ciencias de la vida, como genómica y almacenamiento de muestras en frío."
+  },
+  "AALR": {
+    "en": "Provides diagnostic medicine services in Brazil.",
+    "es": "Presta servicios de medicina diagnóstica en Brasil."
+  },
+  "ABBV": {
+    "pt": "Farmacêutica americana com sede em North Chicago, Illinois, que produz medicamentos para diversos problemas de saúde."
+  },
+  "ABCB": {
+    "en": "Brazilian bank that offers credit and other banking services authorized by the Central Bank of Brazil.",
+    "es": "Banco brasileño que ofrece crédito y otros servicios bancarios autorizados por el Banco Central de Brasil."
+  },
+  "ADPR": {
+    "es": "Empresa estadounidense con sede en Roseland, Nueva Jersey, que presta servicios administrativos a otras empresas."
+  },
+  "AERI": {
+    "en": "Brazilian maker of blades for wind turbines, located in the Pecém industrial and port complex, in the state of Ceará.",
+    "es": "Fabricante brasileña de palas para aerogeneradores, ubicada en el complejo industrial y portuario de Pecém, en el estado de Ceará."
+  },
+  "AFLT": {
+    "en": "Electric power transmission company in Brazil.",
+    "es": "Empresa de transmisión de energía eléctrica en Brasil."
+  },
+  "AGRO": {
+    "en": "Brazilian company that buys farmland, develops its infrastructure and productivity and then sells the properties.",
+    "es": "Empresa brasileña que compra tierras agrícolas, desarrolla su infraestructura y productividad y luego vende las propiedades."
+  },
+  "AGXY": {
+    "en": "Sells farm supplies in Brazil, such as fertilizers, biological pesticides, inoculants and seeds, and trades grains.",
+    "es": "Vende insumos agrícolas en Brasil, como fertilizantes, defensivos biológicos, inoculantes y semillas, y comercializa granos."
+  },
+  "ALLD": {
+    "en": "Develops digital platforms for selling technology services and provides logistics and product distribution in Brazil.",
+    "es": "Desarrolla plataformas digitales para la venta de servicios de tecnología y ofrece logística y distribución de productos en Brasil."
+  },
+  "ALOS": {
+    "en": "The largest shopping mall operator in Brazil, created in 2023 from the merger of Aliansce Sonae and brMalls. It manages malls in every region of the country.",
+    "es": "La mayor administradora de centros comerciales de Brasil, creada en 2023 con la fusión de Aliansce Sonae y brMalls. Gestiona centros en todas las regiones del país."
+  },
+  "ALPA": {
+    "es": "Empresa de calzado y textiles con sede en Brasil, fundada en 1907. Es dueña de la marca de sandalias Havaianas."
+  },
+  "ALPK": {
+    "en": "Brazilian company with activities in advertising, management of intangible assets and personal services, according to its B3 filing.",
+    "es": "Empresa brasileña con actividades de publicidad, gestión de activos intangibles y servicios personales, según su registro en la B3."
+  },
+  "AMAR": {
+    "en": "Brazilian chain of women's fashion and lingerie stores, with shops in every region of the country.",
+    "es": "Cadena brasileña de tiendas de moda femenina y lencería, con presencia en todas las regiones del país."
+  },
+  "AMOB": {
+    "en": "Sells new and used vehicles, tractors and machinery in Brazil, as well as parts and accessories, and transports cargo by road.",
+    "es": "Vende vehículos, tractores y máquinas nuevos y usados en Brasil, además de repuestos y accesorios, y transporta carga por carretera."
+  },
+  "ANIM": {
+    "en": "Brazilian private higher education group, one of the largest in the country by number of students.",
+    "es": "Grupo privado brasileño de educación superior, uno de los mayores del país por número de alumnos."
+  },
+  "ARML": {
+    "en": "Rents out heavy machinery and equipment in Brazil.",
+    "es": "Alquila máquinas y equipos pesados en Brasil."
+  },
+  "ARNC": {
+    "pt": "Empresa americana do setor aeroespacial com sede em Pittsburgh, Pensilvânia. Fabrica peças para motores a jato, fixadores e estruturas de titânio.",
+    "es": "Empresa estadounidense del sector aeroespacial con sede en Pittsburgh, Pensilvania. Fabrica piezas para motores a reacción, fijaciones y estructuras de titanio."
+  },
+  "ASAI": {
+    "es": "Cadena brasileña de mayoristas de autoservicio fundada en 1974 en São Paulo, con cientos de tiendas en el país."
+  },
+  "ATED": {
+    "en": "Publishes books, magazines and educational content about finance, offers professional training and manages its own capital.",
+    "es": "Publica libros, revistas y contenido educativo sobre finanzas, ofrece formación profesional y administra su propio capital."
+  },
+  "AUAU": {
+    "en": "Brazilian pet retailer. It sells animals, pet food and supplies, veterinary medicines, and plants and flowers.",
+    "es": "Minorista brasileña del sector de mascotas. Vende animales, alimentos y artículos para mascotas, medicamentos veterinarios, plantas y flores."
+  },
+  "AURA": {
+    "es": "Minera canadiense que explora y opera proyectos de oro, cobre y otros metales en las Américas, incluido Brasil."
+  },
+  "AURE": {
+    "en": "Brazilian company that generates renewable energy and trades electricity. It was formed from the energy assets of Votorantim and the Canadian fund CPP Investments, including CESP.",
+    "es": "Empresa brasileña que genera energía renovable y comercializa electricidad. Surgió de los activos de energía de Votorantim y del fondo canadiense CPP Investments, incluida la CESP."
+  },
+  "AVLL": {
+    "en": "Brazilian urban developer specializing in planned neighborhoods and low-rise residential communities, known for the Alphaville districts.",
+    "es": "Urbanizadora brasileña especializada en barrios planificados y urbanizaciones de casas, conocida por los barrios Alphaville."
+  },
+  "AZEV": {
+    "en": "Brazilian builder that carries out heavy construction works for government bodies and private companies.",
+    "es": "Constructora brasileña que ejecuta obras de construcción pesada para organismos públicos y empresas privadas."
+  },
+  "AZOI": {
+    "es": "La mayor minorista de repuestos y accesorios para autos de Estados Unidos, fundada en 1979."
+  },
+  "AZTE": {
+    "en": "Holds stakes in other companies, mainly in the exploration and production of oil and natural gas.",
+    "es": "Participa en otras empresas, principalmente de exploración y producción de petróleo y gas natural."
+  },
+  "AZZA": {
+    "en": "Brazilian fashion company. It makes and sells clothing and works with leather, wool and other animal-based materials.",
+    "es": "Empresa brasileña de moda. Fabrica y vende prendas de vestir y trabaja con cueros, lanas y otros materiales de origen animal."
+  },
+  "B1BW": {
+    "es": "Minorista estadounidense con sede en Columbus, Ohio, antes llamada L Brands, dueña de la marca Bath & Body Works."
+  },
+  "B1DX": {
+    "pt": "Multinacional americana de tecnologia médica, conhecida como BD. Fabrica e vende dispositivos médicos, instrumentos e reagentes.",
+    "es": "Multinacional estadounidense de tecnología médica, conocida como BD. Fabrica y vende dispositivos médicos, instrumentos y reactivos."
+  },
+  "B1KR": {
+    "pt": "Empresa americana de tecnologia para energia com sedes em Houston e Londres, uma das maiores em serviços para campos de petróleo.",
+    "es": "Empresa estadounidense de tecnología para energía con sedes en Houston y Londres, una de las mayores en servicios para campos petroleros."
+  },
+  "B1ME": {
+    "pt": "Multinacional farmacêutica fundada em 2010, antes chamada BeiGene, que desenvolve medicamentos contra o câncer.",
+    "es": "Multinacional farmacéutica fundada en 2010, antes llamada BeiGene, que desarrolla medicamentos contra el cáncer."
+  },
+  "B1MR": {
+    "pt": "Empresa americana de biotecnologia com sede em San Rafael, Califórnia, presente em vários continentes.",
+    "es": "Empresa estadounidense de biotecnología con sede en San Rafael, California, presente en varios continentes."
+  },
+  "B1RF": {
+    "pt": "Empresa americana de tecnologia financeira e serviços corporativos, criada em 2007 ao se separar da Automatic Data Processing (ADP).",
+    "es": "Empresa estadounidense de tecnología financiera y servicios corporativos, creada en 2007 al separarse de Automatic Data Processing (ADP)."
+  },
+  "B1SX": {
+    "es": "Empresa estadounidense que fabrica dispositivos médicos usados en procedimientos poco invasivos, como los de cardiología y radiología."
+  },
+  "B2AP": {
+    "pt": "Grupo financeiro peruano com presença também na Colômbia, na Bolívia, no Chile, no Panamá e nos Estados Unidos. Atua em banco, seguros e previdência.",
+    "en": "Peruvian financial group that also operates in Colombia, Bolivia, Chile, Panama and the United States. Its businesses include banking, insurance and pensions."
+  },
+  "B2HI": {
+    "pt": "Empresa americana com sede em San Jose, Califórnia. Oferece programas na nuvem que automatizam as finanças de pequenas empresas.",
+    "es": "Empresa estadounidense con sede en San José, California. Ofrece programas en la nube que automatizan las finanzas de pequeñas empresas."
+  },
+  "B2LN": {
+    "pt": "Empresa americana de software na nuvem que automatiza o fechamento contábil e financeiro de outras empresas.",
+    "es": "Empresa estadounidense de software en la nube que automatiza el cierre contable y financiero de otras empresas."
+  },
+  "B2MB": {
+    "pt": "Empresa americana dona do Bumble, aplicativo de relacionamento e amizade lançado em 2014, e do Badoo."
+  },
+  "B2RK": {
+    "pt": "Fabricante americana de instrumentos científicos para pesquisa de moléculas e materiais, com sede em Billerica, Massachusetts.",
+    "es": "Fabricante estadounidense de instrumentos científicos para la investigación de moléculas y materiales, con sede en Billerica, Massachusetts."
+  },
+  "B2YN": {
+    "pt": "Empresa americana fundada em 2009 por Ethan Brown, que fabrica alternativas à carne feitas de plantas."
+  },
+  "BALM": {
+    "en": "Brazilian maker of medical, hospital and orthopedic devices and instruments.",
+    "es": "Fabricante brasileña de aparatos e instrumentos médicos, hospitalarios y ortopédicos."
+  },
+  "BAUH": {
+    "en": "Brazilian food company. It makes and sells ham, sausages, mortadella, pâtés, hamburgers and cheese bread.",
+    "es": "Empresa brasileña de alimentos. Produce y vende jamón, embutidos, mortadela, patés, hamburguesas y pan de queso."
+  },
+  "BAZA": {
+    "en": "Brazilian bank with the federal government as its largest shareholder. It operates mainly in the states of the Amazon region.",
+    "es": "Banco brasileño con el gobierno federal como mayor accionista. Actúa principalmente en los estados de la región amazónica."
+  },
+  "BBSE": {
+    "en": "The insurance company of Banco do Brasil, created in 2012 when the bank separated its insurance division.",
+    "es": "Empresa de seguros del Banco do Brasil, creada en 2012 cuando el banco separó su división de seguros."
+  },
+  "BDLL": {
+    "en": "Brazilian maker of capital goods, with products and services for metallurgy, materials handling, oil and gas, energy and steel.",
+    "es": "Fabricante brasileña de bienes de capital, con productos y servicios para metalurgia, movimiento de materiales, petróleo y gas, energía y acero."
+  },
+  "BEEF": {
+    "es": "Empresa brasileña de alimentos fundada en 1924 en Barretos. Procesa y vende carne, cueros y derivados y exporta ganado vivo."
+  },
+  "BEES": {
+    "es": "Banco brasileño creado en 1937 y controlado por el estado de Espírito Santo, donde tiene la mayor red bancaria."
+  },
+  "BGIP": {
+    "en": "Brazilian bank, known as Banese, with the state government of Sergipe as its largest shareholder.",
+    "es": "Banco brasileño, conocido como Banese, con el gobierno del estado de Sergipe como mayor accionista."
+  },
+  "BHIA": {
+    "es": "Grupo minorista brasileño, dueño de las cadenas Casas Bahia y Pontofrio, con tiendas físicas y en línea, y de la fábrica de muebles Bartira."
+  },
+  "BIED": {
+    "en": "Brazilian education company, with services from preschool to high school, directly or through other companies.",
+    "es": "Empresa brasileña de educación, con servicios desde preescolar hasta la enseñanza media, de forma directa o mediante otras empresas."
+  },
+  "BIOM": {
+    "en": "Brazilian company that develops and sells biotechnology medicines, through partnerships and its own manufacturing.",
+    "es": "Empresa brasileña que desarrolla y vende medicamentos biotecnológicos, mediante alianzas y fabricación propia."
+  },
+  "BKNG": {
+    "es": "Empresa estadounidense de viajes con sede en Norwalk, Connecticut. Es dueña de sitios de reservas y comparación de precios, como Booking.com."
+  },
+  "BLAU": {
+    "en": "Brazilian pharmaceutical company that researches, makes and sells high-complexity medicines.",
+    "es": "Farmacéutica brasileña que investiga, fabrica y vende medicamentos de alta complejidad."
+  },
+  "BMEB": {
+    "en": "Brazilian full-service bank.",
+    "es": "Banco múltiple brasileño."
+  },
+  "BMGB": {
+    "es": "Banco brasileño con sede en São Paulo, fundado en 1930 en Belo Horizonte."
+  },
+  "BMIN": {
+    "en": "Brazilian investment bank, focused on investments and financing.",
+    "es": "Banco de inversión brasileño, dedicado a inversiones y financiamientos."
+  },
+  "BMKS": {
+    "en": "Brazilian maker of Monark bicycles.",
+    "es": "Fabricante brasileña de las bicicletas Monark."
+  },
+  "BMOB": {
+    "en": "Brazilian technology company that develops and licenses software.",
+    "es": "Empresa brasileña de tecnología que desarrolla y licencia programas de computación."
+  },
+  "BOBR": {
+    "es": "Fabricante brasileña de productos de limpieza e higiene del hogar, fundada en 1948 en São Paulo y conocida por su lana de acero."
+  },
+  "BOXP": {
+    "pt": "Fundo imobiliário americano, antes chamado Boston Properties, que investe em prédios de escritórios em cidades como Boston, Nova York e São Francisco."
+  },
+  "BRAP": {
+    "es": "Holding brasileño creado en 2000 a partir de una separación del banco Bradesco."
+  },
+  "BRAV": {
+    "en": "Brazilian oil and gas producer created from the merger of Enauta and 3R Petroleum. It focuses on recovering and improving fields already in production.",
+    "es": "Productora brasileña de petróleo y gas creada con la fusión de Enauta y 3R Petroleum. Se dedica a recuperar y mejorar campos que ya están en producción."
+  },
+  "BRST": {
+    "en": "Brazilian telecom company and internet provider founded in 1997 in the state of Ceará, with operations in the Northeast of the country.",
+    "es": "Empresa brasileña de telecomunicaciones y proveedora de internet fundada en 1997 en el estado de Ceará, con actuación en el Nordeste del país."
+  },
+  "C1AB": {
+    "pt": "Empresa americana de internet banda larga, TV a cabo e telefone, que atende com a marca Sparklight.",
+    "es": "Empresa estadounidense de internet de banda ancha, televisión por cable y telefonía, que atiende con la marca Sparklight."
+  },
+  "C1AG": {
+    "pt": "Empresa americana de alimentos, antes chamada ConAgra Foods. Vende produtos de várias marcas em supermercados e restaurantes."
+  },
+  "C1AH": {
+    "es": "Empresa estadounidense de salud con sede en Dublin, Ohio, que distribuye medicamentos y productos médicos."
+  },
+  "C1BL": {
+    "es": "Compañía de seguros de bienes y accidentes, una de las mayores del mundo en su sector."
+  },
+  "C1BO": {
+    "pt": "Empresa americana que opera bolsas, antes chamada Chicago Board Options Exchange. É dona da maior bolsa de opções dos Estados Unidos.",
+    "es": "Empresa estadounidense que opera bolsas, antes llamada Chicago Board Options Exchange. Es dueña de la mayor bolsa de opciones de Estados Unidos."
+  },
+  "C1BR": {
+    "pt": "Empresa americana de serviços e investimentos em imóveis comerciais, com sede em Dallas, Texas."
+  },
+  "C1CJ": {
+    "pt": "Empresa canadense de urânio com sede em Saskatoon, a maior do ramo com ações em bolsa.",
+    "es": "Empresa canadiense de uranio con sede en Saskatoon, la mayor del sector que cotiza en bolsa."
+  },
+  "C1DN": {
+    "es": "Multinacional estadounidense con sede en San José, California, que desarrolla programas usados para diseñar chips y sistemas electrónicos."
+  },
+  "C1DP": {
+    "pt": "Fundo imobiliário que investe em prédios de escritórios ligados a instalações de defesa do governo dos Estados Unidos.",
+    "es": "Fondo inmobiliario que invierte en edificios de oficinas vinculados a instalaciones de defensa del gobierno de Estados Unidos."
+  },
+  "C1DW": {
+    "pt": "Empresa americana que fornece produtos e serviços de tecnologia para empresas, governos, escolas e hospitais nos Estados Unidos, no Reino Unido e no Canadá.",
+    "es": "Empresa estadounidense que suministra productos y servicios de tecnología a empresas, gobiernos, escuelas y hospitales en Estados Unidos, el Reino Unido y Canadá."
+  },
+  "C1FI": {
+    "pt": "Fabricante e distribuidora americana de fertilizantes agrícolas, como amônia e ureia, com sede em Northbrook, Illinois.",
+    "es": "Fabricante y distribuidora estadounidense de fertilizantes agrícolas, como amoníaco y urea, con sede en Northbrook, Illinois."
+  },
+  "C1GP": {
+    "pt": "Empresa americana fundada em 1987 que fornece dados, análises e marketing para o mercado de imóveis comerciais.",
+    "es": "Empresa estadounidense fundada en 1987 que ofrece datos, análisis y marketing para el mercado de inmuebles comerciales."
+  },
+  "C1HT": {
+    "es": "La mayor empresa de telecomunicaciones de Taiwán, con sede en Taipéi."
+  },
+  "C1IC": {
+    "pt": "Multinacional americana de planos de saúde e seguros, com sede em Bloomfield, Connecticut."
+  },
+  "C1NC": {
+    "pt": "Empresa americana de saúde que administra planos públicos e privados, com sede em Clayton, Missouri.",
+    "es": "Empresa estadounidense de salud que administra planes públicos y privados, con sede en Clayton, Misuri."
+  },
+  "C1NS": {
+    "pt": "Empresa americana de materiais especiais e produtos químicos com sede em Irving, Texas, antes conhecida como Hoechst Celanese.",
+    "es": "Empresa estadounidense de materiales especiales y productos químicos con sede en Irving, Texas, antes conocida como Hoechst Celanese."
+  },
+  "C1OO": {
+    "pt": "Empresa de dispositivos médicos com sede em San Ramon, Califórnia, dona da fabricante de lentes de contato CooperVision.",
+    "es": "Empresa de dispositivos médicos con sede en San Ramon, California, dueña del fabricante de lentes de contacto CooperVision."
+  },
+  "C1PR": {
+    "pt": "Multinacional que faz leilões de veículos pela internet para seguradoras, locadoras e financeiras.",
+    "es": "Multinacional que realiza subastas de vehículos por internet para aseguradoras, empresas de alquiler y financieras."
+  },
+  "C1RB": {
+    "es": "Empresa estadounidense con sede en Sunnyvale, California. Desarrolla chips, supercomputadoras y programas para inteligencia artificial."
+  },
+  "C1TA": {
+    "pt": "Empresa americana com sede em Mason, Ohio, que fornece uniformes, tapetes e produtos de limpeza e primeiros socorros para outras empresas.",
+    "es": "Empresa estadounidense con sede en Mason, Ohio, que suministra uniformes, alfombras y productos de limpieza y primeros auxilios a otras empresas."
+  },
+  "C1TV": {
+    "es": "Empresa estadounidense de semillas y productos químicos para la agricultura, que antes era la unidad agrícola de DowDuPont."
+  },
+  "C2AC": {
+    "pt": "Multinacional americana de defesa e tecnologia, conhecida simplesmente como CACI.",
+    "es": "Multinacional estadounidense de defensa y tecnología, conocida simplemente como CACI."
+  },
+  "C2GN": {
+    "pt": "Fabricante americana de sistemas de visão para máquinas, usados nas fábricas para identificar peças e encontrar defeitos.",
+    "es": "Fabricante estadounidense de sistemas de visión para máquinas, usados en las fábricas para identificar piezas y detectar defectos."
+  },
+  "C2HD": {
+    "pt": "Empresa americana dona do hipódromo Churchill Downs, em Louisville, Kentucky, e de outros hipódromos e negócios pelo país.",
+    "es": "Empresa estadounidense dueña del hipódromo Churchill Downs, en Louisville, Kentucky, y de otros hipódromos y negocios en el país."
+  },
+  "C2HP": {
+    "pt": "Empresa americana com sede em Campbell, Califórnia, que opera uma rede de recarga para veículos elétricos.",
+    "es": "Empresa estadounidense con sede en Campbell, California, que opera una red de recarga para vehículos eléctricos."
+  },
+  "C2OL": {
+    "pt": "Conglomerado colombiano, antes chamado Grupo Bancolombia, dedicado principalmente a atividades financeiras.",
+    "en": "Colombian conglomerate, formerly called Grupo Bancolombia, engaged mainly in financial activities."
+  },
+  "C2PT": {
+    "pt": "Fundo imobiliário americano que investe em apartamentos nos Estados Unidos.",
+    "es": "Fondo inmobiliario estadounidense que invierte en apartamentos en Estados Unidos."
+  },
+  "C2RN": {
+    "pt": "Multinacional americana de software que desenvolve assistentes de inteligência artificial, principalmente para carros.",
+    "es": "Multinacional estadounidense de software que desarrolla asistentes de inteligencia artificial, principalmente para autos."
+  },
+  "C2RS": {
+    "pt": "Empresa suíço-americana de biotecnologia com sede em Zug, na Suíça, uma das primeiras dedicadas à edição genética com CRISPR.",
+    "es": "Empresa suizo-estadounidense de biotecnología con sede en Zug, Suiza, una de las primeras dedicadas a la edición genética con CRISPR."
+  },
+  "CAML": {
+    "en": "Brazilian food company based in São Paulo, a leader in processing and selling rice and beans in Brazil and South America.",
+    "es": "Empresa brasileña de alimentos con sede en São Paulo, líder en el procesamiento y la venta de arroz y frijoles en Brasil y América del Sur."
+  },
+  "CAON": {
+    "es": "Uno de los mayores bancos de Estados Unidos, con sede en Virginia y operaciones también en Canadá y el Reino Unido."
+  },
+  "CASH": {
+    "en": "Brazilian company created in 2011 that offers discount coupons and returns to the shopper part of what was spent in partner online stores (cashback).",
+    "es": "Empresa brasileña creada en 2011 que ofrece cupones de descuento y devuelve al cliente parte de lo gastado en tiendas en línea asociadas (cashback)."
+  },
+  "CBAV": {
+    "es": "Una de las mayores empresas de aluminio de Brasil y América Latina, con producción iniciada en 1955."
+  },
+  "CBEE": {
+    "en": "Electricity distributor in Brazil.",
+    "es": "Distribuidora de energía eléctrica en Brasil."
+  },
+  "CCTY": {
+    "en": "Brazilian real estate developer that also holds stakes in other companies.",
+    "es": "Promotora inmobiliaria brasileña que también participa en otras empresas."
+  },
+  "CEAB": {
+    "en": "The Brazilian operation of the C&A fashion chain. It sells clothing, footwear, accessories, beauty products and electronics.",
+    "es": "Operación brasileña de la cadena de moda C&A. Vende ropa, calzado, accesorios, productos de belleza y electrónicos."
+  },
+  "CEBR": {
+    "en": "Brazilian holding company, known as CEB, that controls electric power companies in the Central-West of the country.",
+    "es": "Holding brasileño, conocido como CEB, que controla empresas de energía eléctrica en el Centro-Oeste del país."
+  },
+  "CEDO": {
+    "en": "Brazilian textile manufacturer.",
+    "es": "Fabricante textil brasileña."
+  },
+  "CEEB": {
+    "en": "Electricity distributor that serves almost all of the Brazilian state of Bahia. It belongs to Neoenergia, of the Spanish group Iberdrola.",
+    "es": "Distribuidora de energía eléctrica que atiende casi todo el estado brasileño de Bahía. Pertenece a Neoenergia, del grupo español Iberdrola."
+  },
+  "CEED": {
+    "en": "Electricity distributor in the Brazilian state of Rio Grande do Sul, part of the Equatorial group since 2021.",
+    "es": "Distribuidora de energía eléctrica en el estado brasileño de Rio Grande do Sul, del grupo Equatorial desde 2021."
+  },
+  "CEGG": {
+    "pt": "Empresa americana com sede em Baltimore, Maryland, que fornece energia elétrica, gás natural e serviços de gestão de energia.",
+    "es": "Empresa estadounidense con sede en Baltimore, Maryland, que suministra electricidad, gas natural y servicios de gestión de energía."
+  },
+  "CEGR": {
+    "en": "Distributes natural gas in the metropolitan area of Rio de Janeiro state, in Brazil.",
+    "es": "Distribuye gas natural en la región metropolitana del estado de Río de Janeiro, en Brasil."
+  },
+  "CGAS": {
+    "es": "Empresa brasileña que distribuye gas natural por red en el estado de São Paulo, controlada por Compass, del grupo Cosan."
+  },
+  "CGRA": {
+    "en": "Brazilian retailer of clothing and household goods.",
+    "es": "Minorista brasileña de ropa y artículos para el hogar."
+  },
+  "CHCM": {
+    "es": "Empresa estadounidense de telecomunicaciones y medios con sede en Stamford, Connecticut. Vende sus servicios con la marca Spectrum."
+  },
+  "CHDC": {
+    "pt": "Empresa americana com sede em Ewing, Nova Jersey, que fabrica e vende produtos para casa e de cuidado pessoal.",
+    "es": "Empresa estadounidense con sede en Ewing, Nueva Jersey, que fabrica y vende productos para el hogar y de cuidado personal."
+  },
+  "CHME": {
+    "pt": "Empresa americana com sede em Chicago que opera bolsas de derivativos, como contratos futuros e opções, e faz a compensação dessas operações."
+  },
+  "CINF": {
+    "pt": "Grupo americano de seguros, dedicado principalmente a seguros de bens e de responsabilidade civil.",
+    "es": "Grupo estadounidense de seguros, dedicado principalmente a seguros de bienes y de responsabilidad civil."
+  },
+  "CLOV": {
+    "pt": "Empresa americana de saúde fundada em 2014 que oferece planos Medicare Advantage, voltados principalmente a idosos.",
+    "es": "Empresa estadounidense de salud fundada en 2014 que ofrece planes Medicare Advantage, dirigidos sobre todo a personas mayores."
+  },
+  "CLSC": {
+    "es": "La mayor empresa de energía eléctrica del estado brasileño de Santa Catarina, donde genera, transmite y distribuye electricidad."
+  },
+  "CMIN": {
+    "en": "Brazilian mining company of the CSN group. It mines and sells iron ore and also works in port infrastructure and power generation.",
+    "es": "Minera brasileña del grupo CSN. Extrae y vende mineral de hierro y también actúa en infraestructura portuaria y generación de energía."
+  },
+  "COCE": {
+    "en": "Electricity distributor in the Brazilian state of Ceará.",
+    "es": "Distribuidora de energía eléctrica en el estado brasileño de Ceará."
+  },
+  "COGN": {
+    "es": "Empresa brasileña de educación, antes llamada Kroton. Actúa en educación básica, superior y continua."
+  },
+  "CPFE": {
+    "es": "Grupo brasileño de energía con sede en Campinas que genera, transmite, distribuye y comercializa electricidad."
+  },
+  "CPLE": {
+    "es": "Empresa brasileña de energía, conocida como Copel, que genera, transmite y distribuye electricidad en el estado de Paraná."
+  },
+  "CPRL": {
+    "pt": "Empresa canadense de ferrovias com sede em Calgary, conhecida como CPKC e chamada Canadian Pacific Railway até 2023."
+  },
+  "CRIN": {
+    "es": "Empresa estadounidense de ropa infantil fundada en 1865. Vende en sus tiendas Carter's y OshKosh B'gosh, en línea y en otras cadenas."
+  },
+  "CRPG": {
+    "en": "Produces and sells chemicals in Brazil, especially white titanium pigment.",
+    "es": "Produce y vende productos químicos en Brasil, en especial pigmento blanco de titanio."
+  },
+  "CSAN": {
+    "es": "Conglomerado brasileño con negocios en azúcar, etanol, energía, lubricantes y logística."
+  },
+  "CSED": {
+    "en": "Brazilian education company that provides teaching services and holds stakes in other companies in the sector.",
+    "es": "Empresa brasileña de educación que presta servicios de enseñanza y participa en otras empresas del sector."
+  },
+  "CSMG": {
+    "en": "Water and sewage company, known as Copasa, that serves the Brazilian state of Minas Gerais. It is based in Belo Horizonte.",
+    "es": "Empresa de agua y saneamiento, conocida como Copasa, que atiende el estado brasileño de Minas Gerais. Tiene su sede en Belo Horizonte."
+  },
+  "CSUD": {
+    "en": "Brazilian company that processes electronic payments for other companies and runs customer service centers and loyalty programs.",
+    "es": "Empresa brasileña que procesa pagos electrónicos para otras empresas y gestiona centros de atención y programas de fidelidad."
+  },
+  "CSXC": {
+    "pt": "Empresa americana de transporte ferroviário e imóveis na América do Norte, criada em 1980.",
+    "es": "Empresa estadounidense de transporte ferroviario e inmuebles en América del Norte, creada en 1980."
+  },
+  "CTAX": {
+    "en": "Brazilian holding company based in São Paulo, one of the largest groups in the country in customer service for other companies.",
+    "es": "Holding brasileño con sede en São Paulo, uno de los mayores grupos del país en servicios de atención al cliente para otras empresas."
+  },
+  "CTKA": {
+    "en": "Brazilian textile company that makes and sells yarns, fabrics and other textile products.",
+    "es": "Empresa textil brasileña que fabrica y vende hilos, telas y otros productos textiles."
+  },
+  "CURY": {
+    "en": "Brazilian builder and real estate developer.",
+    "es": "Constructora y promotora inmobiliaria brasileña."
+  },
+  "CVCB": {
+    "es": "Holding brasileño de turismo con sede en Santo André, que nació en 1972 como la agencia de viajes CVC."
+  },
+  "CVSH": {
+    "es": "Empresa estadounidense de salud, dueña de la cadena de farmacias CVS Pharmacy, de la administradora de beneficios CVS Caremark y de la aseguradora Aetna."
+  },
+  "CXSE": {
+    "en": "The insurance holding company of the Brazilian bank Caixa. It holds stakes in insurance companies and insurance brokerage.",
+    "es": "Holding de seguros del banco brasileño Caixa. Participa en empresas de seguros y de corretaje de seguros."
+  },
+  "CYRE": {
+    "es": "Constructora y promotora brasileña de viviendas con sede en São Paulo, que opera en varios estados del país."
+  },
+  "D1EX": {
+    "pt": "Multinacional americana que fabrica sistemas de medição contínua de glicose para o controle do diabetes.",
+    "es": "Multinacional estadounidense que fabrica sistemas de medición continua de glucosa para el control de la diabetes."
+  },
+  "D1OC": {
+    "es": "Empresa estadounidense de software con sede en San Francisco, California. Ofrece productos para firmar y gestionar contratos electrónicos."
+  },
+  "D1OM": {
+    "es": "Empresa estadounidense de energía con sede en Richmond, Virginia. Suministra electricidad en partes de Virginia, Carolina del Norte y Carolina del Sur."
+  },
+  "D1OW": {
+    "pt": "Multinacional americana com sede em Midland, Michigan, uma das maiores produtoras de produtos químicos do mundo.",
+    "es": "Multinacional estadounidense con sede en Midland, Míchigan, una de las mayores productoras de productos químicos del mundo."
+  },
+  "D1TE": {
+    "pt": "Empresa americana de energia, chamada Detroit Edison até 1996, que atua nos Estados Unidos e no Canadá.",
+    "es": "Empresa estadounidense de energía, llamada Detroit Edison hasta 1996, que opera en Estados Unidos y Canadá."
+  },
+  "D1VN": {
+    "es": "Empresa independiente de petróleo y gas natural de Estados Unidos, con sede en Oklahoma City."
+  },
+  "D1XC": {
+    "pt": "Multinacional americana de serviços e consultoria em tecnologia da informação, com sede em Ashburn, Virgínia."
+  },
+  "D2AS": {
+    "es": "Empresa estadounidense de pedidos y entrega de comida por internet, una de las mayores plataformas del país."
+  },
+  "D2KN": {
+    "pt": "Empresa americana de apostas esportivas e jogos de fantasia pela internet, com sede em Boston, lançada em 2012."
+  },
+  "D2OC": {
+    "pt": "Rede on-line para médicos e outros profissionais de saúde, lançada em 2010, com notícias médicas e ferramentas de telemedicina.",
+    "es": "Red en línea para médicos y otros profesionales de la salud, lanzada en 2010, con noticias médicas y herramientas de telemedicina."
+  },
+  "D2OX": {
+    "pt": "Multinacional de tecnologia com sede em Chesterfield, Missouri. Desenvolve programas e serviços para empresas de comunicação e mídia."
+  },
+  "DASA": {
+    "es": "Red brasileña de salud, líder en medicina diagnóstica en Brasil y América Latina."
+  },
+  "DESK": {
+    "en": "Brazilian telecom company with internet access, landline, wireless and pay TV services.",
+    "es": "Empresa brasileña de telecomunicaciones con servicios de internet, telefonía fija, comunicación inalámbrica y televisión de pago."
+  },
+  "DEXP": {
+    "en": "Brazilian holding company with stakes in non-financial businesses.",
+    "es": "Holding brasileño con participaciones en empresas no financieras."
+  },
+  "DHER": {
+    "es": "Conglomerado estadounidense con sede en Washington, D.C., que reúne decenas de empresas en el mundo."
+  },
+  "DIRR": {
+    "en": "Brazilian builder that develops, constructs and sells real estate and provides engineering services.",
+    "es": "Constructora brasileña que desarrolla, construye y vende inmuebles y presta servicios de ingeniería."
+  },
+  "DMVF": {
+    "en": "Holding company with stakes in pharmacy chains.",
+    "es": "Holding con participaciones en cadenas de farmacias."
+  },
+  "DOHL": {
+    "en": "Textile company from Joinville, one of the main Brazilian makers of bed, table and bath linens.",
+    "es": "Empresa textil de Joinville, una de las principales fabricantes brasileñas de ropa de cama, mesa y baño."
+  },
+  "DOTZ": {
+    "en": "Brazilian loyalty program. Customers earn credits when they buy from partner companies and exchange them for rewards.",
+    "es": "Programa brasileño de fidelidad. Los clientes acumulan créditos al comprar en empresas asociadas y los canjean por premios."
+  },
+  "DTCY": {
+    "en": "Brazilian company that offers professional and management training.",
+    "es": "Empresa brasileña que ofrece formación profesional y gerencial."
+  },
+  "DUKB": {
+    "es": "Empresa estadounidense de energía con sede en Charlotte, fundada en 1904. Genera, distribuye y comercializa electricidad."
+  },
+  "DVAI": {
+    "pt": "Empresa americana de saúde com sede em Denver que oferece serviços de diálise para os rins.",
+    "es": "Empresa estadounidense de salud con sede en Denver que ofrece servicios de diálisis renal."
+  },
+  "DXCO": {
+    "es": "Empresa brasileña fundada en 1951, antes llamada Duratex y controlada por Itaúsa."
+  },
+  "E1CL": {
+    "pt": "Empresa americana com sede em Saint Paul, Minnesota. Oferece produtos de tratamento de água, limpeza e higiene para empresas e indústrias.",
+    "es": "Empresa estadounidense con sede en Saint Paul, Minnesota. Ofrece productos de tratamiento de agua, limpieza e higiene para empresas e industrias."
+  },
+  "E1DU": {
+    "pt": "Empresa chinesa de educação privada com sede em Pequim, conhecida como New Oriental.",
+    "es": "Empresa china de educación privada con sede en Pekín, conocida como New Oriental."
+  },
+  "E1IX": {
+    "es": "Holding estadounidense de servicios públicos con sede en Rosemead, California. Su mayor filial es la distribuidora eléctrica Southern California Edison."
+  },
+  "E1LV": {
+    "pt": "Empresa americana de seguro-saúde, chamada Anthem até 2022.",
+    "es": "Empresa estadounidense de seguros de salud, llamada Anthem hasta 2022."
+  },
+  "E1MN": {
+    "es": "Empresa estadounidense con sede en Kingsport, Tennessee, fundada en 1920. Fabrica y vende productos químicos, fibras y plásticos en todo el mundo."
+  },
+  "E1MR": {
+    "pt": "Multinacional americana com sede em St. Louis, Missouri, que fabrica sistemas de automação e controle industrial.",
+    "es": "Multinacional estadounidense con sede en San Luis, Misuri, que fabrica sistemas de automatización y control industrial."
+  },
+  "E1OG": {
+    "pt": "Empresa americana de exploração de petróleo e gás com sede em Houston, Texas.",
+    "es": "Empresa estadounidense de exploración de petróleo y gas con sede en Houston, Texas."
+  },
+  "E1TN": {
+    "pt": "Multinacional de gestão de energia com sede mundial em Dublin, na Irlanda, e principal centro administrativo em Ohio, nos Estados Unidos."
+  },
+  "E1XC": {
+    "pt": "Empresa americana de energia elétrica com sede em Chicago, uma das maiores do setor nos Estados Unidos."
+  },
+  "E1XR": {
+    "pt": "Fundo imobiliário americano com sede em Utah que aluga unidades de autoarmazenamento, os guarda-volumes para pessoas e empresas.",
+    "es": "Fondo inmobiliario estadounidense con sede en Utah que alquila unidades de autoalmacenamiento, los trasteros para personas y empresas."
+  },
+  "E2AG": {
+    "pt": "Produtora americana de materiais de construção, como cimento, concreto e gesso, com sede em Dallas, Texas.",
+    "es": "Productora estadounidense de materiales de construcción, como cemento, hormigón y yeso, con sede en Dallas, Texas."
+  },
+  "E2EF": {
+    "pt": "Empresa americana de pagamentos eletrônicos com sede em Leawood, Kansas. Oferece caixas eletrônicos, maquininhas, cartões e câmbio.",
+    "es": "Empresa estadounidense de pagos electrónicos con sede en Leawood, Kansas. Ofrece cajeros automáticos, terminales de pago, tarjetas y cambio de moneda."
+  },
+  "E2NO": {
+    "pt": "Empresa de tecnologia médica com foco em ortopedia, fundada em 1995 como Colfax e com sede em Dallas, Texas.",
+    "es": "Empresa de tecnología médica centrada en ortopedia, fundada en 1995 como Colfax y con sede en Dallas, Texas."
+  },
+  "E2NP": {
+    "pt": "Empresa americana com sede em Fremont, Califórnia. Fabrica microinversores solares, baterias e carregadores de carros elétricos, principalmente para residências."
+  },
+  "E2NT": {
+    "pt": "Empresa que fornece materiais para a fabricação de chips e outras indústrias de alta tecnologia.",
+    "es": "Empresa que suministra materiales para la fabricación de chips y otras industrias de alta tecnología."
+  },
+  "EALT": {
+    "en": "Brazilian iron and steel foundry.",
+    "es": "Fundición brasileña de hierro y acero."
+  },
+  "ECOM": {
+    "en": "Brazilian holding company for financial technology and data businesses, such as Economatica and Sencon, and for the asset manager Pandhora.",
+    "es": "Holding brasileño de empresas de tecnología y datos financieros, como Economatica y Sencon, y de la gestora de recursos Pandhora."
+  },
+  "ECOR": {
+    "es": "Empresa brasileña de infraestructura con sede en São Paulo, dedicada a administrar y operar concesiones de carreteras."
+  },
+  "EGIE": {
+    "es": "Una de las mayores generadoras de energía eléctrica de Brasil, antes llamada Tractebel Energia."
+  },
+  "EKTR": {
+    "en": "Electricity distributor that serves cities in the Brazilian states of São Paulo and Mato Grosso do Sul. It belongs to Neoenergia, of the Spanish group Iberdrola.",
+    "es": "Distribuidora de energía eléctrica que atiende municipios de los estados brasileños de São Paulo y Mato Grosso do Sul. Pertenece a Neoenergia, del grupo español Iberdrola."
+  },
+  "ELCI": {
+    "es": "Empresa estadounidense de cosméticos con sede en Nueva York, fundada en 1946 por Estée Lauder y su marido Joseph Lauder."
+  },
+  "ENGI": {
+    "en": "Brazilian energy group based in Cataguases. It generates, transmits, distributes and trades electricity and is one of the largest distributors in the country.",
+    "es": "Grupo brasileño de energía con sede en Cataguases. Genera, transmite, distribuye y comercializa electricidad y es uno de los mayores distribuidores del país."
+  },
+  "ENJU": {
+    "en": "Brazilian online marketplace where people buy and sell second-hand items.",
+    "es": "Plataforma brasileña de comercio en línea donde las personas compran y venden artículos usados."
+  },
+  "ENMT": {
+    "en": "Electricity distributor in the Brazilian state of Mato Grosso, part of the Energisa group.",
+    "es": "Distribuidora de energía eléctrica en el estado brasileño de Mato Grosso, del grupo Energisa."
+  },
+  "EPAR": {
+    "en": "Brazilian company that processes and sells wood, provides trading services and holds stakes in other companies.",
+    "es": "Empresa brasileña que procesa y vende madera, presta servicios de comercio exterior y participa en otras empresas."
+  },
+  "EQMA": {
+    "en": "Electricity distributor in the Brazilian state of Maranhão, formerly called CEMAR and controlled by Equatorial.",
+    "es": "Distribuidora de energía eléctrica en el estado brasileño de Maranhão, antes llamada CEMAR y controlada por Equatorial."
+  },
+  "EQPA": {
+    "en": "Electricity distributor in the Brazilian state of Pará, part of the Equatorial group.",
+    "es": "Distribuidora de energía eléctrica en el estado brasileño de Pará, del grupo Equatorial."
+  },
+  "EQTL": {
+    "en": "Brazilian holding company in electricity, water and sewage and infrastructure. It generates, transmits and distributes power.",
+    "es": "Holding brasileño de energía eléctrica, saneamiento e infraestructura. Genera, transmite y distribuye electricidad."
+  },
+  "ESPA": {
+    "en": "Brazilian company with stakes in businesses that offer hair removal and facial and body care and sell cosmetics.",
+    "es": "Empresa brasileña con participaciones en negocios de depilación y estética facial y corporal y de venta de cosméticos."
+  },
+  "ESTR": {
+    "es": "Tradicional fabricante brasileña de juguetes, fundada por Siegfried Adler."
+  },
+  "ETER": {
+    "en": "Brazilian maker of fiber cement roof tiles and other building materials.",
+    "es": "Fabricante brasileña de tejas de fibrocemento y otros materiales de construcción."
+  },
+  "EUCA": {
+    "en": "Brazilian maker of wood fiber panels.",
+    "es": "Fabricante brasileña de tableros de fibra de madera."
+  },
+  "EVEB": {
+    "es": "Empresa brasileña, filial de Embraer, fundada en 2020. Desarrolla aeronaves eléctricas de despegue y aterrizaje vertical para el transporte aéreo urbano."
+  },
+  "EVEN": {
+    "es": "Constructora y promotora brasileña con sede en São Paulo, dedicada a inmuebles residenciales y comerciales."
+  },
+  "EZTC": {
+    "en": "Brazilian builder based in São Paulo. It develops, constructs and sells mid-range and high-end homes and offices.",
+    "es": "Constructora brasileña con sede en São Paulo. Desarrolla, construye y vende viviendas y oficinas de nivel medio y alto."
+  },
+  "F1AN": {
+    "pt": "Empresa americana com sede em Midland, Texas, que explora petróleo e gás na Bacia do Permiano.",
+    "es": "Empresa estadounidense con sede en Midland, Texas, que explora petróleo y gas en la cuenca del Pérmico."
+  },
+  "F1EC": {
+    "pt": "Empresa americana de energia elétrica com sede em Akron, Ohio, formada em 1997.",
+    "es": "Empresa estadounidense de energía eléctrica con sede en Akron, Ohio, formada en 1997."
+  },
+  "F1IS": {
+    "es": "Empresa estadounidense de tecnología financiera con sede en Wisconsin, una de las mayores del mundo en su sector."
+  },
+  "F1MC": {
+    "es": "Empresa química estadounidense con sede en Filadelfia, Pensilvania."
+  },
+  "F1NI": {
+    "pt": "Empresa americana de tecnologia financeira, conhecida como FIS, com sede em Jacksonville, Flórida. Atende bancos, pagamentos e mercado de capitais."
+  },
+  "F1RA": {
+    "pt": "Gestora de investimentos americana com operações em vários países."
+  },
+  "F1SL": {
+    "pt": "Empresa americana de computação em nuvem com sede em São Francisco. Ajuda sites a entregar conteúdo mais rápido aos usuários."
+  },
+  "F2IC": {
+    "pt": "Empresa americana de análise de dados, conhecida como FICO, especializada em notas de crédito."
+  },
+  "F2NV": {
+    "pt": "Empresa canadense com sede em Toronto que financia minas e recebe parte da produção ou da receita em troca, com foco em ouro."
+  },
+  "F2RS": {
+    "pt": "Empresa de software na nuvem fundada em 2010 em Chennai, na Índia. Oferece ferramentas de atendimento a clientes e de suporte de tecnologia.",
+    "es": "Empresa de software en la nube fundada en 2010 en Chennai, India. Ofrece herramientas de atención al cliente y de soporte tecnológico."
+  },
+  "FCXO": {
+    "pt": "Mineradora americana com sede em Phoenix, Arizona."
+  },
+  "FESA": {
+    "en": "Brazilian mining and metals company, known as Ferbasa, that produces ferroalloys. It also works with forestry and renewable energy.",
+    "es": "Empresa brasileña de minería y metalurgia, conocida como Ferbasa, que produce ferroaleaciones. También actúa en recursos forestales y energía renovable."
+  },
+  "FHER": {
+    "en": "Produces, sells and distributes fertilizers throughout Brazil.",
+    "es": "Produce, vende y distribuye fertilizantes en todo Brasil."
+  },
+  "FIQE": {
+    "en": "Brazilian telecom company with data communication and landline services.",
+    "es": "Empresa brasileña de telecomunicaciones con servicios de comunicación de datos y telefonía fija."
+  },
+  "FLRY": {
+    "en": "Brazilian healthcare company founded in 1926, one of the largest in the country in medical services and diagnostic tests.",
+    "es": "Empresa brasileña de salud fundada en 1926, una de las mayores del país en servicios médicos y exámenes de diagnóstico."
+  },
+  "FRAS": {
+    "en": "Brazilian maker of parts for vehicle brake systems.",
+    "es": "Fabricante brasileña de piezas para sistemas de frenos de vehículos."
+  },
+  "G1AM": {
+    "pt": "Fundo imobiliário especializado em imóveis de cassinos, com sede em Wyomissing, Pensilvânia, criado em 2013.",
+    "es": "Fondo inmobiliario especializado en inmuebles de casinos, con sede en Wyomissing, Pensilvania, creado en 2013."
+  },
+  "G1FI": {
+    "pt": "Uma das maiores mineradoras de ouro do mundo, com sede em Joanesburgo, na África do Sul.",
+    "es": "Una de las mayores mineras de oro del mundo, con sede en Johannesburgo, Sudáfrica."
+  },
+  "G1LL": {
+    "pt": "Grupo americano de serviços financeiros que oferece seguro de vida, previdência e seguro-saúde complementar por meio de suas subsidiárias."
+  },
+  "G1LO": {
+    "pt": "Empresa de tecnologia e desenvolvimento de software fundada em 2003 em Buenos Aires, que atua em vários países."
+  },
+  "G1PI": {
+    "pt": "Multinacional americana que fornece tecnologia de pagamento para lojas, emissores de cartão e consumidores.",
+    "es": "Multinacional estadounidense que ofrece tecnología de pago a comercios, emisores de tarjetas y consumidores."
+  },
+  "G1WW": {
+    "pt": "Empresa americana fundada em 1927 em Chicago que vende suprimentos industriais.",
+    "es": "Empresa estadounidense fundada en 1927 en Chicago que vende suministros industriales."
+  },
+  "G2EV": {
+    "pt": "Empresa americana com sede em Cambridge, Massachusetts, que fabrica equipamentos para geração de energia e presta serviços para o setor.",
+    "es": "Empresa estadounidense con sede en Cambridge, Massachusetts, que fabrica equipos para generar energía y presta servicios al sector."
+  },
+  "GEHC": {
+    "pt": "Empresa americana de tecnologia para saúde com sede em Chicago. Fabrica equipamentos de exames por imagem, como tomografia e ressonância.",
+    "es": "Empresa estadounidense de tecnología para la salud con sede en Chicago. Fabrica equipos de diagnóstico por imagen, como tomografía y resonancia."
+  },
+  "GEPA": {
+    "en": "Generates and sells electricity in Brazil.",
+    "es": "Genera y vende energía eléctrica en Brasil."
+  },
+  "GFSA": {
+    "es": "Constructora y promotora inmobiliaria brasileña."
+  },
+  "GGPS": {
+    "en": "Brazilian holding company that manages its own assets and those of its subsidiaries and invests in other businesses.",
+    "es": "Holding brasileño que administra sus bienes y los de sus filiales y participa en otros negocios."
+  },
+  "GMAT": {
+    "en": "Brazilian retail group with supermarkets, cash-and-carry stores, furniture and appliance stores and online sales, present in the North and Northeast.",
+    "es": "Grupo minorista brasileño con supermercados, mayoristas de autoservicio, tiendas de muebles y electrodomésticos y venta en línea, presente en el Norte y Nordeste."
+  },
+  "GOAU": {
+    "en": "Brazilian holding company that controls Gerdau, one of the largest steel producers in the country.",
+    "es": "Holding brasileño que controla Gerdau, una de las mayores productoras de acero del país."
+  },
+  "GRND": {
+    "es": "Fabricante brasileña de calzado fundada en Farroupilha, dueña de marcas como Melissa y Grendha."
+  },
+  "GSHP": {
+    "es": "Empresa brasileña creada en 1989 que administra centros comerciales y outlets."
+  },
+  "H1BA": {
+    "pt": "Grupo bancário americano com sede em Columbus, Ohio, dono do The Huntington National Bank, que atua principalmente no Meio-Oeste do país."
+  },
+  "H1CA": {
+    "pt": "Empresa americana que opera hospitais e outras unidades de saúde, fundada em 1968 e com sede em Nashville, Tennessee.",
+    "es": "Empresa estadounidense que opera hospitales y otros centros de salud, fundada en 1968 y con sede en Nashville, Tennessee."
+  },
+  "H1DB": {
+    "pt": "Banco indiano com sede em Mumbai, criado em 1994."
+  },
+  "H1EI": {
+    "pt": "Empresa americana com sede em Hollywood, Flórida, que fabrica peças e sistemas para aviação, defesa e eletrônica.",
+    "es": "Empresa estadounidense con sede en Hollywood, Florida, que fabrica piezas y sistemas para aviación, defensa y electrónica."
+  },
+  "H1FC": {
+    "pt": "Empresa americana de energia que produz e vende gasolina, diesel, combustível de aviação, lubrificantes e asfalto.",
+    "es": "Empresa estadounidense de energía que produce y vende gasolina, diésel, combustible de aviación, lubricantes y asfalto."
+  },
+  "H1HH": {
+    "pt": "Empresa americana de desenvolvimento e gestão de imóveis com sede em The Woodlands, Texas, criada em 2010.",
+    "es": "Empresa estadounidense de desarrollo y gestión inmobiliaria con sede en The Woodlands, Texas, creada en 2010."
+  },
+  "H1IG": {
+    "pt": "Seguradora americana conhecida como The Hartford, com sede na cidade de Hartford, Connecticut.",
+    "es": "Aseguradora estadounidense conocida como The Hartford, con sede en la ciudad de Hartford, Connecticut."
+  },
+  "H1II": {
+    "pt": "Maior construtora de navios militares dos Estados Unidos, conhecida como HII e formada em 2011.",
+    "es": "La mayor constructora de buques militares de Estados Unidos, conocida como HII y formada en 2011."
+  },
+  "H1LT": {
+    "es": "Empresa hotelera estadounidense fundada en 1919 por Conrad Hilton. Administra una amplia cartera de marcas de hoteles."
+  },
+  "H1ST": {
+    "pt": "Fundo imobiliário americano que investe em hotéis de alto padrão, com sede em Bethesda, Maryland.",
+    "es": "Fondo inmobiliario estadounidense que invierte en hoteles de alta categoría, con sede en Bethesda, Maryland."
+  },
+  "H1UM": {
+    "pt": "Empresa americana de seguro-saúde com sede em Louisville, Kentucky, uma das maiores do setor nos Estados Unidos."
+  },
+  "H2UB": {
+    "pt": "Empresa americana de programas para gerir o relacionamento com clientes, com sede em Cambridge, Massachusetts."
+  },
+  "HAGA": {
+    "en": "Brazilian metalworking company that makes door locks for construction.",
+    "es": "Metalúrgica brasileña que fabrica cerraduras para la construcción."
+  },
+  "HAPV": {
+    "en": "Brazilian healthcare group based in Fortaleza. It was created in 2022 from the merger of Hapvida and NotreDame Intermédica and is the largest health plan operator in Brazil."
+  },
+  "HBOR": {
+    "en": "Brazilian real estate developer.",
+    "es": "Promotora inmobiliaria brasileña."
+  },
+  "HBRE": {
+    "en": "Brazilian company that owns and manages real estate, its own and that of others.",
+    "es": "Empresa brasileña que posee y administra inmuebles propios y de terceros."
+  },
+  "HBSA": {
+    "en": "Brazilian river transport company. It moves farm commodities, minerals and fuels by barge and runs terminals at origin and destination.",
+    "es": "Empresa brasileña de transporte fluvial. Lleva productos agrícolas, minerales y combustibles en barcazas y opera terminales de origen y destino."
+  },
+  "HBTS": {
+    "en": "Brazilian holding company that also provides planning and business organization services.",
+    "es": "Holding brasileño que también presta servicios de planificación y organización de empresas."
+  },
+  "HETA": {
+    "en": "Brazilian maker of cutlery and other tableware.",
+    "es": "Fabricante brasileña de cubiertos y otros artículos de mesa."
+  },
+  "HOOT": {
+    "en": "Brazilian company in the hotel business.",
+    "es": "Empresa brasileña del sector hotelero."
+  },
+  "HYPE": {
+    "es": "Una de las mayores farmacéuticas de Brasil, con sede en São Paulo."
+  },
+  "I1BN": {
+    "pt": "Banco privado indiano com sede em Mumbai, que também oferece outros serviços financeiros. Sua origem é de 1955."
+  },
+  "I1DX": {
+    "pt": "Multinacional americana que desenvolve produtos e testes para animais de estimação, rebanhos e análise de água.",
+    "es": "Multinacional estadounidense que desarrolla productos y pruebas para mascotas, ganado y análisis de agua."
+  },
+  "I1EX": {
+    "pt": "Empresa industrial com sede em Northbrook, Illinois. Fabrica sistemas para líquidos, sistemas ópticos e equipamentos de resgate e combate a incêndio.",
+    "es": "Empresa industrial con sede en Northbrook, Illinois. Fabrica sistemas para fluidos, sistemas ópticos y equipos de rescate y contra incendios."
+  },
+  "I1NC": {
+    "pt": "Multinacional farmacêutica americana com sede em Wilmington, Delaware.",
+    "es": "Multinacional farmacéutica estadounidense con sede en Wilmington, Delaware."
+  },
+  "I1QV": {
+    "pt": "Empresa americana com sede em Durham, Carolina do Norte. Oferece pesquisa clínica, tecnologia e análise de dados para a área da saúde."
+  },
+  "I1RM": {
+    "pt": "Empresa americana fundada em 1951, com sede em Boston. Guarda, protege e destrói documentos e dados de outras empresas."
+  },
+  "I1RP": {
+    "pt": "Empresa americana registrada na Irlanda que fabrica sistemas de aquecimento, ventilação, ar-condicionado e refrigeração.",
+    "es": "Empresa estadounidense registrada en Irlanda que fabrica sistemas de calefacción, ventilación, aire acondicionado y refrigeración."
+  },
+  "I1SR": {
+    "es": "Empresa estadounidense de equipos médicos con sede en Sunnyvale, California."
+  },
+  "I1XC": {
+    "pt": "Grupo japonês de serviços financeiros com sedes em Tóquio e Osaka. Atua em leasing, empréstimos, aluguel e seguro de vida.",
+    "es": "Grupo japonés de servicios financieros con sedes en Tokio y Osaka. Actúa en leasing, préstamos, alquiler y seguros de vida."
+  },
+  "I2NG": {
+    "es": "Empresa estadounidense fundada en 1906, antes llamada Corn Products. Procesa maíz para producir ingredientes, aditivos y azúcares para alimentos."
+  },
+  "I2NV": {
+    "pt": "Fundo imobiliário com sede em Dallas, Texas, que investe em casas para alugar nos Estados Unidos.",
+    "es": "Fondo inmobiliario con sede en Dallas, Texas, que invierte en casas para alquilar en Estados Unidos."
+  },
+  "I2RS": {
+    "pt": "Multinacional americana de produtos industriais, formada em 2020 a partir da divisão industrial da antiga Ingersoll-Rand.",
+    "es": "Multinacional estadounidense de productos industriales, formada en 2020 a partir de la división industrial de la antigua Ingersoll-Rand."
+  },
+  "IBKR": {
+    "pt": "Multinacional americana de corretagem e serviços financeiros com sede em Greenwich, Connecticut.",
+    "es": "Multinacional estadounidense de corretaje y servicios financieros con sede en Greenwich, Connecticut."
+  },
+  "ICLR": {
+    "pt": "Multinacional com sede na Irlanda que faz pesquisas clínicas para empresas farmacêuticas e de biotecnologia.",
+    "es": "Multinacional con sede en Irlanda que realiza investigaciones clínicas para empresas farmacéuticas y de biotecnología."
+  },
+  "IFCM": {
+    "en": "Brazilian company that provides digital solutions for other businesses to sell online.",
+    "es": "Empresa brasileña que ofrece soluciones digitales para que otras empresas vendan por internet."
+  },
+  "IGTI": {
+    "en": "Brazilian company that plans, manages and operates shopping malls.",
+    "es": "Empresa brasileña que planifica, administra y explota centros comerciales."
+  },
+  "INEP": {
+    "en": "Brazilian group from the state of Paraná that works with equipment for energy, telecommunications, infrastructure and shipbuilding.",
+    "es": "Grupo brasileño del estado de Paraná que actúa en equipos de energía, telecomunicaciones, infraestructura y construcción naval."
+  },
+  "INTB": {
+    "en": "Brazilian company founded in 1976 in Santa Catarina. It develops, makes and sells technology products such as security, communication and network equipment.",
+    "es": "Empresa brasileña fundada en 1976 en Santa Catarina. Desarrolla, fabrica y vende productos de tecnología, como equipos de seguridad, comunicación y redes."
+  },
+  "IRBR": {
+    "es": "La mayor reaseguradora de Brasil, antes llamada Instituto de Resseguros do Brasil. Vende protección a otras aseguradoras."
+  },
+  "ISAE": {
+    "en": "Electric power transmission company in Brazil.",
+    "es": "Empresa de transmisión de energía eléctrica en Brasil."
+  },
+  "J1EF": {
+    "pt": "Empresa americana de serviços financeiros com sede em Nova York.",
+    "es": "Empresa estadounidense de servicios financieros con sede en Nueva York."
+  },
+  "J1KH": {
+    "pt": "Empresa americana de tecnologia financeira que atende principalmente bancos regionais e cooperativas de crédito.",
+    "es": "Empresa estadounidense de tecnología financiera que atiende sobre todo a bancos regionales y cooperativas de crédito."
+  },
+  "J2AZ": {
+    "pt": "Empresa biofarmacêutica fundada em 2003 na Califórnia, com foco em oncologia e neurociência."
+  },
+  "J2BL": {
+    "pt": "Multinacional americana que projeta e fabrica placas e sistemas eletrônicos para outras empresas.",
+    "es": "Multinacional estadounidense que diseña y fabrica placas y sistemas electrónicos para otras empresas."
+  },
+  "JALL": {
+    "en": "Brazilian company that grows sugarcane and produces sugar and ethanol.",
+    "es": "Empresa brasileña que cultiva caña de azúcar y produce azúcar y etanol."
+  },
+  "JFEN": {
+    "en": "Brazilian company that develops and builds real estate and manages construction works.",
+    "es": "Empresa brasileña que desarrolla y construye inmuebles y administra obras."
+  },
+  "JSLG": {
+    "es": "Empresa brasileña de logística y transporte de carga por carretera, del grupo Simpar, con sede en Mogi das Cruzes."
+  },
+  "K1BF": {
+    "pt": "Grupo financeiro com sede em Seul, na Coreia do Sul, que oferece serviços bancários e financeiros.",
+    "es": "Grupo financiero con sede en Seúl, Corea del Sur, que ofrece servicios bancarios y financieros."
+  },
+  "K1EY": {
+    "pt": "Controladora do KeyBank, banco regional americano com sede em Cleveland, Ohio, formado em 1994."
+  },
+  "K1IM": {
+    "pt": "Fundo imobiliário com sede em Jericho, Nova York, que investe em centros comerciais nos Estados Unidos.",
+    "es": "Fondo inmobiliario con sede en Jericho, Nueva York, que invierte en centros comerciales en Estados Unidos."
+  },
+  "K1LA": {
+    "es": "Empresa estadounidense con sede en Milpitas, California. Suministra sistemas de control de procesos para la industria de los chips."
+  },
+  "K1SG": {
+    "es": "Empresa estadounidense que fabrica equipos y programas de prueba y medición electrónica. Se separó de Agilent en 2014."
+  },
+  "KEPL": {
+    "en": "Brazilian metalworking company that makes and sells products for agribusiness.",
+    "es": "Metalúrgica brasileña que fabrica y vende productos para la agroindustria."
+  },
+  "KLBN": {
+    "es": "La mayor productora y exportadora de papel de Brasil. Produce celulosa, papel y cartón para embalajes, cajas de cartón corrugado y sacos industriales."
+  },
+  "KMBB": {
+    "pt": "Multinacional americana com sede em Irving, Texas. Fabrica produtos de higiene pessoal, papéis e itens de limpeza profissional."
+  },
+  "KMIC": {
+    "pt": "Empresa americana de infraestrutura de energia, dona de dutos e terminais de petróleo e gás.",
+    "es": "Empresa estadounidense de infraestructura energética, dueña de ductos y terminales de petróleo y gas."
+  },
+  "L1DO": {
+    "pt": "Empresa americana de defesa, aviação, tecnologia da informação e pesquisa biomédica, com sede em Reston, Virgínia.",
+    "es": "Empresa estadounidense de defensa, aviación, tecnología de la información e investigación biomédica, con sede en Reston, Virginia."
+  },
+  "L1EN": {
+    "pt": "Construtora americana de casas com sede na região de Miami, Flórida, uma das maiores do país.",
+    "es": "Constructora estadounidense de viviendas con sede en la zona de Miami, Florida, una de las mayores del país."
+  },
+  "L1HX": {
+    "pt": "Empresa americana de tecnologia e defesa. Produz sistemas de comando e controle, rádios táticos e equipamentos sem fio e de aviação.",
+    "es": "Empresa estadounidense de tecnología y defensa. Produce sistemas de mando y control, radios tácticas y equipos inalámbricos y de aviación."
+  },
+  "L1OE": {
+    "pt": "Conglomerado americano com sede em Nova York. Tem negócios em seguros, gasodutos, hotéis e embalagens.",
+    "es": "Conglomerado estadounidense con sede en Nueva York. Tiene negocios en seguros, gasoductos, hoteles y envases."
+  },
+  "L1RC": {
+    "es": "Empresa estadounidense que suministra equipos y servicios para la fabricación de chips."
+  },
+  "L1UL": {
+    "pt": "Multinacional de roupas esportivas com sede em Vancouver, no Canadá.",
+    "es": "Multinacional de ropa deportiva con sede en Vancouver, Canadá."
+  },
+  "L1WH": {
+    "pt": "Empresa americana de alimentos, uma das maiores produtoras mundiais de batatas fritas congeladas, com sede em Eagle, Idaho.",
+    "es": "Empresa estadounidense de alimentos, una de las mayores productoras mundiales de papas fritas congeladas, con sede en Eagle, Idaho."
+  },
+  "L1YB": {
+    "es": "Multinacional química constituida en los Países Bajos, con sede corporativa en Houston, Texas."
+  },
+  "L1YV": {
+    "es": "Multinacional estadounidense de entretenimiento creada en 2010 con la fusión de Live Nation y Ticketmaster. Organiza eventos y vende entradas."
+  },
+  "L2IV": {
+    "pt": "Fabricante de dispositivos médicos registrada no Reino Unido, com produtos usados em cirurgias do coração.",
+    "es": "Fabricante de dispositivos médicos registrada en el Reino Unido, con productos usados en cirugías del corazón."
+  },
+  "L2PL": {
+    "pt": "Corretora americana fundada em 1989, uma das maiores entre as independentes, que atende por meio de assessores financeiros.",
+    "es": "Firma estadounidense de corretaje fundada en 1989, una de las mayores entre las independientes, que atiende mediante asesores financieros."
+  },
+  "L2RN": {
+    "pt": "Empresa americana de educação, antes chamada K12, que oferece ensino pela internet e em formato misto.",
+    "es": "Empresa estadounidense de educación, antes llamada K12, que ofrece enseñanza por internet y en formato mixto."
+  },
+  "L2SC": {
+    "pt": "Empresa americana de chips com sede em Hillsboro, Oregon. É especializada em chips programáveis de baixo consumo de energia."
+  },
+  "LAND": {
+    "es": "Empresa brasileña de propiedades agrícolas, cuyo origen es Terra Santa Agro, antigua productora de algodón, maíz y soja."
+  },
+  "LAVV": {
+    "en": "Brazilian real estate developer.",
+    "es": "Promotora inmobiliaria brasileña."
+  },
+  "LEVE": {
+    "en": "Brazilian auto parts maker based in Mogi Guaçu, founded in 1951 and linked to the German group Mahle.",
+    "es": "Fabricante brasileña de autopartes con sede en Mogi Guaçu, fundada en 1951 y vinculada al grupo alemán Mahle."
+  },
+  "LJQQ": {
+    "en": "Brazilian retail chain specializing in building materials, home appliances and furniture.",
+    "es": "Cadena minorista brasileña especializada en materiales de construcción, electrodomésticos y muebles."
+  },
+  "LKFT": {
+    "pt": "Empresa belga de pesquisa farmacêutica fundada em 1999 e antes chamada Galapagos, com sede em Mechelen.",
+    "es": "Empresa belga de investigación farmacéutica fundada en 1999 y antes llamada Galapagos, con sede en Malinas."
+  },
+  "LOGG": {
+    "en": "Brazilian company that develops, builds, rents and sells commercial properties.",
+    "es": "Empresa brasileña que desarrolla, construye, alquila y vende inmuebles comerciales."
+  },
+  "LOGN": {
+    "en": "Brazilian logistics company that combines container shipping, port and intermodal terminals and short-distance road transport.",
+    "es": "Empresa brasileña de logística que combina transporte marítimo de contenedores, terminales portuarias e intermodales y transporte por carretera de corta distancia."
+  },
+  "LPSB": {
+    "en": "Brazilian real estate brokerage, known as Lopes, founded in 1935. It sells properties and provides consulting for developers.",
+    "es": "Inmobiliaria brasileña, conocida como Lopes, fundada en 1935. Vende inmuebles y presta consultoría a promotoras."
+  },
+  "LUPA": {
+    "en": "Brazilian equipment maker and service provider for the oil and gas industry.",
+    "es": "Fabricante brasileña de equipos y proveedora de servicios para el sector de petróleo y gas."
+  },
+  "LUXM": {
+    "en": "Brazilian holding company with stakes in other businesses that also rents out commercial space.",
+    "es": "Holding brasileño con participaciones en otras empresas que también alquila locales comerciales."
+  },
+  "LWSA": {
+    "en": "Brazilian company, known for the Locaweb brand, that offers website hosting, internet services and cloud computing.",
+    "es": "Empresa brasileña, conocida por la marca Locaweb, que ofrece alojamiento de sitios, servicios de internet y computación en la nube."
+  },
+  "M1DB": {
+    "es": "Empresa estadounidense que desarrolla MongoDB, un sistema de base de datos que guarda la información en documentos flexibles."
+  },
+  "M1HK": {
+    "pt": "Fabricante americana de pisos e revestimentos para casas e empresas, com sede em Calhoun, Geórgia.",
+    "es": "Fabricante estadounidense de pisos y revestimientos para hogares y empresas, con sede en Calhoun, Georgia."
+  },
+  "M1LC": {
+    "pt": "Empresa com sede em Hong Kong que opera resorts com cassinos e entretenimento na Ásia e na Europa.",
+    "es": "Empresa con sede en Hong Kong que opera complejos con casinos y entretenimiento en Asia y Europa."
+  },
+  "M1LM": {
+    "pt": "Empresa americana que fornece brita, cimento, asfalto e outros materiais pesados de construção.",
+    "es": "Empresa estadounidense que suministra áridos, cemento, asfalto y otros materiales pesados de construcción."
+  },
+  "M1MC": {
+    "es": "Empresa mundial de servicios profesionales con sede en Nueva York. Actúa en corretaje de seguros, gestión de riesgos y reaseguros."
+  },
+  "M1NS": {
+    "pt": "Empresa americana de bebidas energéticas, dona de marcas como Monster Energy, Reign e Burn. Foi fundada em 1935 como Hansen's.",
+    "es": "Empresa estadounidense de bebidas energéticas, dueña de marcas como Monster Energy, Reign y Burn. Fue fundada en 1935 como Hansen's."
+  },
+  "M1PC": {
+    "pt": "Empresa americana com sede em Findlay, Ohio, que refina, transporta e vende derivados de petróleo. Era parte da Marathon Oil."
+  },
+  "M1SC": {
+    "pt": "Empresa americana com sede em Nova York que cria índices de ações, renda fixa e imóveis, além de ferramentas de análise de investimentos."
+  },
+  "M1TB": {
+    "es": "Holding bancario estadounidense con sede en Buffalo, Nueva York, con cientos de sucursales en el este del país."
+  },
+  "M1TC": {
+    "pt": "Empresa americana de internet com sede em Dallas, Texas, dona de serviços de relacionamento como Tinder, Match.com e Meetic."
+  },
+  "M1TD": {
+    "pt": "Multinacional que fabrica instrumentos de precisão para laboratórios, indústrias e comércio de alimentos.",
+    "es": "Multinacional que fabrica instrumentos de precisión para laboratorios, industrias y comercios de alimentos."
+  },
+  "M1UF": {
+    "es": "Holding japonés de servicios bancarios y financieros con sede en Tokio."
+  },
+  "M2KS": {
+    "pt": "Empresa de tecnologia que fornece instrumentos, sistemas e produtos químicos para a fabricação de chips e placas eletrônicas.",
+    "es": "Empresa de tecnología que suministra instrumentos, sistemas y productos químicos para fabricar chips y placas electrónicas."
+  },
+  "M2PM": {
+    "pt": "Empresa americana de terras raras com sede em Las Vegas, dona da mina Mountain Pass.",
+    "es": "Empresa estadounidense de tierras raras con sede en Las Vegas, dueña de la mina Mountain Pass."
+  },
+  "M2PR": {
+    "pt": "Empresa americana que desenvolve circuitos de energia para sistemas eletrônicos, com operações em vários países.",
+    "es": "Empresa estadounidense que desarrolla circuitos de energía para sistemas electrónicos, con operaciones en varios países."
+  },
+  "M2PT": {
+    "pt": "Fundo imobiliário americano com sede em Birmingham, Alabama, que investe em hospitais e outras unidades de saúde."
+  },
+  "M2RV": {
+    "es": "Empresa estadounidense fundada en 1995, con sede en Santa Clara, California, que desarrolla chips y tecnologías relacionadas."
+  },
+  "MACY": {
+    "pt": "Grupo americano de lojas de departamento, dono da rede Macy's e fundado em 1929 como Federated Department Stores."
+  },
+  "MAPT": {
+    "en": "Brazilian holding company, which owns stakes in other businesses.",
+    "es": "Holding brasileño, que tiene participaciones en otras empresas."
+  },
+  "MBRF": {
+    "en": "Brazilian food company created from the merger of BRF and Marfrig.",
+    "es": "Empresa brasileña de alimentos creada con la fusión de BRF y Marfrig."
+  },
+  "MDIA": {
+    "es": "Empresa brasileña de alimentos fundada en 1936, con sede en Eusébio, en el estado de Ceará. Produce galletas, pastas y harinas."
+  },
+  "MDNE": {
+    "en": "Brazilian builder and real estate developer that buys, builds, rents and sells properties.",
+    "es": "Constructora y promotora inmobiliaria brasileña que compra, construye, alquila y vende inmuebles."
+  },
+  "MDTC": {
+    "es": "Empresa de dispositivos médicos con sede legal en Irlanda y sede operativa en Minneapolis, Estados Unidos."
+  },
+  "MEAL": {
+    "es": "Una de las mayores empresas de restaurantes de Brasil, creada en 2006, con operaciones también en otros países de las Américas."
+  },
+  "MELK": {
+    "en": "Brazilian company that builds, develops and sells housing and other real estate projects.",
+    "es": "Empresa brasileña que construye, desarrolla y vende viviendas y otros proyectos inmobiliarios."
+  },
+  "MGEL": {
+    "en": "Brazilian steel processor that makes rolled, drawn and shaped steel products.",
+    "es": "Procesadora brasileña de acero que fabrica productos laminados, trefilados y perfilados."
+  },
+  "MGLU": {
+    "es": "Minorista brasileña, conocida como Magalu, fundada en 1957 en Franca. Vende en tiendas físicas y por internet en gran parte del país."
+  },
+  "MILS": {
+    "en": "Brazilian company that rents out equipment for sectors such as construction, mining and oil.",
+    "es": "Empresa brasileña que alquila equipos para sectores como construcción, minería y petróleo."
+  },
+  "MKLC": {
+    "pt": "Grupo americano de empresas com sede em Richmond, Virgínia, fundado em 1930 como seguradora.",
+    "es": "Grupo estadounidense de empresas con sede en Richmond, Virginia, fundado en 1930 como aseguradora."
+  },
+  "MNPR": {
+    "en": "Brazilian company that raises, processes and sells poultry and meat products and holds stakes in other businesses.",
+    "es": "Empresa brasileña que cría, procesa y vende aves y productos cárnicos y participa en otras empresas."
+  },
+  "MOSC": {
+    "es": "Empresa estadounidense con sede en Tampa, Florida, que extrae fosfato y potasio y produce fertilizantes."
+  },
+  "MOTV": {
+    "es": "Empresa brasileña que opera concesiones de transporte, principalmente carreteras y sistemas urbanos sobre rieles."
+  },
+  "MOVI": {
+    "en": "Brazilian company of the Simpar group that rents out cars, manages fleets and sells used vehicles.",
+    "es": "Empresa brasileña del grupo Simpar que alquila autos, gestiona flotas y vende vehículos usados."
+  },
+  "MRVE": {
+    "es": "Constructora y promotora brasileña fundada en 1979, con sede en Belo Horizonte."
+  },
+  "MTRE": {
+    "en": "Brazilian company that develops, builds and sells real estate.",
+    "es": "Empresa brasileña que desarrolla, construye y vende inmuebles."
+  },
+  "MTSA": {
+    "en": "Brazilian maker of machinery, equipment and parts for farming and livestock.",
+    "es": "Fabricante brasileña de máquinas, equipos y piezas para la agricultura y la ganadería."
+  },
+  "MULT": {
+    "en": "Brazilian shopping mall operator.",
+    "es": "Administradora brasileña de centros comerciales."
+  },
+  "MWET": {
+    "en": "Brazilian maker of auto engine parts and of electrical and lighting equipment.",
+    "es": "Fabricante brasileña de piezas para motores de vehículos y de material eléctrico y de iluminación."
+  },
+  "MYPK": {
+    "es": "Multinacional brasileña, líder mundial en ruedas para vehículos y una de las principales productoras de componentes estructurales automotrices de las Américas."
+  },
+  "N1BI": {
+    "pt": "Empresa biofarmacêutica americana fundada em 1992, com sede em San Diego, Califórnia, que desenvolve tratamentos para doenças neurológicas.",
+    "es": "Empresa biofarmacéutica estadounidense fundada en 1992, con sede en San Diego, California, que desarrolla tratamientos para enfermedades neurológicas."
+  },
+  "N1CL": {
+    "pt": "Grupo de cruzeiros com sede nos Estados Unidos, dono das marcas Norwegian Cruise Line, Oceania Cruises e Regent Seven Seas Cruises."
+  },
+  "N1EM": {
+    "pt": "Mineradora americana com sede em Denver, Colorado, criada em 1921. É a maior produtora de ouro do mundo."
+  },
+  "N1GG": {
+    "pt": "Multinacional britânica de transmissão de energia elétrica com sede em Londres."
+  },
+  "N1IS": {
+    "pt": "Empresa americana de serviços públicos que distribui gás natural e energia elétrica em seis estados.",
+    "es": "Empresa estadounidense de servicios públicos que distribuye gas natural y electricidad en seis estados."
+  },
+  "N1RG": {
+    "pt": "Empresa americana de energia com sede em Houston, Texas, independente desde 2000."
+  },
+  "N1UE": {
+    "pt": "Maior produtora de aço dos Estados Unidos, com sede em Charlotte, Carolina do Norte, e grande recicladora de sucata.",
+    "es": "La mayor productora de acero de Estados Unidos, con sede en Charlotte, Carolina del Norte, y gran recicladora de chatarra."
+  },
+  "N1VR": {
+    "pt": "Construtora americana de casas com sede em Reston, Virgínia, que também oferece financiamento imobiliário.",
+    "es": "Constructora estadounidense de viviendas con sede en Reston, Virginia, que también ofrece créditos hipotecarios."
+  },
+  "N1WG": {
+    "pt": "Grupo bancário britânico com sede em Edimburgo, na Escócia, que atende pessoas e empresas por meio de várias marcas.",
+    "es": "Grupo bancario británico con sede en Edimburgo, Escocia, que atiende a personas y empresas a través de varias marcas."
+  },
+  "N1WL": {
+    "pt": "Grupo americano de produtos para casa e escritório, dono de marcas como a Rubbermaid."
+  },
+  "N2LY": {
+    "pt": "Fundo imobiliário americano com sede em Nova York que investe em títulos ligados a hipotecas.",
+    "es": "Fondo inmobiliario estadounidense con sede en Nueva York que invierte en títulos vinculados a hipotecas."
+  },
+  "NEXP": {
+    "en": "Brazilian holding company with stakes in the real estate sector.",
+    "es": "Holding brasileño con participaciones en el sector inmobiliario."
+  },
+  "NFLX": {
+    "pt": "Empresa americana de mídia fundada em 1997 por Reed Hastings e Marc Randolph, dona do serviço de filmes e séries por streaming Netflix.",
+    "es": "Empresa estadounidense de medios fundada en 1997 por Reed Hastings y Marc Randolph, dueña del servicio de películas y series por streaming Netflix."
+  },
+  "NORD": {
+    "en": "Brazilian maker of industrial equipment for the chemical, oil, petrochemical, cryogenic and food industries.",
+    "es": "Fabricante brasileña de equipos industriales para los sectores químico, petrolero, petroquímico, criogénico y alimentario."
+  },
+  "NUTR": {
+    "en": "Brazilian company that makes and sells fertilizers for agriculture.",
+    "es": "Empresa brasileña que fabrica y vende fertilizantes para la agricultura."
+  },
+  "O1DF": {
+    "pt": "Transportadora americana de cargas fracionadas, em que mercadorias de vários clientes dividem o mesmo caminhão.",
+    "es": "Empresa estadounidense de transporte de carga fraccionada, en la que mercancías de varios clientes comparten el mismo camión."
+  },
+  "O1KE": {
+    "pt": "Empresa americana com sede em Tulsa, Oklahoma, que coleta, processa, transporta e armazena petróleo e gás.",
+    "es": "Empresa estadounidense con sede en Tulsa, Oklahoma, que recolecta, procesa, transporta y almacena petróleo y gas."
+  },
+  "O2LE": {
+    "pt": "Empresa fundada em 1994 que desenvolve tecnologias e materiais OLED, usados em telas e iluminação.",
+    "es": "Empresa fundada en 1994 que desarrolla tecnologías y materiales OLED, usados en pantallas e iluminación."
+  },
+  "O2NS": {
+    "pt": "Fabricante americana de chips, conhecida como onsemi, com sede em Scottsdale, Arizona.",
+    "es": "Fabricante estadounidense de chips, conocida como onsemi, con sede en Scottsdale, Arizona."
+  },
+  "OBTC": {
+    "en": "Brazilian company that invests its own money in Bitcoin and offers educational courses.",
+    "es": "Empresa brasileña que invierte su propio dinero en Bitcoin y ofrece cursos."
+  },
+  "OFSA": {
+    "en": "Brazilian animal health company founded in 1987 and based in Cravinhos. It develops, makes and sells veterinary products.",
+    "es": "Empresa brasileña de salud animal fundada en 1987 y con sede en Cravinhos. Desarrolla, fabrica y vende productos veterinarios."
+  },
+  "ONCO": {
+    "en": "Brazilian healthcare company that provides medical services and takes part in clinical research.",
+    "es": "Empresa brasileña de salud que presta servicios médicos y participa en investigación clínica."
+  },
+  "OPCT": {
+    "en": "Brazilian marine services company, with environmental, underwater, logistics and engineering work for sectors such as oil and gas, energy and mining.",
+    "es": "Empresa brasileña de servicios marítimos, con trabajos ambientales, submarinos, logísticos y de ingeniería para sectores como petróleo y gas, energía y minería."
+  },
+  "ORLY": {
+    "es": "Minorista estadounidense de productos para autos, fundada en 1957 y con sede en Springfield, Misuri."
+  },
+  "ORVR": {
+    "en": "Brazilian waste management company. It treats and disposes of waste and produces biogas, energy and carbon credits.",
+    "es": "Empresa brasileña de gestión de residuos. Trata y dispone residuos y produce biogás, energía y créditos de carbono."
+  },
+  "OSXB": {
+    "en": "Brazilian company created in 2009 by the EBX group. It works in shipbuilding, ship services and the management of leased areas at the Port of Açu.",
+    "es": "Empresa brasileña creada en 2009 por el grupo EBX. Actúa en construcción naval, servicios para buques y gestión de áreas arrendadas en el puerto de Açu."
+  },
+  "P1DT": {
+    "pt": "Empresa americana de serviços financeiros que oferece seguros, planos de aposentadoria e gestão de investimentos."
+  },
+  "P1EA": {
+    "pt": "Fundo imobiliário americano que investe em moradias para idosos, laboratórios e consultórios médicos.",
+    "es": "Fondo inmobiliario estadounidense que invierte en viviendas para personas mayores, laboratorios y consultorios médicos."
+  },
+  "P1GR": {
+    "es": "Aseguradora estadounidense con sede en Ohio, fundada en 1937 y dedicada sobre todo a seguros de vehículos."
+  },
+  "P1HC": {
+    "es": "Empresa estadounidense de ingeniería mecánica con sede en Cleveland. Produce sistemas de movimiento y control."
+  },
+  "P1HM": {
+    "pt": "Construtora americana de casas com sede em Atlanta, Geórgia, uma das maiores do país.",
+    "es": "Constructora estadounidense de viviendas con sede en Atlanta, Georgia, una de las mayores del país."
+  },
+  "P1LD": {
+    "pt": "Fundo imobiliário com sede em São Francisco que investe em galpões e centros de logística.",
+    "es": "Fondo inmobiliario con sede en San Francisco que invierte en naves y centros logísticos."
+  },
+  "P1SA": {
+    "pt": "Fundo imobiliário com sede em Frisco, Texas, dono da maior marca de autoarmazenamento dos Estados Unidos.",
+    "es": "Fondo inmobiliario con sede en Frisco, Texas, dueño de la mayor marca de autoalmacenamiento de Estados Unidos."
+  },
+  "P1YC": {
+    "pt": "Empresa americana com sede em Oklahoma City que oferece programas on-line de folha de pagamento e recursos humanos.",
+    "es": "Empresa estadounidense con sede en Oklahoma City que ofrece programas en línea de nómina y recursos humanos."
+  },
+  "P2CF": {
+    "pt": "Operadora mexicana de aeroportos, conhecida como GAP, com sede em Guadalajara. Administra aeroportos no México e na Jamaica."
+  },
+  "P2EG": {
+    "pt": "Empresa americana de software com sede em Waltham, Massachusetts. Sua plataforma ajuda empresas a automatizar processos com pouca programação."
+  },
+  "P2EN": {
+    "pt": "Empresa americana de entretenimento, conteúdo esportivo e cassinos, antes chamada Penn National Gaming.",
+    "es": "Empresa estadounidense de entretenimiento, contenido deportivo y casinos, antes llamada Penn National Gaming."
+  },
+  "P2LN": {
+    "pt": "Rede americana de academias com sede em Hampton, New Hampshire, que cresce por meio de franquias.",
+    "es": "Cadena estadounidense de gimnasios con sede en Hampton, Nuevo Hampshire, que crece mediante franquicias."
+  },
+  "P2ST": {
+    "pt": "Empresa americana de tecnologia para armazenamento de dados, antes chamada Pure Storage, com sede em Santa Clara, Califórnia.",
+    "es": "Empresa estadounidense de tecnología para almacenamiento de datos, antes llamada Pure Storage, con sede en Santa Clara, California."
+  },
+  "P2TC": {
+    "pt": "Empresa americana de software fundada em 1985, com sede em Boston, pioneira em programas de projeto por computador."
+  },
+  "PAGS": {
+    "es": "Institución financiera brasileña, antes llamada PagSeguro, que procesa pagos con tarjetas y ofrece servicios bancarios."
+  },
+  "PASS": {
+    "en": "Brazilian natural gas company.",
+    "es": "Empresa brasileña de gas natural."
+  },
+  "PATI": {
+    "en": "Brazilian company that processes and sells flat steel.",
+    "es": "Empresa brasileña que procesa y vende aceros planos."
+  },
+  "PCAR": {
+    "es": "Uno de los mayores grupos de supermercados de América del Sur, conocido como GPA."
+  },
+  "PDGR": {
+    "es": "Empresa inmobiliaria brasileña con sede en Río de Janeiro, antes llamada PDG Realty y enfocada en el segmento popular."
+  },
+  "PDTC": {
+    "en": "Brazilian technology multinational founded in 1999. It develops, makes and sells fiber optic communication systems.",
+    "es": "Multinacional brasileña de tecnología fundada en 1999. Desarrolla, fabrica y vende sistemas de comunicación óptica."
+  },
+  "PEAB": {
+    "en": "Brazilian holding company that owns stakes in other businesses and manages its own assets.",
+    "es": "Holding brasileño que participa en otras empresas y administra sus propios bienes."
+  },
+  "PFRM": {
+    "en": "Distributes medicines, personal care products and cosmetics in the most populous states of Brazil.",
+    "es": "Distribuye medicamentos, productos de higiene personal y cosméticos en los estados más poblados de Brasil."
+  },
+  "PGMN": {
+    "en": "Brazilian pharmacy chain based in Fortaleza, one of the largest in the country.",
+    "es": "Cadena brasileña de farmacias con sede en Fortaleza, una de las mayores del país."
+  },
+  "PINE": {
+    "en": "Brazilian bank that finances and advises medium and large companies.",
+    "es": "Banco brasileño que financia y asesora a empresas medianas y grandes."
+  },
+  "PLAS": {
+    "en": "Brazilian auto parts company that makes interior and exterior trim for vehicle manufacturers.",
+    "es": "Empresa brasileña de autopartes que fabrica piezas de acabado interno y externo para automotrices."
+  },
+  "PLPL": {
+    "en": "Brazilian company that develops, builds and sells real estate and rents out its own properties.",
+    "es": "Empresa brasileña que desarrolla, construye y vende inmuebles y alquila propiedades propias."
+  },
+  "PMAM": {
+    "en": "Brazilian company that processes copper and its alloys.",
+    "es": "Metalúrgica brasileña del cobre y sus aleaciones."
+  },
+  "PNCS": {
+    "es": "Holding bancario y de servicios financieros de Estados Unidos, con sede en Pittsburgh, Pensilvania."
+  },
+  "PNVL": {
+    "en": "Brazilian retailer of medicines and beauty products.",
+    "es": "Minorista brasileña de medicamentos y productos de perfumería."
+  },
+  "POSI": {
+    "es": "Empresa brasileña de tecnología con sede en Curitiba. Desarrolla, fabrica y vende computadoras, celulares, tabletas y otros dispositivos."
+  },
+  "PPLI": {
+    "es": "Empresa estadounidense de internet y medios con sede en Nueva York, antes llamada IAC."
+  },
+  "PRIO": {
+    "es": "Empresa brasileña de petróleo y gas, antes llamada PetroRio. Se especializa en recuperar y mejorar campos que ya están en producción."
+  },
+  "PRNR": {
+    "en": "Provides industrial services in Brazil, mainly for petrochemicals, oil and gas, steel, pulp and paper and chemicals.",
+    "es": "Presta servicios industriales en Brasil, sobre todo para petroquímica, petróleo y gas, siderurgia, papel y celulosa y química."
+  },
+  "PRXB": {
+    "es": "Grupo neerlandés de internet e inversiones en tecnología con sede en Ámsterdam, controlado por la sudafricana Naspers."
+  },
+  "PSSA": {
+    "es": "Holding brasileño de seguros y servicios fundado en 1945, conocido como Porto."
+  },
+  "PTBL": {
+    "en": "Brazilian ceramic tile company founded in 1979 in Tijucas, in the state of Santa Catarina, known for the Portobello brand.",
+    "es": "Empresa brasileña de revestimientos cerámicos fundada en 1979 en Tijucas, en el estado de Santa Catarina, conocida por la marca Portobello."
+  },
+  "Q1UA": {
+    "pt": "Empresa americana que presta serviços de infraestrutura para os setores de energia elétrica, dutos, indústria e comunicações.",
+    "es": "Empresa estadounidense que presta servicios de infraestructura para los sectores de energía eléctrica, ductos, industria y comunicaciones."
+  },
+  "Q2SC": {
+    "pt": "Empresa americana fundada em 2010 que desenvolve baterias de estado sólido para carros elétricos, com sede em San Jose, Califórnia.",
+    "es": "Empresa estadounidense fundada en 2010 que desarrolla baterías de estado sólido para autos eléctricos, con sede en San José, California."
+  },
+  "QUAL": {
+    "en": "Brazilian company that manages health benefit plans.",
+    "es": "Empresa brasileña que gestiona planes y beneficios de salud."
+  },
+  "R1DY": {
+    "pt": "Multinacional farmacêutica indiana com sede em Hyderabad, fundada por Kallam Anji Reddy.",
+    "es": "Multinacional farmacéutica india con sede en Hyderabad, fundada por Kallam Anji Reddy."
+  },
+  "R1EL": {
+    "es": "Grupo mundial de información y publicaciones, antes llamado Reed Elsevier."
+  },
+  "R1HI": {
+    "pt": "Empresa de recrutamento e recursos humanos fundada em 1948 e sediada na Califórnia, forte nas áreas de contabilidade e finanças.",
+    "es": "Empresa de contratación y recursos humanos fundada en 1948 y con sede en California, fuerte en las áreas de contabilidad y finanzas."
+  },
+  "R1JF": {
+    "pt": "Banco de investimento e empresa de serviços financeiros dos Estados Unidos que atende pessoas, empresas e municípios.",
+    "es": "Banco de inversión y empresa de servicios financieros de Estados Unidos que atiende a personas, empresas y municipios."
+  },
+  "R1MD": {
+    "pt": "Empresa de equipamentos médicos fundada na Austrália e com sede em San Diego, Califórnia. Seus aparelhos tratam apneia do sono e doenças respiratórias.",
+    "es": "Empresa de equipos médicos fundada en Australia y con sede en San Diego, California. Sus aparatos tratan la apnea del sueño y enfermedades respiratorias."
+  },
+  "R1OL": {
+    "pt": "Empresa americana de controle de pragas que atende casas e empresas em vários países.",
+    "es": "Empresa estadounidense de control de plagas que atiende a hogares y empresas en varios países."
+  },
+  "R1OP": {
+    "pt": "Grupo americano que é dono de várias empresas de tecnologia, principalmente de software.",
+    "es": "Grupo estadounidense dueño de varias empresas de tecnología, principalmente de software."
+  },
+  "R1SG": {
+    "pt": "Empresa americana de coleta, descarte e reciclagem de lixo, a segunda maior do país.",
+    "es": "Empresa estadounidense de recolección, eliminación y reciclaje de residuos, la segunda mayor del país."
+  },
+  "R1VT": {
+    "pt": "Multinacional de ciências da vida e diagnósticos com sede em Waltham, Massachusetts. Atende empresas farmacêuticas e de biotecnologia.",
+    "es": "Multinacional de ciencias de la vida y diagnóstico con sede en Waltham, Massachusetts. Atiende a empresas farmacéuticas y de biotecnología."
+  },
+  "R2AR": {
+    "pt": "Empresa biofarmacêutica americana que desenvolve tratamentos para doenças genéticas raras.",
+    "es": "Empresa biofarmacéutica estadounidense que desarrolla tratamientos para enfermedades genéticas raras."
+  },
+  "R2GE": {
+    "pt": "Empresa americana com sede em Waltham, Massachusetts. Fabrica produtos usados na produção de medicamentos biológicos.",
+    "es": "Empresa estadounidense con sede en Waltham, Massachusetts. Fabrica productos usados en la producción de medicamentos biológicos."
+  },
+  "R2NG": {
+    "pt": "Empresa americana fundada em 1999 que oferece telefonia, mensagens e reuniões pela nuvem para empresas.",
+    "es": "Empresa estadounidense fundada en 1999 que ofrece telefonía, mensajes y reuniones en la nube para empresas."
+  },
+  "R2PD": {
+    "pt": "Empresa americana de software de segurança digital com sede em Boston, Massachusetts.",
+    "es": "Empresa estadounidense de software de ciberseguridad con sede en Boston, Massachusetts."
+  },
+  "RADL": {
+    "es": "Cadena brasileña de farmacias creada en 2011 con la fusión de Droga Raia y Drogasil, con miles de tiendas en todo el país."
+  },
+  "RAIL": {
+    "es": "La mayor operadora privada de trenes de carga de Brasil. Transporta granos, azúcar, combustibles, minerales y contenedores hasta los principales puertos."
+  },
+  "RANI": {
+    "en": "Brazilian paper, packaging and resin company founded in 1941 and based in Porto Alegre, one of the country's main makers of packaging paper and cardboard.",
+    "es": "Empresa brasileña de papel, embalajes y resinas fundada en 1941 y con sede en Porto Alegre, una de las principales fabricantes de papel para embalaje y cartón del país."
+  },
+  "RAPT": {
+    "en": "Brazilian multinational based in Caxias do Sul that works in transport and mobility, with products such as truck trailers and auto parts.",
+    "es": "Multinacional brasileña con sede en Caxias do Sul que actúa en transporte y movilidad, con productos como remolques y autopartes."
+  },
+  "RCSL": {
+    "en": "Brazilian maker of truck trailers and industrial refrigeration equipment.",
+    "es": "Fabricante brasileña de remolques y equipos de refrigeración industrial."
+  },
+  "RDOR": {
+    "en": "The largest private hospital group in Brazil, founded in 1977. It runs hospitals under names such as Star and São Luiz.",
+    "es": "El mayor grupo privado de hospitales de Brasil, fundado en 1977. Opera hospitales con marcas como Star y São Luiz."
+  },
+  "RECV": {
+    "en": "Brazilian oil and gas producer specializing in operating and renewing mature onshore fields.",
+    "es": "Productora brasileña de petróleo y gas especializada en operar y revitalizar campos maduros en tierra."
+  },
+  "REDE": {
+    "es": "Holding brasileño que controlaba nueve distribuidoras de energía eléctrica en varios estados del país."
+  },
+  "REGN": {
+    "es": "Empresa estadounidense de biotecnología fundada en 1988, con sede en el condado de Westchester, Nueva York."
+  },
+  "RENT": {
+    "es": "Empresa brasileña de alquiler de vehículos, presente en las principales ciudades y aeropuertos de Brasil y en otros países de América Latina."
+  },
+  "RGTI": {
+    "pt": "Empresa americana com sede em Berkeley, Califórnia, que desenvolve chips para computadores quânticos e uma plataforma na nuvem para usá-los.",
+    "es": "Empresa estadounidense con sede en Berkeley, California, que desarrolla chips para computadoras cuánticas y una plataforma en la nube para usarlos."
+  },
+  "RIAA": {
+    "en": "Brazilian maker of clothing and fabrics.",
+    "es": "Fabricante brasileña de ropa y telas."
+  },
+  "RIGG": {
+    "es": "Una de las mayores empresas de perforación marítima del mundo."
+  },
+  "RNEW": {
+    "en": "Generates electricity from renewable sources in Brazil.",
+    "es": "Genera energía eléctrica de fuentes renovables en Brasil."
+  },
+  "ROMI": {
+    "en": "Brazilian industrial company founded in 1930 in Santa Bárbara d'Oeste, in the state of São Paulo, which began as a car repair shop and sells its products in Brazil and abroad.",
+    "es": "Empresa industrial brasileña fundada en 1930 en Santa Bárbara d'Oeste, en el estado de São Paulo, que empezó como taller de autos y vende sus productos en Brasil y en el exterior."
+  },
+  "ROST": {
+    "pt": "Rede americana de lojas de departamento com desconto, conhecida como Ross Dress for Less, com sede em Dublin, Califórnia."
+  },
+  "RPAD": {
+    "en": "Brazilian holding company based in São Paulo, formerly the Alfa group, whose history began in 1925.",
+    "es": "Holding brasileño con sede en São Paulo, antes grupo Alfa, cuya historia comenzó en 1925."
+  },
+  "RSID": {
+    "es": "Empresa brasileña de construcción civil fundada en 1980."
+  },
+  "RVEE": {
+    "en": "Brazilian entertainment company that organizes events and fairs and holds stakes in other businesses.",
+    "es": "Empresa brasileña de entretenimiento que organiza eventos y ferias y participa en otras empresas."
+  },
+  "RYTT": {
+    "pt": "Multinacional americana do setor aeroespacial e de defesa, antes chamada Raytheon Technologies, com sede em Arlington, Virgínia."
+  },
+  "S1BS": {
+    "pt": "Grupo de mineração e processamento de metais com operações em cinco continentes, que também recicla metais.",
+    "es": "Grupo de minería y procesamiento de metales con operaciones en cinco continentes, que también recicla metales."
+  },
+  "S1JM": {
+    "pt": "Fabricante americana de alimentos e bebidas, conhecida como Smucker's. Fica em Orrville, Ohio, e foi fundada em 1897."
+  },
+  "S1LG": {
+    "pt": "Fundo imobiliário que investe principalmente em prédios de escritórios e centros comerciais na cidade de Nova York.",
+    "es": "Fondo inmobiliario que invierte principalmente en edificios de oficinas y centros comerciales en la ciudad de Nueva York."
+  },
+  "S1MF": {
+    "es": "Grupo financiero japonés."
+  },
+  "S1RE": {
+    "pt": "Empresa americana de serviços públicos de energia com sede em San Diego, Califórnia."
+  },
+  "S1RP": {
+    "pt": "Empresa americana de pesquisa médica e desenvolvimento de medicamentos, criada em 1980, com sede em Cambridge, Massachusetts.",
+    "es": "Empresa estadounidense de investigación médica y desarrollo de medicamentos, creada en 1980, con sede en Cambridge, Massachusetts."
+  },
+  "S1SL": {
+    "pt": "Empresa americana de chips com sede em Irvine, Califórnia.",
+    "es": "Empresa estadounidense de chips con sede en Irvine, California."
+  },
+  "S1YK": {
+    "pt": "Multinacional americana de tecnologia médica com sede em Portage, Michigan, com produtos para cirurgia e neurotecnologia.",
+    "es": "Multinacional estadounidense de tecnología médica con sede en Portage, Míchigan, con productos para cirugía y neurotecnología."
+  },
+  "S1YY": {
+    "pt": "Multinacional americana que distribui alimentos para restaurantes, hospitais, escolas e estádios.",
+    "es": "Multinacional estadounidense que distribuye alimentos a restaurantes, hospitales, escuelas y estadios."
+  },
+  "S2CH": {
+    "pt": "Empresa química chilena, conhecida como SQM. Produz lítio, iodo, nutrientes para plantas e produtos químicos industriais."
+  },
+  "S2EA": {
+    "pt": "Grupo de tecnologia com sede em Singapura, dono da empresa de jogos Garena, do serviço financeiro Monee e da loja on-line Shopee.",
+    "es": "Grupo de tecnología con sede en Singapur, dueño de la empresa de juegos Garena, del servicio financiero Monee y de la tienda en línea Shopee."
+  },
+  "S2ED": {
+    "pt": "Empresa fundada em 2006 que produz inversores e otimizadores para sistemas de energia solar."
+  },
+  "S2FM": {
+    "pt": "Rede americana de supermercados com sede em Phoenix, Arizona, voltada a alimentos naturais e orgânicos."
+  },
+  "S2GI": {
+    "pt": "Fabricante americana de colchões e produtos para dormir, formada quando a Tempur-Pedic comprou a concorrente Sealy.",
+    "es": "Fabricante estadounidense de colchones y productos para dormir, formada cuando Tempur-Pedic compró a su competidora Sealy."
+  },
+  "S2RE": {
+    "pt": "Operadora mexicana de aeroportos, conhecida como ASUR, com sede na Cidade do México. Administra aeroportos do sudeste do país, inclusive o de Cancún."
+  },
+  "S2UI": {
+    "pt": "Fundo imobiliário que investe em comunidades de casas pré-fabricadas e de veículos de recreio, como trailers.",
+    "es": "Fondo inmobiliario que invierte en comunidades de casas prefabricadas y de vehículos recreativos, como caravanas."
+  },
+  "SAPR": {
+    "es": "Empresa brasileña de agua y saneamiento, conocida como Sanepar, que atiende ciudades del estado de Paraná. Tiene su sede en Curitiba."
+  },
+  "SAUD": {
+    "en": "Brazilian healthcare group that brings together health and dental plans, hospitals, clinics, technology and investments in diagnostics and cancer care.",
+    "es": "Grupo brasileño de salud que reúne planes médicos y odontológicos, hospitales, clínicas, tecnología e inversiones en diagnóstico y oncología."
+  },
+  "SBFG": {
+    "en": "Brazilian sports retail group that owns the Centauro chain and runs Nike stores in the country.",
+    "es": "Grupo minorista brasileño de artículos deportivos, dueño de la cadena Centauro y operador de tiendas Nike en el país."
+  },
+  "SBSP": {
+    "es": "Empresa brasileña de agua y saneamiento, conocida como Sabesp, que atiende a cientos de municipios del estado de São Paulo."
+  },
+  "SCAR": {
+    "en": "Brazilian company that buys, sells, rents and manages real estate.",
+    "es": "Empresa brasileña que compra, vende, alquila y administra inmuebles."
+  },
+  "SCCO": {
+    "pt": "Mineradora com sede em Phoenix, Arizona, dona de minas de cobre, fundições e refinarias no Peru e no México."
+  },
+  "SCHW": {
+    "pt": "Multinacional americana de serviços financeiros que oferece banco, investimentos e gestão de patrimônio."
+  },
+  "SEER": {
+    "en": "Brazilian education company that develops and runs teaching institutions.",
+    "es": "Empresa brasileña de educación que desarrolla y administra instituciones de enseñanza."
+  },
+  "SEQL": {
+    "en": "Brazilian logistics company with road freight and express delivery services.",
+    "es": "Empresa brasileña de logística con transporte de carga por carretera y entregas rápidas."
+  },
+  "SHUL": {
+    "en": "Brazilian metalworking company.",
+    "es": "Empresa metalúrgica brasileña."
+  },
+  "SIMH": {
+    "en": "Brazilian holding company with stakes in other businesses.",
+    "es": "Holding brasileño con participaciones en otras empresas."
+  },
+  "SIMN": {
+    "pt": "Fundo imobiliário americano que investe em shoppings e outlets. É o maior dono de shoppings dos Estados Unidos."
+  },
+  "SLCE": {
+    "es": "Empresa agrícola brasileña fundada en 1977. Produce soja, algodón y maíz y también cría ganado."
+  },
+  "SMFT": {
+    "en": "The largest gym chain in Latin America, founded in Brazil. It runs fitness centers under the Smart Fit brand in several countries in the region."
+  },
+  "SMTO": {
+    "en": "Brazilian company that produces and sells sugar, ethanol and by-products.",
+    "es": "Empresa brasileña que produce y vende azúcar, etanol y derivados."
+  },
+  "SNSY": {
+    "en": "Brazilian maker of plastic products.",
+    "es": "Fabricante brasileña de artículos de plástico."
+  },
+  "SOJA": {
+    "en": "Brazilian producer of certified seeds that also sells seeds wholesale.",
+    "es": "Productora brasileña de semillas certificadas que también vende semillas al por mayor."
+  },
+  "SOND": {
+    "en": "Brazilian engineering services company.",
+    "es": "Empresa brasileña de servicios de ingeniería."
+  },
+  "SPGI": {
+    "es": "Empresa estadounidense de información financiera con sede en Nueva York, antes llamada McGraw Hill Financial."
+  },
+  "STOC": {
+    "en": "Brazilian financial technology company known for its card machines. It offers payment, banking and management services for businesses of all sizes.",
+    "es": "Empresa brasileña de tecnología financiera conocida por sus terminales de pago. Ofrece servicios de cobro, bancarios y de gestión para negocios de todos los tamaños."
+  },
+  "STZB": {
+    "pt": "Empresa americana que produz e vende cervejas, vinhos e destilados, a maior importadora de cerveja dos Estados Unidos.",
+    "es": "Empresa estadounidense que produce y vende cervezas, vinos y licores, la mayor importadora de cerveza de Estados Unidos."
+  },
+  "SUZB": {
+    "es": "Multinacional brasileña de papel y celulosa, la mayor productora mundial de celulosa de mercado y una de las mayores de papel de América Latina."
+  },
+  "SYNE": {
+    "en": "Brazilian company that develops, rents and manages commercial real estate.",
+    "es": "Empresa brasileña que desarrolla, alquila y administra inmuebles comerciales."
+  },
+  "T1AL": {
+    "pt": "Grupo chinês de educação que oferece aulas de reforço para alunos do ensino básico, com sede em Pequim.",
+    "es": "Grupo chino de educación que ofrece clases de apoyo para alumnos de primaria y secundaria, con sede en Pekín."
+  },
+  "T1DG": {
+    "pt": "Fabricante americana de componentes para aviões com sede em Cleveland, Ohio, fundada em 1993.",
+    "es": "Fabricante estadounidense de componentes para aviones con sede en Cleveland, Ohio, fundada en 1993."
+  },
+  "T1EL": {
+    "pt": "Multinacional registrada na Irlanda que fabrica conectores elétricos, sensores e outros componentes eletrônicos."
+  },
+  "T1LK": {
+    "es": "Empresa de telecomunicaciones de Indonesia, conocida como Telkom."
+  },
+  "T1MU": {
+    "es": "Operadora de telefonía móvil de Estados Unidos con sede en Bellevue, Washington. Su mayor accionista es la alemana Deutsche Telekom."
+  },
+  "T1OW": {
+    "pt": "Fundo imobiliário americano que é dono e opera torres de telefonia e transmissão em vários países.",
+    "es": "Fondo inmobiliario estadounidense que posee y opera torres de telefonía y transmisión en varios países."
+  },
+  "T1RO": {
+    "pt": "Gestora de investimentos americana que oferece fundos, planos de aposentadoria e gestão de carteiras.",
+    "es": "Gestora de inversiones estadounidense que ofrece fondos, planes de jubilación y gestión de carteras."
+  },
+  "T1SC": {
+    "pt": "Rede americana de lojas fundada em 1938. Vende produtos para casa, jardim, agricultura e cuidado de animais.",
+    "es": "Cadena estadounidense de tiendas fundada en 1938. Vende productos para el hogar, el jardín, la agricultura y el cuidado de animales."
+  },
+  "T1SO": {
+    "pt": "Empresa americana de gás e energia elétrica com sede em Atlanta, Geórgia.",
+    "es": "Empresa estadounidense de gas y electricidad con sede en Atlanta, Georgia."
+  },
+  "T1WL": {
+    "pt": "Empresa americana com sede em São Francisco. Oferece ferramentas para outras empresas fazerem ligações e enviarem mensagens por seus sistemas."
+  },
+  "T2DH": {
+    "pt": "Empresa americana de telemedicina fundada em 2002, com sede em Nova York. Oferece consultas a distância, saúde mental e cuidado do diabetes.",
+    "es": "Empresa estadounidense de telemedicina fundada en 2002, con sede en Nueva York. Ofrece consultas a distancia, salud mental y cuidado de la diabetes."
+  },
+  "T2ER": {
+    "pt": "Empresa americana que projeta e fabrica equipamentos automáticos de teste para chips e eletrônicos, com sede em North Reading, Massachusetts.",
+    "es": "Empresa estadounidense que diseña y fabrica equipos automáticos de prueba para chips y electrónica, con sede en North Reading, Massachusetts."
+  },
+  "T2ND": {
+    "pt": "Empresa americana com sede em San Diego, Califórnia, que desenvolve bombas de insulina e programas para controlar o diabetes.",
+    "es": "Empresa estadounidense con sede en San Diego, California, que desarrolla bombas de insulina y programas para controlar la diabetes."
+  },
+  "T2TD": {
+    "pt": "Multinacional americana com sede em Ventura, Califórnia, cuja plataforma automatiza a compra de anúncios digitais.",
+    "es": "Multinacional estadounidense con sede en Ventura, California, cuya plataforma automatiza la compra de anuncios digitales."
+  },
+  "T2YL": {
+    "pt": "Empresa americana com sede em Plano, Texas, que fornece software para o setor público dos Estados Unidos.",
+    "es": "Empresa estadounidense con sede en Plano, Texas, que suministra software al sector público de Estados Unidos."
+  },
+  "TAEE": {
+    "es": "Empresa brasileña, conocida como Taesa, especializada en transmisión de energía eléctrica. Tiene su sede en Río de Janeiro."
+  },
+  "TCSA": {
+    "en": "Brazilian real estate company founded in São Paulo in 1977. It develops, builds and sells properties.",
+    "es": "Empresa inmobiliaria brasileña fundada en São Paulo en 1977. Desarrolla, construye y vende inmuebles."
+  },
+  "TEND": {
+    "pt": "Construtora brasileira fundada em 1969 em Minas Gerais, com sede em São Paulo.",
+    "es": "Constructora brasileña fundada en 1969 en Minas Gerais, con sede en São Paulo."
+  },
+  "TFCO": {
+    "en": "Brazilian sportswear and wellness brand, with its own and franchised stores throughout the country.",
+    "es": "Marca brasileña de ropa deportiva y bienestar, con tiendas propias y franquicias en todo el país."
+  },
+  "TGMA": {
+    "en": "Brazilian logistics company, a leader in the transport of new vehicles.",
+    "es": "Empresa brasileña de logística, líder en el transporte de vehículos nuevos."
+  },
+  "THGI": {
+    "pt": "Seguradora americana com sede em Worcester, Massachusetts, cuja origem é de 1852.",
+    "es": "Aseguradora estadounidense con sede en Worcester, Massachusetts, cuyo origen se remonta a 1852."
+  },
+  "TJXC": {
+    "pt": "Multinacional americana de lojas de departamento com desconto, com sede em Framingham, Massachusetts.",
+    "es": "Multinacional estadounidense de tiendas departamentales con descuento, con sede en Framingham, Massachusetts."
+  },
+  "TMOS": {
+    "pt": "Empresa americana de ciências da vida que fornece instrumentos de análise, diagnósticos e produtos para laboratórios em todo o mundo."
+  },
+  "TOKY": {
+    "en": "Brazilian retailer of furniture and home goods, with assembly services.",
+    "es": "Minorista brasileña de muebles y artículos para el hogar, con servicio de montaje."
+  },
+  "TOST": {
+    "pt": "Empresa americana com sede em Boston que oferece sistema de caixa e gestão na nuvem para restaurantes.",
+    "es": "Empresa estadounidense con sede en Boston que ofrece un sistema de caja y gestión en la nube para restaurantes."
+  },
+  "TPIS": {
+    "en": "Brazilian infrastructure company with toll roads, airports, power generation and port management.",
+    "es": "Empresa brasileña de infraestructura con concesiones de carreteras y aeropuertos, generación de energía y administración portuaria."
+  },
+  "TPRY": {
+    "pt": "Grupo americano de moda com sede em Nova York, dono das marcas Coach e Kate Spade.",
+    "es": "Grupo estadounidense de moda con sede en Nueva York, dueño de las marcas Coach y Kate Spade."
+  },
+  "TRIS": {
+    "en": "Brazilian builder and real estate developer.",
+    "es": "Constructora y promotora inmobiliaria brasileña."
+  },
+  "TTEN": {
+    "en": "Brazilian agribusiness company. It sells farm supplies, trades soybeans, corn and wheat and processes soybeans.",
+    "es": "Empresa agroindustrial brasileña. Vende insumos agrícolas, comercializa soja, maíz y trigo y procesa soja."
+  },
+  "TUPY": {
+    "en": "Brazilian metalworking multinational founded in 1938 in Joinville, with plants in Brazil and abroad.",
+    "es": "Multinacional metalúrgica brasileña fundada en 1938 en Joinville, con fábricas en Brasil y en el exterior."
+  },
+  "TXRX": {
+    "en": "Brazilian cotton spinning and weaving company.",
+    "es": "Empresa brasileña de hilado y tejido de algodón."
+  },
+  "U1LT": {
+    "pt": "Rede americana de lojas de cosméticos com sede em Bolingbrook, Illinois."
+  },
+  "U1NM": {
+    "pt": "Seguradora americana com sede em Chattanooga, Tennessee, fundada em 1848.",
+    "es": "Aseguradora estadounidense con sede en Chattanooga, Tennessee, fundada en 1848."
+  },
+  "U1RI": {
+    "pt": "Empresa americana de aluguel de equipamentos, dona da maior frota de locação do mundo.",
+    "es": "Empresa estadounidense de alquiler de equipos, dueña de la mayor flota de alquiler del mundo."
+  },
+  "U2NF": {
+    "pt": "Distribuidora americana de alimentos naturais e orgânicos com sede em Providence, Rhode Island.",
+    "es": "Distribuidora estadounidense de alimentos naturales y orgánicos con sede en Providence, Rhode Island."
+  },
+  "U2PS": {
+    "pt": "Plataforma americana de empréstimos com sede em San Mateo, Califórnia, lançada em 2012.",
+    "es": "Plataforma estadounidense de préstamos con sede en San Mateo, California, lanzada en 2012."
+  },
+  "U2PW": {
+    "pt": "Plataforma americana de trabalho autônomo com sede na Califórnia, formada em 2013 com a união da Elance e da oDesk."
+  },
+  "U2TH": {
+    "pt": "Empresa americana de biotecnologia que desenvolve medicamentos e tecnologias ligadas ao transplante de órgãos.",
+    "es": "Empresa estadounidense de biotecnología que desarrolla medicamentos y tecnologías relacionadas con el trasplante de órganos."
+  },
+  "UCAS": {
+    "en": "Brazilian maker of custom and modular furniture.",
+    "es": "Fabricante brasileña de muebles a medida y modulares."
+  },
+  "UNIP": {
+    "es": "Empresa química brasileña con sede en São Paulo que fabrica cloro, soda y derivados para uso industrial."
+  },
+  "UPAC": {
+    "pt": "Controladora da ferrovia americana Union Pacific Railroad, com sede em Omaha, Nebraska.",
+    "es": "Controladora del ferrocarril estadounidense Union Pacific Railroad, con sede en Omaha, Nebraska."
+  },
+  "V1IP": {
+    "pt": "Empresa chinesa de comércio eletrônico com sede em Guangzhou, dona do site VIP.com, especializado em vendas com desconto.",
+    "es": "Empresa china de comercio electrónico con sede en Cantón, dueña del sitio VIP.com, especializado en ventas con descuento."
+  },
+  "V1MC": {
+    "pt": "Empresa americana de materiais de construção com sede em Birmingham, Alabama, a maior produtora de agregados, como brita e areia, do país.",
+    "es": "Empresa estadounidense de materiales de construcción con sede en Birmingham, Alabama, la mayor productora de áridos, como grava y arena, del país."
+  },
+  "V1RS": {
+    "pt": "Multinacional americana de análise de dados e avaliação de riscos com sede em Jersey City, Nova Jersey, que atende principalmente seguradoras.",
+    "es": "Multinacional estadounidense de análisis de datos y evaluación de riesgos con sede en Jersey City, Nueva Jersey, que atiende sobre todo a aseguradoras."
+  },
+  "V1RT": {
+    "pt": "Empresa americana com sede em Westerville, Ohio, que fornece infraestrutura e serviços para data centers, redes de comunicação e indústrias."
+  },
+  "V1ST": {
+    "pt": "Empresa americana de geração e venda de energia elétrica com sede em Irving, Texas.",
+    "es": "Empresa estadounidense de generación y venta de electricidad con sede en Irving, Texas."
+  },
+  "V2EE": {
+    "pt": "Empresa com sede em Pleasanton, Califórnia, que oferece software na nuvem, dados e consultoria para a indústria farmacêutica e de ciências da vida.",
+    "es": "Empresa con sede en Pleasanton, California, que ofrece software en la nube, datos y consultoría para la industria farmacéutica y de ciencias de la vida."
+  },
+  "V2RN": {
+    "pt": "Empresa de software com sede em Miami, Flórida, que ajuda outras empresas a proteger seus dados.",
+    "es": "Empresa de software con sede en Miami, Florida, que ayuda a otras empresas a proteger sus datos."
+  },
+  "V2TX": {
+    "en": "Brazilian multinational technology company. It develops VTEX, a cloud platform used by large retailers and brands to sell online."
+  },
+  "VAMO": {
+    "en": "Brazilian company that rents out and sells trucks, machinery and heavy equipment and provides fleet maintenance.",
+    "es": "Empresa brasileña que alquila y vende camiones, máquinas y equipos pesados y presta mantenimiento de flotas."
+  },
+  "VBBR": {
+    "es": "Distribuidora brasileña de combustibles con sede en Río de Janeiro, antes llamada BR Distribuidora y filial de Petrobras."
+  },
+  "VITT": {
+    "en": "Brazilian maker of specialty fertilizers and biological pesticides.",
+    "es": "Fabricante brasileña de fertilizantes especiales y defensivos biológicos."
+  },
+  "VIVA": {
+    "en": "Brazilian jewelry company that makes and sells its own pieces in stores across the country.",
+    "es": "Empresa brasileña de joyas que fabrica y vende sus propias piezas en tiendas de todo el país."
+  },
+  "VIVR": {
+    "en": "Brazilian builder and real estate developer that also works with stalled projects and real estate debt.",
+    "es": "Constructora y promotora inmobiliaria brasileña que también trabaja con obras paralizadas y deudas inmobiliarias."
+  },
+  "VLID": {
+    "pt": "Empresa brasileira com sede em São Paulo que faz impressos de segurança para bancos, empresas de telefonia e órgãos públicos.",
+    "es": "Empresa brasileña con sede en São Paulo que produce impresos de seguridad para bancos, empresas de telefonía y organismos públicos."
+  },
+  "VLOE": {
+    "pt": "Empresa americana com sede em San Antonio, Texas, que produz e vende combustíveis para transporte."
+  },
+  "VMRK": {
+    "pt": "Fundo imobiliário americano que investe em apartamentos, antes chamado Equity Residential.",
+    "es": "Fondo inmobiliario estadounidense que invierte en apartamentos, antes llamado Equity Residential."
+  },
+  "VSTE": {
+    "es": "Minorista brasileña de ropa, accesorios y cosméticos de alto nivel, antes llamada Restoque."
+  },
+  "VTRU": {
+    "en": "Brazilian education company that holds stakes in teaching businesses, runs educational conferences and sells books.",
+    "es": "Empresa brasileña de educación que participa en negocios de enseñanza, organiza congresos y vende libros."
+  },
+  "VULC": {
+    "es": "Empresa brasileña de calzado fundada en 1952 en Jundiaí. Gestiona en el país las marcas deportivas Olympikus, Mizuno y Under Armour."
+  },
+  "VVEO": {
+    "en": "Distributes health products in Brazil, including medicines, hospital and laboratory supplies, vaccines and nutritional products.",
+    "es": "Distribuye productos de salud en Brasil, como medicamentos, insumos hospitalarios y de laboratorio, vacunas y productos nutricionales."
+  },
+  "W1AB": {
+    "es": "Empresa estadounidense, conocida como Wabtec, formada en 1999 con la fusión de Westinghouse Air Brake y MotivePower. Fabrica equipos para trenes."
+  },
+  "W1BO": {
+    "pt": "Empresa chinesa de rede social com sede em Pequim, conhecida pelo site de mensagens curtas Sina Weibo.",
+    "es": "Empresa china de redes sociales con sede en Pekín, conocida por el sitio de mensajes cortos Sina Weibo."
+  },
+  "W1EL": {
+    "pt": "Fundo imobiliário americano que investe em imóveis de saúde, como residências para idosos e clínicas.",
+    "es": "Fondo inmobiliario estadounidense que invierte en inmuebles de salud, como residencias para personas mayores y clínicas."
+  },
+  "W1MB": {
+    "pt": "Empresa americana de energia com sede em Tulsa, Oklahoma, dedicada principalmente ao processamento e transporte de gás natural."
+  },
+  "W1MC": {
+    "pt": "Empresa americana de gestão de lixo e resíduos, conhecida como WM, fundada em 1968 e com sede em Houston, Texas.",
+    "es": "Empresa estadounidense de gestión de residuos, conocida como WM, fundada en 1968 y con sede en Houston, Texas."
+  },
+  "W1RB": {
+    "pt": "Grupo americano de seguros para empresas com sede em Greenwich, Connecticut.",
+    "es": "Grupo estadounidense de seguros para empresas con sede en Greenwich, Connecticut."
+  },
+  "W1SO": {
+    "pt": "Distribuidora americana de equipamentos e peças de ar-condicionado, aquecimento e refrigeração.",
+    "es": "Distribuidora estadounidense de equipos y piezas de aire acondicionado, calefacción y refrigeración."
+  },
+  "W1YC": {
+    "pt": "Empresa americana que é dona de milhões de hectares de florestas para produção de madeira.",
+    "es": "Empresa estadounidense dueña de millones de hectáreas de bosques para la producción de madera."
+  },
+  "W2EX": {
+    "pt": "Empresa americana com sede em Portland, Maine, que processa pagamentos e gerencia informações para frotas de veículos.",
+    "es": "Empresa estadounidense con sede en Portland, Maine, que procesa pagos y gestiona información para flotas de vehículos."
+  },
+  "WABC": {
+    "pt": "Grupo bancário regional dos Estados Unidos com sede em Phoenix, Arizona."
+  },
+  "WDCN": {
+    "en": "Brazilian electronics company that makes, sells and rents computer, electronic and telecom equipment.",
+    "es": "Empresa brasileña de electrónica que fabrica, vende y alquila equipos informáticos, electrónicos y de telecomunicaciones."
+  },
+  "WEST": {
+    "en": "Brazilian online and physical retailer of furniture, home goods and clothing, with interior design services.",
+    "es": "Minorista brasileña, en línea y en tiendas, de muebles, artículos para el hogar y ropa, con servicios de diseño de interiores."
+  },
+  "WIZC": {
+    "en": "Brazilian insurance brokerage and consulting company.",
+    "es": "Empresa brasileña de corretaje y consultoría de seguros."
+  },
+  "WLMM": {
+    "en": "Brazilian seller of trucks, cars, machinery and equipment, with installation and maintenance services.",
+    "es": "Vendedora brasileña de camiones, automóviles, máquinas y equipos, con instalación y mantenimiento."
+  },
+  "X1EL": {
+    "pt": "Empresa americana de energia elétrica e gás natural com sede em Minneapolis, Minnesota.",
+    "es": "Empresa estadounidense de electricidad y gas natural con sede en Minneapolis, Minnesota."
+  },
+  "X1YL": {
+    "pt": "Empresa americana de tecnologia para água, lançada em 2011, com clientes em residências, indústrias, agricultura e serviços públicos.",
+    "es": "Empresa estadounidense de tecnología para el agua, lanzada en 2011, con clientes en hogares, industrias, agricultura y servicios públicos."
+  },
+  "X1YZ": {
+    "pt": "Empresa americana de tecnologia e serviços financeiros, antes chamada Square. Foi fundada em 2009 por Jack Dorsey e vende sistemas de pagamento para lojas."
+  },
+  "XPBR": {
+    "es": "Empresa brasileña de inversiones. Ofrece renta fija, acciones, fondos, planes de pensión y gestión de patrimonio."
+  },
+  "YDUQ": {
+    "es": "Holding brasileño de educación superior fundado en 1970 en Río de Janeiro, antes llamado Estácio."
+  },
+  "Z1BH": {
+    "pt": "Empresa americana de dispositivos médicos fundada em 1927, com sede em Warsaw, Indiana.",
+    "es": "Empresa estadounidense de dispositivos médicos fundada en 1927, con sede en Warsaw, Indiana."
+  },
+  "Z1TA": {
+    "pt": "Empresa americana de tecnologia para marketing fundada em 2007, que ajuda outras empresas a conquistar e manter clientes.",
+    "es": "Empresa estadounidense de tecnología para marketing fundada en 2007, que ayuda a otras empresas a captar y conservar clientes."
+  },
+  "Z1TO": {
+    "pt": "Empresa chinesa de logística com sede em Xangai, um dos maiores serviços de entrega da China.",
+    "es": "Empresa china de logística con sede en Shanghái, uno de los mayores servicios de entrega de China."
+  },
+  "Z1TS": {
+    "pt": "Maior produtora mundial de remédios e vacinas para animais de estimação e rebanhos, com sede em Parsippany, Nova Jersey.",
+    "es": "La mayor productora mundial de medicamentos y vacunas para mascotas y ganado, con sede en Parsippany, Nueva Jersey."
+  },
+  "Z2IT": {
+    "pt": "Empresa americana que coleta e vende dados sobre empresas e profissionais."
+  },
+  "Z2LL": {
+    "pt": "Empresa americana fundada em 2006 em Seattle, dona de uma plataforma on-line de venda e aluguel de imóveis.",
+    "es": "Empresa estadounidense fundada en 2006 en Seattle, dueña de una plataforma en línea de venta y alquiler de inmuebles."
+  },
+  "Z2SC": {
+    "es": "Empresa de seguridad en la nube que protege el tráfico de internet de otras empresas contra programas maliciosos."
+  }
+}

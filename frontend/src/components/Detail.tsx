@@ -63,7 +63,7 @@ function aboutText(p: Profile, t: TFunction, fmt: Fmt): { text: string; lang: st
 }
 
 /** Linhas da ficha, só com o que a origem informou. */
-function factRows(p: Profile, t: TFunction, fmt: Fmt): [string, string][] {
+function factRows(p: Profile, t: TFunction, fmt: Fmt, lang: string): [string, string][] {
   const f = p.facts;
   const rows: [string, string | number | null | undefined][] = [];
   rows.push(['name', f.name]);
@@ -77,9 +77,11 @@ function factRows(p: Profile, t: TFunction, fmt: Fmt): [string, string][] {
     rows.push(['administrator', f.administrator], ['manager', f.manager], ['netWorth', f.netWorth != null ? fmt.money(f.netWorth) : null]);
   } else {
     if (f.bdr) rows.push(['origin', t(p.kind === 'bdr-etf' ? 'detail.foreignFund' : 'detail.foreign')]);
-    rows.push(['founded', f.founded], ['industry', f.industry], ['listing', f.listing && cap(f.listing.toLowerCase())]);
+    // Setor e atividade a B3 só escreve em português: nos outros idiomas ficam de fora (o setor já está nas etiquetas, traduzido).
+    const pt = lang === 'pt';
+    rows.push(['founded', f.founded], ['industry', pt ? f.industry : null], ['listing', f.listing && cap(f.listing.toLowerCase())]);
     // Com texto da Wikipédia, a atividade declarada à B3 completa a ficha; sem ele, ela já é o texto.
-    if (p.summary) rows.push(['activity', f.activity]);
+    if (p.summary && pt) rows.push(['activity', f.activity]);
   }
   return rows.filter((r): r is [string, string | number] => r[1] != null && r[1] !== '')
     .map(([k, v]) => [t(`detail.f.${k}`), String(v)]);
@@ -139,7 +141,7 @@ export function Detail({ asset, onClose, liquidTotal }: { asset: Asset; onClose:
           {/* No computador, só esta parte rola: fonte e botão ficam sempre à vista. */}
           <div className="about-body" tabIndex={0} aria-label={heading}>
             <p className="summary-text" lang={about.lang ?? undefined}>{about.text}</p>
-            <FactList rows={factRows(p, t, fmt)} label={t('detail.facts')} />
+            <FactList rows={factRows(p, t, fmt, i18n.language)} label={t('detail.facts')} />
           </div>
           <p className="links">
             <a href={p.url} target="_blank" rel="noopener noreferrer">
