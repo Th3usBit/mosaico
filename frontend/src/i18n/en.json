@@ -96,7 +96,7 @@
     "chart": "View chart",
     "newTab": "(opens in a new tab)",
     "rankValue": "#{{rank}} of {{total}}",
-    "rankNone": "Outside the most traded of its type",
+    "rankNone": "Not ranked",
     "rankShort": "Rank in its type",
     "tags": "Type and sector",
     "otherLang": "Summary only available in {{lang}}.",
@@ -104,6 +104,7 @@
     "aboutCompany": "About the company",
     "aboutFund": "About the fund",
     "sourceName": {
+      "site": "company website",
       "wikipedia": "Wikipedia",
       "b3": "B3",
       "cvm": "CVM"
@@ -139,6 +140,7 @@
     "bdrEtfText": "Depositary receipt (BDR) of a foreign index fund, traded on B3 in reais.",
     "bdrNoText": "Depositary receipt (BDR) for shares of {{name}}, a foreign company, traded on B3 in reais.",
     "companyNoText": "Company listed on B3.",
+    "companyInSector": "Company listed on B3, in the sector “{{industry}}”.",
     "segments": {
       "Multicategoria": "multi-category",
       "Outros": "other",
@@ -187,11 +189,20 @@
     "empty": "No assets match this filter.",
     "rank": "Rank"
   },
+  "hours": {
+    "open": "Market open",
+    "closed": "Market closed",
+    "closes": "closes at {{time}}",
+    "today": "opens today at {{time}}",
+    "tomorrow": "opens tomorrow at {{time}}",
+    "later": "opens {{day}} at {{time}}",
+    "zone": "(Brasília time)"
+  },
   "status": {
     "updatedOn": "Updated on {{date}} at {{time}} (Brasília time)",
     "staleOn": "Showing data from {{date}} at {{time}} (Brasília time). We could not refresh right now.",
     "updated": "Updated at {{time}} (Brasília time)",
-    "delay": "Data delayed by up to 15 minutes",
+    "delay": "Quotes from brapi, delayed by up to 15 min",
     "stale": "Showing data from {{time}} (Brasília time). We could not refresh right now."
   },
   "state": {

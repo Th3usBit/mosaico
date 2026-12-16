@@ -50,7 +50,6 @@ export function Search({ assets, query, onQuery, onPick, inputRef }: Props) {
           else if (e.key === 'Escape') { e.preventDefault(); if (open) setOpen(false); else onQuery(''); }
         }}
       />
-      <kbd aria-hidden="true">/</kbd>
       {assets.length > 0 && <span className="sr" role="status" aria-live="polite">
         {expanded ? (found.length ? t('search.count', { count: found.length }) : t('search.none', { query: query.trim().slice(0, MAX_QUERY) })) : ''}
       </span>}

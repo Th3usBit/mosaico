@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openApp, tiles, setLang } from './helpers';
+import { openApp, openAppAt, tiles, setLang } from './helpers';
 
 test.describe('languages', () => {
   test('o seletor de idioma mostra uma bandeira por idioma, marca o atual e lembra a escolha', async ({ page }) => {
@@ -23,7 +23,7 @@ test.describe('languages', () => {
   });
 
   test('switches between Portuguese, English and Spanish and updates the document', async ({ page }) => {
-    await openApp(page);
+    await openAppAt(page);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
 
     await setLang(page, 'en');
@@ -31,12 +31,12 @@ test.describe('languages', () => {
     await expect(page.getByRole('heading', { name: 'Today at a glance' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Table' })).toBeVisible();
     await expect(page).toHaveTitle(/Brazilian stock market map/);
-    await expect(page.locator('.side .source')).toContainText('Data delayed by up to 15 minutes');
+    await expect(page.locator('.side .source')).toContainText('Quotes from brapi, delayed by up to 15 min');
 
     await setLang(page, 'es');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { name: 'Resumen del día' })).toBeVisible();
-    await expect(page.locator('.side .source')).toContainText('Datos con un retraso de hasta 15 minutos');
+    await expect(page.locator('.side .source')).toContainText('Cotizaciones de brapi, con hasta 15 min de retraso');
     await expect(page).toHaveTitle(/mapa del mercado/);
   });
 
@@ -98,13 +98,11 @@ test.describe('time zone', () => {
   // Quem abre o site do outro lado do mundo vê o horário de Brasília, com o fuso escrito.
   test.use({ timezoneId: 'Asia/Tokyo' });
   test('the update time is in Brasília time, with the zone written, in every language', async ({ page }) => {
-    const m = await (await page.request.get('/data/market.json')).json();
-    const brasilia = new Date(m.updatedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
-    await openApp(page);
+    await openAppAt(page);
     const source = page.locator('.side .source');
-    await expect(source).toContainText(`Atualizado às ${brasilia} (Brasília)`);
+    await expect(source).toContainText('Atualizado às 12:37 (Brasília)');
     await setLang(page, 'es');
-    await expect(source).toContainText(`Actualizado a las ${brasilia} (hora de Brasilia)`);
+    await expect(source).toContainText('Actualizado a las 12:37 (hora de Brasilia)');
     await setLang(page, 'en');
     await expect(source).toContainText('(Brasília time)');
   });

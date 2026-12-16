@@ -101,7 +101,16 @@ jobs:
           if [ ! -d frontend/dist/data/profile ]; then echo "PARTE=all" >> "$GITHUB_ENV"; fi
 
       - name: Gerar os dados (${{ env.PARTE }})
-        run: java -jar backend/target/mosaico-api-*.jar --mosaico.export.dir="$PWD/frontend/dist" --mosaico.export.parts="$PARTE"
+        run: java -jar backend/target/mosaico-api-*.jar --mosaico.export.dir="$PWD/frontend/dist" --mosaico.export.parts="$PARTE" --mosaico.export.report="$PWD/cobertura.md"
+
+      # Aparece na página da execução: quantas empresas têm descrição e a lista das que ficaram sem.
+      - name: Quem ficou sem descrição
+        if: env.PARTE == 'all'
+        run: |
+          [ -f cobertura.md ] || { echo "::warning title=Sobre::Os perfis não foram refeitos: alguma fonte não respondeu."; exit 0; }
+          cat cobertura.md >> "$GITHUB_STEP_SUMMARY"
+          nivel=notice; if grep -q 'sem descrição' cobertura.md; then nivel=warning; fi
+          echo "::$nivel title=Sobre::$(head -n 1 cobertura.md)"
 
       - name: Guardar logos, perfis e histórico para as próximas
         if: env.PARTE == 'all'

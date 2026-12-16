@@ -96,7 +96,7 @@
     "chart": "Ver gráfico",
     "newTab": "(se abre en una pestaña nueva)",
     "rankValue": "{{rank}}º de {{total}}",
-    "rankNone": "Fuera de los más negociados del tipo",
+    "rankNone": "Fuera del ranking",
     "rankShort": "Ranking en su tipo",
     "tags": "Tipo y sector",
     "otherLang": "Resumen disponible solo en {{lang}}.",
@@ -104,6 +104,7 @@
     "aboutCompany": "Sobre la empresa",
     "aboutFund": "Sobre el fondo",
     "sourceName": {
+      "site": "sitio de la empresa",
       "wikipedia": "Wikipedia",
       "b3": "B3",
       "cvm": "CVM"
@@ -139,6 +140,7 @@
     "bdrEtfText": "Certificado (BDR) de un fondo de índice extranjero, negociado en B3 en reales.",
     "bdrNoText": "Certificado (BDR) de acciones de {{name}}, empresa extranjera, negociado en B3 en reales.",
     "companyNoText": "Empresa listada en B3.",
+    "companyInSector": "Empresa listada en B3, en el sector «{{industry}}».",
     "segments": {
       "Multicategoria": "multicategoría",
       "Outros": "otros",
@@ -187,11 +189,20 @@
     "empty": "Ningún activo en este filtro.",
     "rank": "Ranking"
   },
+  "hours": {
+    "open": "Mercado abierto",
+    "closed": "Mercado cerrado",
+    "closes": "cierra a las {{time}}",
+    "today": "abre hoy a las {{time}}",
+    "tomorrow": "abre mañana a las {{time}}",
+    "later": "abre el {{day}} a las {{time}}",
+    "zone": "(hora de Brasilia)"
+  },
   "status": {
     "updatedOn": "Actualizado el {{date}} a las {{time}} (hora de Brasilia)",
     "staleOn": "Mostrando los datos del {{date}} a las {{time}} (hora de Brasilia). No pudimos actualizar ahora.",
     "updated": "Actualizado a las {{time}} (hora de Brasilia)",
-    "delay": "Datos con un retraso de hasta 15 minutos",
+    "delay": "Cotizaciones de brapi, con hasta 15 min de retraso",
     "stale": "Mostrando los datos de las {{time}} (hora de Brasilia). No pudimos actualizar ahora."
   },
   "state": {

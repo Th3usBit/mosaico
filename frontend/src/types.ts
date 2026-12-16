@@ -53,7 +53,7 @@ export interface Facts {
 export interface Profile {
   ticker: string;
   kind: 'company' | 'bdr' | 'bdr-etf' | 'fii' | 'etf';
-  source: 'wikipedia' | 'b3' | 'cvm';
+  source: 'wikipedia' | 'b3' | 'cvm' | 'site';
   lang: 'pt' | 'en' | 'es' | null;
   summary: string | null;
   url: string;

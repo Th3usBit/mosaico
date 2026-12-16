@@ -242,6 +242,58 @@ class ProfileServiceTest {
 	}
 
 	@Test
+	void textsFoundByNameAreDownloadedTogetherBeforeTheProfiles() {
+		var wiki = new Wiki(Map.of());
+		var vibra = asset("VBBR3", "stock");
+		var s = service(wiki, new B3(), vibra, asset("LAVV3", "stock"));
+		int before = wiki.summaryCalls.get();
+		s.prepare(List.of(vibra, asset("LAVV3", "stock"), asset("HGLG11", "fii")));
+		assertEquals(before + 1, wiki.summaryCalls.get(), "um lote, só no idioma em que há artigo");
+		assertEquals("pt text of Vibra Energia", s.profileOf("VBBR3", "pt").orElseThrow().summary());
+		assertEquals(before + 1, wiki.summaryCalls.get(), "o perfil não pede o texto de novo");
+	}
+
+	@Test
+	void ourOwnTextIsUsedOnlyWhenThereIsNoArticleAndNoActivity() {
+		var s = service(new Wiki(Map.of()), new B3(), asset("MATD3", "stock"), asset("LAVV3", "stock"));
+		var p = s.profileOf("MATD3", "en").orElseThrow();
+		assertEquals("site", p.source());
+		assertEquals("en", p.lang());
+		assertTrue(p.summary().startsWith("Hospital network"));
+		assertTrue(p.url().startsWith("https://ri.materdei.com.br"));
+		assertEquals("b3", s.profileOf("LAVV3", "en").orElseThrow().source());
+		var withArticle = service(new Wiki(Map.of("MATD3", VALE)), new B3(), asset("MATD3", "stock"));
+		assertEquals("wikipedia", withArticle.profileOf("MATD3", "pt").orElseThrow().source());
+	}
+
+	@Test
+	void everyOwnTextIsCompleteInTheThreeLanguages() {
+		assertFalse(OwnTexts.all().isEmpty());
+		OwnTexts.all().forEach((root, texts) -> {
+			assertEquals(4, root.length(), root);
+			for (String lang : ProfileService.LANGS) {
+				assertTrue(texts.get(lang).text().length() > 60 && texts.get(lang).text().endsWith("."), root + " " + lang);
+				assertTrue(texts.get(lang).url().startsWith("https://"), root);
+			}
+		});
+	}
+
+	@Test
+	void afterManyFailuresInARowItStopsAskingB3ButRemembersWhoWasLeftWithoutASheet() {
+		var b3 = new B3();
+		var s = service(new Wiki(Map.of()), b3, asset("LAVV3", "stock"), asset("ZZZZ3", "stock"));
+		b3.down = true;
+		for (int i = 0; i < 20; i++) s.profileOf("LAVV3", "pt");
+		assertEquals(ProfileService.MAX_FAILURES, b3.detailCalls.get(), "B3 fora do ar não prende a carga");
+		assertTrue(s.lookupFailed("LAVV3"));
+		assertFalse(s.lookupFailed("ZZZZ3"), "fora da lista da B3 não é falha");
+		b3.down = false;
+		s.reload();
+		assertEquals("Incorporação de imóveis residenciais.", s.profileOf("LAVV3", "pt").orElseThrow().facts().activity());
+		assertFalse(s.lookupFailed("LAVV3"));
+	}
+
+	@Test
 	void downloadsSummariesInOneBatchPerLanguageAndAnswersFromMemory() {
 		var wiki = new Wiki(Map.of("ITUB4", ITAU, "VALE3", VALE));
 		var s = service(wiki, new B3(), asset("ITUB4", "stock"));

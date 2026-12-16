@@ -113,7 +113,7 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
     await expect(page.getByText(/Nenhum ativo/)).toHaveCount(0); // ainda não dá para dizer que não existe
     await page.getByRole('combobox', { name: 'Buscar ativo ou empresa' }).fill('');
     release();
-    await expect(page.locator('.side .source')).toBeVisible();
+    await expect(page.locator('.side .summary')).toBeVisible();
     expect(await picture()).toEqual(before);
   });
 }

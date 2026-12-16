@@ -83,11 +83,8 @@ test.describe('o que a pessoa vê', () => {
     expect([...l].sort((a, b) => a - b)).toEqual(l);
     expect(g.every((v) => v > 0) && l.every((v) => v < 0)).toBe(true);
 
-    // Origem dos dados, no pé do painel lateral (a página não tem rodapé)
+    // A página não tem rodapé
     await expect(page.locator('footer')).toHaveCount(0);
-    const source = page.locator('.side .source');
-    await expect(source).toContainText(/Atualizado às \d{2}:\d{2}/);
-    await expect(source).toContainText('Dados com atraso de até 15 minutos');
     await expect(page.locator('.swatches li')).toHaveCount(7);
 
     await readable(page, 'primeira tela');
@@ -148,7 +145,7 @@ test.describe('o que a pessoa clica', () => {
       await expect(detail.getByRole('heading', { level: 2 })).toHaveText(t.id);
       await expect(detail.locator('.name')).toHaveText(a.name);
       await expect(detail.locator('.chg')).toHaveText(pct(a.change));
-      await expect(detail.locator('.stats dd').nth(3)).toHaveText(a.liquid ? new RegExp(`^${a.rank}º de \\d+$`) : 'Fora dos mais negociados do tipo');
+      await expect(detail.locator('.stats dd').nth(3)).toHaveText(a.liquid ? new RegExp(`^${a.rank}º de \\d+$`) : 'Fora do ranking');
       await expect.poll(() => new URL(page.url()).searchParams.get('asset')).toBe(t.id);
       const link = detail.getByRole('link', { name: /Ver gráfico/ });
       await expect(link).toHaveAttribute('href', new RegExp(`BMFBOVESPA-${t.id}/$`));
@@ -381,7 +378,7 @@ async function overlaps(page: Page) {
   return page.evaluate(() => {
     const leaves = [...document.querySelectorAll('.top *, .toolbar *, .side *, .main caption, .main th, .main td, .main .more')]
       .filter((el) => {
-        if (el.closest('.sr') || el.matches('.sr, svg, svg *, kbd')) return false;
+        if (el.closest('.sr') || el.matches('.sr, svg, svg *')) return false;
         const cs = getComputedStyle(el);
         if (cs.visibility === 'hidden' || cs.display === 'none') return false;
         const own = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim());

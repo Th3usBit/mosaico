@@ -25,6 +25,9 @@ public final class AssetNormalizer {
 	 */
 	private static final Pattern FRACTIONAL = Pattern.compile("^[A-Z0-9]{4}\\d{1,2}B?F$");
 
+	/** Só as quatro letras (BOVA): é o valor de referência de um ETF, calculado pela B3. Ninguém compra nem vende por esse código. */
+	private static final Pattern REFERENCE = Pattern.compile("^[A-Z]{4}$");
+
 	private AssetNormalizer() {
 	}
 
@@ -34,7 +37,7 @@ public final class AssetNormalizer {
 		String category = categoryOf(raw);
 		if (HIDDEN.contains(category)) return Optional.empty();
 		String ticker = raw.stock().trim().toUpperCase();
-		if (FRACTIONAL.matcher(ticker).matches()) return Optional.empty();
+		if (FRACTIONAL.matcher(ticker).matches() || REFERENCE.matcher(ticker).matches()) return Optional.empty();
 		long volume = finite(raw.volume()) ? Math.max(0, Math.round(raw.volume())) : 0L;
 		String name = raw.name() == null ? ticker : raw.name().replace("\uFFFD", "").trim();
 		if (name.isEmpty()) name = ticker;

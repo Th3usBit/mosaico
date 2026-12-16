@@ -12,3 +12,6 @@ tests/results/
 # Dados gerados pelo exportador para rodar a tela localmente (no ar, vêm do GitHub Actions)
 frontend/public/data/
 frontend/public/logos/
+
+# Relatório de quem ficou sem descrição (aparece na execução do GitHub Actions)
+cobertura.md

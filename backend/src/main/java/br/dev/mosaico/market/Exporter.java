@@ -77,15 +77,18 @@ class Exporter implements ApplicationRunner {
 	private final ObjectMapper json;
 	private final Path out;
 	private final boolean all;
+	private final String report;
 
 	Exporter(MarketService market, LiquidityService liquidity, LogoService logos, ProfileService profiles, ObjectMapper json,
-			@Value("${mosaico.export.dir}") String dir, @Value("${mosaico.export.parts:all}") String parts) {
+			@Value("${mosaico.export.dir}") String dir, @Value("${mosaico.export.parts:all}") String parts,
+			@Value("${mosaico.export.report:}") String report) {
 		this.market = market;
 		this.liquidity = liquidity;
 		this.logos = logos;
 		this.profiles = profiles;
 		this.json = json;
 		this.out = Path.of(dir);
+		this.report = report;
 		this.all = !"market".equalsIgnoreCase(parts.trim());
 	}
 
@@ -157,17 +160,21 @@ class Exporter implements ApplicationRunner {
 			log.warn("Some profile source did not load: keeping the profiles already published.");
 			return;
 		}
+		profiles.prepare(assets);
 		Path dir = out.resolve("data/profile");
+		Coverage coverage = new Coverage();
 		int written = 0;
 		Map<String, Named> names = new TreeMap<>();
 		for (Asset a : assets) {
 			String official = null;
 			for (String lang : LANGS) {
-				// Ficha da B3 e busca por nome só para os ativos do mapa; os demais, só com as cargas em lote.
-				var p = profiles.profileOf(a.ticker(), lang, a.liquid());
+				var p = profiles.profileOf(a.ticker(), lang);
 				Path file = dir.resolve(a.ticker() + "." + lang + ".json");
 				if (p.isPresent()) {
-					write(file, p.get());
+					// Uma fonte falhou agora e o perfil sairia mais pobre: fica o que já existe.
+					boolean keep = profiles.lookupFailed(a.ticker()) && hasText(file) && !hasText(p.get());
+					if (!keep) write(file, p.get());
+					if (lang.equals("pt")) coverage.add(a, p.get().kind(), keep || hasText(p.get()));
 					if (p.get().facts() != null) official = p.get().facts().name();
 					written++;
 				} else {
@@ -181,6 +188,27 @@ class Exporter implements ApplicationRunner {
 		}
 		write(namesFile(), names);
 		log.info("Profiles written: {} files.", written);
+		log.info("About coverage: {}", coverage.headline());
+		if (report.isBlank()) return;
+		try {
+			writeBytes(Path.of(report).toAbsolutePath(), coverage.markdown().getBytes(StandardCharsets.UTF_8));
+		} catch (UncheckedIOException e) {
+			log.warn("Coverage report was not written: {}", e.toString()); // é só um aviso: não pode parar a publicação
+		}
+	}
+
+	/** O perfil descreve a empresa, ou a tela vai mostrar só a frase geral do tipo? */
+	private static boolean hasText(ProfileService.Profile p) {
+		return p.summary() != null || p.facts() != null && p.facts().activity() != null;
+	}
+
+	private boolean hasText(Path file) {
+		if (!Files.isRegularFile(file)) return false;
+		try {
+			return hasText(json.readValue(file.toFile(), ProfileService.Profile.class));
+		} catch (JacksonException e) {
+			return false;
+		}
 	}
 
 	private Path namesFile() {

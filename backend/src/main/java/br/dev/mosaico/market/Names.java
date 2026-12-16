@@ -11,7 +11,7 @@ final class Names {
 	private static final Pattern MARKS = Pattern.compile("\\p{M}+");
 	/** Forma jurídica e ruído de cadastro: não ajudam a achar a empresa. */
 	private static final Pattern LEGAL = Pattern.compile(
-			"\\b(s\\s?a|s a|sa|ltda|cia|companhia|inc|incorporated|corp|corporation|co|ltd|limited|plc|n\\s?v|nv|ag|se|holdings?|"
+			"\\b(s\\s?a|s a|sa|ltda|cia|companhia|inc|incorporated|corp|corporation|company|co|ltd|limited|plc|n\\s?v|nv|ag|se|holdings?|"
 					+ "participacoes|em recuperacao judicial|responsabilidade limitada|fundo de investimento imobiliario|"
 					+ "fundo de indice|classe de indice|de investimento|investimento|fii|etf)\\b");
 	private static final Set<String> LOWER = Set.of("de", "da", "do", "das", "dos", "e", "em", "of", "the", "and", "y", "del");
@@ -29,7 +29,7 @@ final class Names {
 		s = s.replaceAll("['’`]", ""); // "McDonald's" e "Mcdonalds" são o mesmo nome
 		s = s.replaceAll("[^a-z0-9&]+", " ").trim();
 		s = LEGAL.matcher(s).replaceAll(" ");
-		return s.replaceAll("\\s+", " ").trim();
+		return s.replaceAll("\\s+", " ").trim().replaceFirst("^the (?=.)", "");
 	}
 
 	/**
@@ -45,7 +45,7 @@ final class Names {
 	/** Mesmo nome, sem aceitar palavras a mais: "Walmart" é "Walmart Inc."; "Walmart Canada" não é. */
 	static boolean exact(String a, String b) {
 		String x = key(a).replace(" ", ""), y = key(b).replace(" ", "");
-		return x.length() >= 3 && x.equals(y);
+		return x.length() >= 2 && x.equals(y); // "BP" e "HP" têm só duas letras
 	}
 
 	/** "ISHARES IBOVESPA FUNDO DE ÍNDICE" -> "Ishares Ibovespa Fundo de Índice"; siglas conhecidas ficam em maiúsculas. */
