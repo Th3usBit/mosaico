@@ -275,7 +275,7 @@ for (const lang of ['pt', 'en', 'es'] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`leitura limpa e sem estouro em ${lang}/${theme}, no mapa, na tabela e no detalhe`, async ({ page }) => {
       const problems = watch(page);
-      await page.addInitScript(([l, t]) => { localStorage.setItem('mosaico.lang', l); localStorage.setItem('mosaico.theme', t); }, [lang, theme]);
+      await page.addInitScript(([l, t]) => { localStorage.setItem('mosaico.lang', l); localStorage.setItem('mosaico.tema', t); }, [lang, theme]);
       await openApp(page);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
@@ -302,7 +302,7 @@ for (const theme of ['light', 'dark'] as const) {
   for (const palette of ['classic', 'accessible'] as const) {
     test(`todas as vistas e tipos em ${theme}/${palette}: sem rolagem da página e sem lacunas`, async ({ page }) => {
       const problems = watch(page);
-      await page.addInitScript(([t, p]) => { localStorage.setItem('mosaico.theme', t); localStorage.setItem('mosaico.palette', p); }, [theme, palette]);
+      await page.addInitScript(([t, p]) => { localStorage.setItem('mosaico.tema', t); localStorage.setItem('mosaico.palette', p); }, [theme, palette]);
       await openApp(page);
       const chips = page.locator('.chip');
       const n = await chips.count();

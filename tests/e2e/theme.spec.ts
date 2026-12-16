@@ -19,6 +19,13 @@ test.describe('theme button', () => {
     }
   });
 
+  test('a theme saved by an old version, without a choice, does not force the dark one', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('mosaico.theme', 'dark'));
+    await openApp(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(await page.evaluate(() => localStorage.getItem('mosaico.tema')), 'só grava quando a pessoa escolhe').toBeNull();
+  });
+
   test('the button switches to dark and back', async ({ page }) => {
     await openApp(page);
     const light = await bg(page);
@@ -61,7 +68,7 @@ test.describe('theme button', () => {
 
   for (const theme of ['light', 'dark']) {
     test(`no accessibility violations in the ${theme} theme, on the map and the table`, async ({ page }) => {
-      await page.addInitScript((t) => localStorage.setItem('mosaico.theme', t), theme);
+      await page.addInitScript((t) => localStorage.setItem('mosaico.tema', t), theme);
       await openApp(page);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(await audit(page)).toEqual([]);

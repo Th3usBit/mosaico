@@ -87,7 +87,7 @@ test.describe('cores e números seguem uma regra só', () => {
 
 for (const [name, theme, palette] of [['claro', 'light', 'classic'], ['escuro', 'dark', 'classic'], ['claro acessível', 'light', 'accessible'], ['escuro acessível', 'dark', 'accessible']] as const) {
   test(`a escala de cores tem 7 cores diferentes entre si (${name})`, async ({ page }) => {
-    await page.addInitScript(([t, p]) => { localStorage.setItem('mosaico.theme', t); localStorage.setItem('mosaico.palette', p); }, [theme, palette]);
+    await page.addInitScript(([t, p]) => { localStorage.setItem('mosaico.tema', t); localStorage.setItem('mosaico.palette', p); }, [theme, palette]);
     await openApp(page);
     const colors = await page.locator('.swatches li').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
     expect(new Set(colors).size).toBe(7);

@@ -99,7 +99,6 @@
     "rankNone": "Not ranked",
     "rankShort": "Rank in its type",
     "tags": "Type and sector",
-    "otherLang": "Summary only available in {{lang}}.",
     "source": "Source: {{name}}",
     "aboutCompany": "About the company",
     "aboutFund": "About the fund",
@@ -109,7 +108,6 @@
       "b3": "B3",
       "cvm": "CVM"
     },
-    "activityLang": "B3 text, in Portuguese.",
     "facts": "Key facts",
     "f": {
       "name": "Legal name",

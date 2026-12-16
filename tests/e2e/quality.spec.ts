@@ -58,7 +58,7 @@ test.describe('visual quality and centring', () => {
   });
 
   for (const scheme of ['light', 'dark'] as const) for (const palette of ['classic', 'accessible']) test(`tile text keeps enough contrast (${scheme}, ${palette})`, async ({ page }) => {
-    await page.addInitScript(([th, p]) => { localStorage.setItem('mosaico.theme', th); localStorage.setItem('mosaico.palette', p); }, [scheme, palette]);
+    await page.addInitScript(([th, p]) => { localStorage.setItem('mosaico.tema', th); localStorage.setItem('mosaico.palette', p); }, [scheme, palette]);
     await openApp(page);
     const bad = await tiles(page).evaluateAll((els) => {
       const lum = (rgb: string) => {

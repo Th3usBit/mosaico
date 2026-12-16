@@ -34,7 +34,7 @@ test.describe('accessibility', () => {
   }
 
   test('dark mode and the color-blind palette keep enough contrast', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('mosaico.theme', 'dark'));
+    await page.addInitScript(() => localStorage.setItem('mosaico.tema', 'dark'));
     await openApp(page);
     expect(await audit(page)).toEqual([]);
     await page.getByLabel('Cores do mapa').selectOption('accessible');

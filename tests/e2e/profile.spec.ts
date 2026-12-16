@@ -49,17 +49,17 @@ test.describe('sobre o ativo', () => {
     await expect(fact(page, 'Founded')).toHaveText('1953');
   });
 
-  test('sem texto no idioma da pessoa, usa o português e avisa', async ({ page }) => {
+  test('sem texto no idioma da pessoa, usa o português, sem aviso na tela', async ({ page }) => {
     await open(page, 'VALE3');
     await setLang(page, 'es');
     const about = page.locator('.detail .about');
     await expect(about.locator('.summary-text')).toContainText('mineradora multinacional brasileira');
     await expect(about.locator('.summary-text')).toHaveAttribute('lang', 'pt');
-    await expect(about.locator('.other-lang')).toHaveText('Resumen disponible solo en Português.');
+    await expect(about.locator('.other-lang')).toHaveCount(0);
     await expect(about.getByRole('link', { name: /petrobras/ })).toHaveCount(0);
   });
 
-  test('empresa sem artigo usa a atividade declarada à B3 e avisa que o texto é em português', async ({ page }) => {
+  test('empresa sem artigo usa a atividade declarada à B3, sem aviso de idioma na tela', async ({ page }) => {
     await open(page, 'ABEV3');
     const about = page.locator('.detail .about');
     await expect(about.locator('.summary-text')).toHaveText('Fabricação e comércio de cervejas, refrigerantes e outras bebidas.');
@@ -68,7 +68,7 @@ test.describe('sobre o ativo', () => {
     await expect(about.getByRole('link', { name: /Fonte: B3/ })).toBeVisible();
     await setLang(page, 'en');
     await expect(about.locator('.summary-text')).toHaveAttribute('lang', 'pt');
-    await expect(about.locator('.other-lang')).toHaveText('B3 text, in Portuguese.');
+    await expect(about.locator('.other-lang')).toHaveCount(0);
   });
 
   test('BDR mostra o resumo da empresa estrangeira', async ({ page }) => {

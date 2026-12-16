@@ -6,7 +6,6 @@ import type { Fmt } from '../lib/format';
 import { tradingViewUrl } from '../lib/format';
 import { useFmt } from '../hooks/useFmt';
 import { useProfile } from '../hooks/useProfile';
-import { LANGS } from '../i18n';
 import { AssetLogo } from './AssetLogo';
 
 const External = () => (
@@ -93,7 +92,6 @@ export function Detail({ asset, onClose, liquidTotal }: { asset: Asset; onClose:
   const p = profile.status === 'ready' ? profile.profile : null;
   const about = p ? aboutText(p, t, fmt) : null;
   const site = p ? hostOf(p.facts.website) : null;
-  const otherLang = about?.lang && about.lang !== i18n.language ? LANGS.find((l) => l.code === about.lang)?.label : undefined;
   const fund = p ? FUNDS.has(p.kind) : asset.category === 'fii' || asset.category === 'etf';
   const heading = t(fund ? 'detail.aboutFund' : 'detail.aboutCompany');
 
@@ -141,11 +139,6 @@ export function Detail({ asset, onClose, liquidTotal }: { asset: Asset; onClose:
           {/* No computador, só esta parte rola: fonte e botão ficam sempre à vista. */}
           <div className="about-body" tabIndex={0} aria-label={heading}>
             <p className="summary-text" lang={about.lang ?? undefined}>{about.text}</p>
-            {otherLang && (
-              <p className="other-lang">
-                {p.source === 'wikipedia' ? t('detail.otherLang', { lang: otherLang }) : t('detail.activityLang')}
-              </p>
-            )}
             <FactList rows={factRows(p, t, fmt)} label={t('detail.facts')} />
           </div>
           <p className="links">

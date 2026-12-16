@@ -99,7 +99,6 @@
     "rankNone": "Fuera del ranking",
     "rankShort": "Ranking en su tipo",
     "tags": "Tipo y sector",
-    "otherLang": "Resumen disponible solo en {{lang}}.",
     "source": "Fuente: {{name}}",
     "aboutCompany": "Sobre la empresa",
     "aboutFund": "Sobre el fondo",
@@ -109,7 +108,6 @@
       "b3": "B3",
       "cvm": "CVM"
     },
-    "activityLang": "Texto de B3, en portugués.",
     "facts": "Ficha",
     "f": {
       "name": "Razón social",
