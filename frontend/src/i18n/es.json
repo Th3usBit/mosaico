@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Mosaico — el mapa del mercado de B3",
+    "description": "Todos los activos de B3 en un solo mapa: mira qué sube, qué baja y dónde se está negociando más hoy."
+  },
+  "header": {
+    "language": "Idioma",
+    "palette": "Colores del mapa",
+    "paletteClassic": "Verde y rojo",
+    "paletteAccessible": "Azul y naranja (apto para daltonismo)",
+    "theme": "Tema",
+    "themeToDark": "Usar tema oscuro",
+    "themeToLight": "Usar tema claro"
+  },
+  "search": {
+    "label": "Buscar activo o empresa",
+    "placeholder": "Buscar activo o empresa",
+    "results": "Resultados de la búsqueda",
+    "none": "Ningún activo para “{{query}}”. Prueba con el código (PETR4) o parte del nombre.",
+    "count_one": "{{count}} resultado",
+    "count_other": "{{count}} resultados"
+  },
+  "toolbar": {
+    "view": "Vista",
+    "map": "Mapa",
+    "table": "Tabla",
+    "filter": "Tipo de activo",
+    "all": "Todos",
+    "metric": "Tamaño de los bloques",
+    "turnover": "Negociado hoy",
+    "marketCap": "Valor de mercado"
+  },
+  "category": {
+    "stock": "Acciones",
+    "fii": "FIIs",
+    "etf": "ETFs",
+    "bdr": "BDRs"
+  },
+  "sector": {
+    "none": "Sin sector informado",
+    "retail-trade": "Comercio minorista",
+    "energy-minerals": "Petróleo y carbón",
+    "health-services": "Servicios de salud",
+    "utilities": "Servicios públicos",
+    "finance": "Finanzas",
+    "consumer-services": "Servicios al consumidor",
+    "consumer-non-durables": "Bienes no duraderos",
+    "non-energy-minerals": "Minería y siderurgia",
+    "commercial-services": "Servicios comerciales",
+    "distribution-services": "Distribución",
+    "transportation": "Transporte",
+    "technology-services": "Servicios de tecnología",
+    "process-industries": "Industria de procesos",
+    "communications": "Comunicaciones",
+    "producer-manufacturing": "Bienes de capital",
+    "miscellaneous": "Varios",
+    "electronic-technology": "Tecnología electrónica",
+    "industrial-services": "Servicios industriales",
+    "health-technology": "Tecnología de la salud",
+    "consumer-durables": "Bienes duraderos"
+  },
+  "map": {
+    "hint": "Haz clic para ver los detalles",
+    "aria": "Mapa con {{count}} activos. Usa las flechas para moverte entre bloques y Enter para abrir los detalles.",
+    "drill": "Ver solo {{name}}",
+    "shownOf": "{{shown}} más negociados de {{total}}",
+    "rule": "Los activos más negociados del día",
+    "focus": "{{ticker}}, {{name}}, {{change}}. Enter abre los detalles."
+  },
+  "legend": {
+    "scale": "Escala de colores de la variación del día",
+    "range": "de {{from}} a {{to}}",
+    "atMost": "hasta {{to}}",
+    "atLeast": "desde {{from}}"
+  },
+  "summary": {
+    "title": "Resumen del día",
+    "aria": "{{up}} al alza, {{down}} a la baja, {{flat}} sin cambios",
+    "up": "Al alza",
+    "flat": "Sin cambios",
+    "down": "A la baja",
+    "gainers": "Mayores subidas",
+    "losers": "Mayores caídas",
+    "note": "Los rankings solo incluyen activos que negociaron más de R$ 1 mi hoy.",
+    "flatHint": "hasta ±0,25%"
+  },
+  "detail": {
+    "close": "Cerrar detalles",
+    "turnover": "Negociado hoy",
+    "noTrades": "Sin operaciones",
+    "volume": "Títulos negociados",
+    "marketCap": "Valor de mercado",
+    "type": "Tipo",
+    "sector": "Sector",
+    "chart": "Ver gráfico",
+    "newTab": "(se abre en una pestaña nueva)",
+    "rankValue": "{{rank}}º de {{total}}",
+    "rankNone": "Fuera de los más negociados del tipo",
+    "rankShort": "Ranking en su tipo",
+    "tags": "Tipo y sector",
+    "otherLang": "Resumen disponible solo en {{lang}}.",
+    "source": "Fuente: {{name}}",
+    "aboutCompany": "Sobre la empresa",
+    "aboutFund": "Sobre el fondo",
+    "sourceName": {
+      "wikipedia": "Wikipedia",
+      "b3": "B3",
+      "cvm": "CVM"
+    },
+    "activityLang": "Texto de B3, en portugués.",
+    "facts": "Ficha",
+    "f": {
+      "name": "Razón social",
+      "founded": "Fundación",
+      "industry": "Sector en B3",
+      "listing": "Segmento de cotización",
+      "activity": "Actividad",
+      "segment": "Segmento",
+      "management": "Gestión",
+      "administrator": "Administrador",
+      "manager": "Gestor",
+      "since": "En funcionamiento desde",
+      "netWorth": "Patrimonio neto",
+      "holders": "Cuotistas",
+      "website": "Sitio web",
+      "origin": "Origen",
+      "etfKind": "Tipo de ETF"
+    },
+    "foreign": "Empresa extranjera (BDR)",
+    "foreignFund": "Fondo extranjero (BDR)",
+    "fiiText": "Fondo inmobiliario del segmento {{segment}}, con gestión {{management}}.",
+    "fiiTextNoSeg": "Fondo de inversión inmobiliaria negociado en B3, con gestión {{management}}.",
+    "fiiSince": "Funciona desde {{year}}",
+    "fiiSize": " y reúne {{holders}} cuotistas, con un patrimonio de {{worth}}.",
+    "fiiSizeNoHolders": " y tiene un patrimonio de {{worth}}.",
+    "etfWho": "Administrado por {{administrator}} y gestionado por {{manager}}.",
+    "etfWorth": "Patrimonio de {{worth}}.",
+    "bdrEtfText": "Certificado (BDR) de un fondo de índice extranjero, negociado en B3 en reales.",
+    "bdrNoText": "Certificado (BDR) de acciones de {{name}}, empresa extranjera, negociado en B3 en reales.",
+    "companyNoText": "Empresa listada en B3.",
+    "segments": {
+      "Multicategoria": "multicategoría",
+      "Outros": "otros",
+      "Logística": "logística",
+      "Residencial": "residencial",
+      "Escritórios": "oficinas",
+      "Shoppings": "centros comerciales",
+      "Hospital": "hospitales",
+      "Varejo": "comercio minorista",
+      "Hotel": "hoteles",
+      "Educacional": "educación",
+      "Lajes Corporativas": "oficinas corporativas",
+      "Híbrido": "híbrido"
+    },
+    "managements": {
+      "Ativa": "activa",
+      "Definida": "definida (pasiva)"
+    },
+    "etfTexts": {
+      "ETF": "Fondo de índice (ETF) de acciones negociado en B3: cada cuota sigue una cartera de referencia, sin tener que comprar los activos uno a uno.",
+      "ETF-RF": "Fondo de índice (ETF) de renta fija negociado en B3: cada cuota sigue un índice de bonos, como los del Tesoro, sin comprarlos uno a uno.",
+      "ETF-CRIPTO": "Fondo de índice (ETF) de criptoactivos negociado en B3: da exposición a criptomonedas a través de la bolsa, sin billetera digital ni exchange de cripto.",
+      "ETF-FII": "Fondo de índice (ETF) de fondos inmobiliarios negociado en B3: cada cuota sigue una cartera de FII, sin comprarlos uno a uno.",
+      "ANY": "Fondo de índice (ETF) negociado en B3: cada cuota sigue un índice de referencia, sin tener que comprar los activos uno a uno."
+    },
+    "etfKinds": {
+      "ETF": "Acciones",
+      "ETF-RF": "Renta fija",
+      "ETF-CRIPTO": "Criptoactivos",
+      "ETF-FII": "Fondos inmobiliarios"
+    },
+    "fiiTextBare": "Fondo de inversión inmobiliaria negociado en B3: las cuotas dan derecho a una parte de los inmuebles o títulos inmobiliarios del fondo y, en general, a rentas mensuales."
+  },
+  "table": {
+    "ticker": "Código",
+    "name": "Nombre",
+    "type": "Tipo",
+    "price": "Precio",
+    "change": "Variación",
+    "turnover": "Negociado hoy",
+    "marketCap": "Valor de mercado",
+    "caption": "Activos ordenados por {{column}}",
+    "chart": "Gráfico",
+    "chartAria": "Ver gráfico de {{ticker}} (se abre en una pestaña nueva)",
+    "more": "Mostrar más ({{count}} restantes)",
+    "empty": "Ningún activo en este filtro.",
+    "rank": "Ranking"
+  },
+  "status": {
+    "updatedOn": "Actualizado el {{date}} a las {{time}} (hora de Brasilia)",
+    "staleOn": "Mostrando los datos del {{date}} a las {{time}} (hora de Brasilia). No pudimos actualizar ahora.",
+    "updated": "Actualizado a las {{time}} (hora de Brasilia)",
+    "delay": "Datos con un retraso de hasta 15 minutos",
+    "stale": "Mostrando los datos de las {{time}} (hora de Brasilia). No pudimos actualizar ahora."
+  },
+  "state": {
+    "loading": "Cargando el mercado…",
+    "errorTitle": "No pudimos cargar el mercado",
+    "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "panelError": "No se pudo mostrar este panel. Elija otro activo o recargue la página."
+  },
+  "skip": "Ir al contenido"
+}

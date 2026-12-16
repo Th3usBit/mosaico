@@ -1,0 +1,17 @@
+{
+  "name": "mosaico",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "frontend",
+    "tests"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "test": "npm run test:unit -w tests && npm run test:e2e -w tests",
+    "test:unit": "npm run test:unit -w tests",
+    "test:e2e": "npm run test:e2e -w tests",
+    "test:backend": "npm run test:backend -w tests"
+  }
+}

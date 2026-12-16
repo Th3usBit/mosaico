@@ -1,0 +1,53 @@
+/* Tokens de design. Cores com função: marca (âmbar), tinta (texto) e as 7 faixas do mercado. */
+:root {
+  --paper: #eef1f5;
+  --surface: #ffffff;
+  --ink: #101a2b;
+  --ink-2: #4a5568;
+  --line: #d5dbe4;
+  --brand: #e0a100;
+  --focus: #2347d9;
+  --up: #0a7a45;
+  --down: #c8182b;
+  --radius: 6px;
+  /* Cabeçalho: claro no tema claro, escuro no tema escuro */
+  --chrome: #ffffff; --chrome-ink: #101a2b; --chrome-field: #f1f4f8; --chrome-line: #c4ccd8; --chrome-muted: #566175; --chrome-hover: rgba(16, 26, 43, .08);
+  --strong: #101a2b;       /* fundo de botão ativo */
+  --on-strong: #ffffff;
+
+  /* Faixas do mapa: queda forte → alta forte, com a cor do texto de cada uma. */
+  --b0: #b00a1c; --t0: #fff;
+  --b1: #d4202f; --t1: #fff;
+  --b2: #ff8d97; --t2: #101a2b;
+  --b3: #dfe4ec; --t3: #101a2b;
+  --b4: #79d9a6; --t4: #101a2b;
+  --b5: #0a8249; --t5: #fff;
+  --b6: #046236; --t6: #fff;
+  color-scheme: light;
+}
+
+[data-palette='accessible'] {
+  --up: #0b4590;
+  --down: #8a3c00;
+  --b0: #8a3c00; --t0: #fff;
+  --b1: #b35a0b; --t1: #fff;
+  --b2: #f2c48f; --t2: #101a2b;
+  --b4: #a9caee; --t4: #101a2b;
+  --b5: #2f6db8; --t5: #fff;
+  --b6: #0b4590; --t6: #fff;
+}
+
+/* Tema escuro: só quando a pessoa escolhe no botão (data-theme). O padrão é o claro. */
+:root[data-theme='dark'] {
+    --paper: #0c121d; --surface: #141c2b; --ink: #e8edf5; --ink-2: #a3aec2; --line: #2a3447;
+    --strong: #e8edf5; --on-strong: #101a2b;
+    --chrome: #101a2b; --chrome-ink: #f4f6fa; --chrome-field: #1b2740; --chrome-line: #34445f; --chrome-muted: #9fb0cc; --chrome-hover: rgba(255, 255, 255, .12);
+    --focus: #8aa4ff; --up: #3de08f; --down: #ff6b78;
+    --b0: #f4525f; --t0: #101a2b; --b1: #c93a4a; --t1: #fff; --b2: #7d2433; --t2: #fff;
+    --b3: #2b3341; --t3: #e8edf5; --b4: #0f5a3a; --t4: #fff; --b5: #0d7f4c; --t5: #fff; --b6: #26c97a; --t6: #101a2b;
+    color-scheme: dark;
+}
+:root[data-theme='dark'][data-palette='accessible'] {
+    --up: #7fb2f0; --down: #f0a35e;
+    --b0: #b45a0e; --t0: #fff; --t6: #fff; --b1: #8e4a10; --b2: #5a3a1c; --b4: #1f3c5e; --b5: #245fa5; --b6: #2e72c0;
+}

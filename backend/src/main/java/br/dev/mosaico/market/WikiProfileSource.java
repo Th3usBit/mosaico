@@ -1,0 +1,259 @@
+package br.dev.mosaico.market;
+
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Component;
+import tools.jackson.databind.JsonNode;
+
+/**
+ * Empresas pela Wikidata e resumos pela Wikipédia: abertos, gratuitos e sem chave.
+ * A Wikidata liga cada empresa aos seus códigos na B3 (bolsa Q796297, propriedade "ticker" P249);
+ * quem não está lá é procurado pelo nome oficial, com conferência de que o item é mesmo uma empresa.
+ * Os resumos vêm em lotes de 20 artigos por pedido, com pausa entre os pedidos, como a Wikimedia pede.
+ */
+@Component
+@ConditionalOnProperty(name = "mosaico.source", havingValue = "live", matchIfMissing = true)
+class WikiProfileSource implements ProfileSource {
+
+	private static final Logger log = LoggerFactory.getLogger(WikiProfileSource.class);
+	static final List<String> LANGS = List.of("pt", "en", "es");
+	static final int MAX_SUMMARY = 900;
+	static final int BATCH = 20; // limite da Wikipédia para resumos de introdução por pedido
+	private static final Duration PAUSE = Duration.ofMillis(500);
+	private static final String JSON = "application/json";
+
+	/** Tipos de item que contam como empresa (empresa, empresa de capital aberto, negócio, banco, conglomerado…). */
+	static final Set<String> COMPANY = Set.of("Q4830453", "Q891723", "Q6881511", "Q783794", "Q22687", "Q1589009",
+			"Q2005696", "Q219577", "Q1137109", "Q658255", "Q15711870", "Q1631111", "Q18388277", "Q167037", "Q43229",
+			"Q1058914", "Q210167", "Q13235160", "Q161726", "Q2659904", "Q1194970");
+	private static final String BRAZIL = "Q155";
+
+	private static final String QUERY = """
+			SELECT ?item ?ticker ?pt ?en ?es ?inception ?site WHERE {
+			  ?item p:P414 ?listing .
+			  ?listing ps:P414 wd:Q796297 ; pq:P249 ?ticker .
+			  OPTIONAL { ?pt schema:about ?item ; schema:isPartOf <https://pt.wikipedia.org/> }
+			  OPTIONAL { ?en schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }
+			  OPTIONAL { ?es schema:about ?item ; schema:isPartOf <https://es.wikipedia.org/> }
+			  OPTIONAL { ?item wdt:P571 ?inception }
+			  OPTIONAL { ?item wdt:P856 ?site }
+			}""";
+
+	private final WebClient web;
+	private final String sparqlUrl;
+	private final String apiUrl;
+	private final String wikidataApi;
+
+	WikiProfileSource(WebClient web, @Value("${mosaico.profile.sparql-url}") String sparqlUrl,
+			@Value("${mosaico.profile.api-url}") String apiUrl,
+			@Value("${mosaico.profile.wikidata-api-url}") String wikidataApi) {
+		this.web = web;
+		this.sparqlUrl = sparqlUrl;
+		this.apiUrl = apiUrl;
+		this.wikidataApi = wikidataApi;
+	}
+
+	@Override
+	public Map<String, CompanyRef> companies() {
+		String url = sparqlUrl + "?query=" + enc(QUERY);
+		JsonNode body = web.json(url, "application/sparql-results+json", Duration.ofSeconds(60))
+				.orElseThrow(() -> new IllegalStateException("Wikidata query failed"));
+		return parse(body);
+	}
+
+	/** Junta as linhas da consulta (uma por combinação de código, artigo, data e site) em uma empresa por código. */
+	static Map<String, CompanyRef> parse(JsonNode body) {
+		Map<String, Map<String, String>> titles = new HashMap<>();
+		Map<String, Integer> founded = new HashMap<>();
+		Map<String, String> sites = new HashMap<>();
+		Map<String, String> itemOf = new HashMap<>();
+		for (JsonNode row : body.path("results").path("bindings")) {
+			String item = value(row, "item");
+			String ticker = value(row, "ticker");
+			if (item == null || ticker == null) continue;
+			String id = item.substring(item.lastIndexOf('/') + 1);
+			itemOf.putIfAbsent(ticker.trim().toUpperCase(), id);
+			Map<String, String> t = titles.computeIfAbsent(id, k -> new HashMap<>());
+			for (String lang : LANGS) {
+				String article = value(row, lang);
+				if (article != null && !t.containsKey(lang)) t.put(lang, titleOf(article));
+			}
+			Integer year = yearOf(value(row, "inception"));
+			if (year != null) founded.merge(id, year, Math::min);
+			String site = value(row, "site");
+			if (site != null && site.startsWith("https://")) sites.putIfAbsent(id, site);
+		}
+		Map<String, CompanyRef> out = new HashMap<>();
+		itemOf.forEach((ticker, id) -> out.put(ticker,
+				new CompanyRef(id, Map.copyOf(titles.getOrDefault(id, Map.of())), founded.get(id), sites.get(id))));
+		return out;
+	}
+
+	@Override
+	public Map<String, CompanySummary> summaries(String lang, Collection<String> titles) {
+		Map<String, CompanySummary> out = new HashMap<>();
+		List<String> all = new ArrayList<>(titles);
+		for (int i = 0; i < all.size(); i += BATCH) {
+			List<String> batch = all.subList(i, Math.min(all.size(), i + BATCH));
+			String url = apiUrl.replace("{lang}", lang)
+					+ "?action=query&format=json&formatversion=2&redirects=1"
+					+ "&prop=extracts%7Cinfo%7Cpageprops&exintro=1&explaintext=1&exlimit=" + BATCH
+					+ "&inprop=url&ppprop=disambiguation&titles=" + enc(String.join("|", batch));
+			Optional<JsonNode> body = web.jsonOrEmpty(url, JSON, Duration.ofSeconds(30));
+			if (body.isEmpty()) {
+				log.warn("Stopping the {} summaries at {} of {}: the source failed.", lang, i, all.size());
+				break;
+			}
+			out.putAll(parseSummaries(body.get(), batch));
+			if (all.size() > BATCH) WebClient.pause(PAUSE);
+		}
+		return out;
+	}
+
+	@Override
+	public Optional<CompanyRef> findByName(String name, String lang, boolean brazil) {
+		// Primeiro o nome limpo; se não achar, o nome com a forma jurídica ("okta" traz pessoas, "Okta Inc" traz a empresa).
+		Optional<CompanyRef> r = search(Names.key(name), name, lang, brazil);
+		String full = name.trim().replaceAll("\\s+", " ");
+		if (r.isEmpty() && !Names.key(name).equalsIgnoreCase(full)) r = search(full, name, lang, brazil);
+		return r;
+	}
+
+	private Optional<CompanyRef> search(String query, String name, String lang, boolean brazil) {
+		if (query.length() < 3) return Optional.empty();
+		JsonNode found = web.json(wikidataApi + "?action=wbsearchentities&format=json&type=item&limit=5&language=" + lang
+				+ "&uselang=" + lang + "&search=" + enc(query), JSON, Duration.ofSeconds(20)).orElse(null);
+		if (found == null) return Optional.empty();
+		List<String> ids = new ArrayList<>();
+		for (JsonNode s : found.path("search")) ids.add(s.path("id").asString(""));
+		ids.removeIf(String::isEmpty);
+		if (ids.isEmpty()) return Optional.empty();
+		JsonNode entities = web.json(wikidataApi + "?action=wbgetentities&format=json&props=claims%7Csitelinks%7Clabels%7Caliases"
+				+ "&sitefilter=ptwiki%7Cenwiki%7Ceswiki&languages=pt%7Cen%7Ces&ids=" + enc(String.join("|", ids)),
+				JSON, Duration.ofSeconds(20)).orElse(null);
+		if (entities == null) return Optional.empty();
+		return pick(entities.path("entities"), ids, name, brazil);
+	}
+
+	/**
+	 * O primeiro resultado (na ordem da busca) cujo rótulo bate com o nome, que é empresa, que tem artigo
+	 * e, se pedido, que é do Brasil. Sem isso, nada: melhor sem resumo do que o resumo de outra coisa.
+	 */
+	static Optional<CompanyRef> pick(JsonNode entities, List<String> ids, String name, boolean brazil) {
+		for (String id : ids) {
+			JsonNode e = entities.path(id);
+			boolean labelOk = false;
+			// Rótulo ou apelido: "TSMC" tem "Taiwan Semiconductor Manufacturing Company" entre os apelidos.
+			for (JsonNode l : e.path("labels")) labelOk |= Names.same(l.path("value").asString(""), name);
+			for (JsonNode lang : e.path("aliases")) for (JsonNode a : lang) labelOk |= Names.same(a.path("value").asString(""), name);
+			if (!labelOk) continue;
+			JsonNode claims = e.path("claims");
+			Set<String> kinds = ids(claims, "P31");
+			boolean company = kinds.stream().anyMatch(COMPANY::contains) || claims.has("P414") || claims.has("P452") || claims.has("P1128");
+			if (!company) continue;
+			if (brazil && !ids(claims, "P17").contains(BRAZIL)) continue;
+			Map<String, String> titles = new HashMap<>();
+			for (String lang : LANGS) {
+				String t = e.path("sitelinks").path(lang + "wiki").path("title").asString("");
+				if (!t.isEmpty()) titles.put(lang, t);
+			}
+			if (titles.isEmpty()) continue;
+			Integer founded = null;
+			for (JsonNode c : claims.path("P571")) {
+				Integer y = yearOf(c.path("mainsnak").path("datavalue").path("value").path("time").asString("").replaceFirst("^\\+", ""));
+				if (y != null && (founded == null || y < founded)) founded = y;
+			}
+			String site = null;
+			for (JsonNode c : claims.path("P856")) {
+				String s = c.path("mainsnak").path("datavalue").path("value").asString("");
+				if (s.startsWith("https://")) { site = s; break; }
+			}
+			return Optional.of(new CompanyRef(id, Map.copyOf(titles), founded, site));
+		}
+		return Optional.empty();
+	}
+
+	private static Set<String> ids(JsonNode claims, String property) {
+		Set<String> out = new HashSet<>();
+		for (JsonNode c : claims.path(property)) {
+			String v = c.path("mainsnak").path("datavalue").path("value").path("id").asString("");
+			if (!v.isEmpty()) out.add(v);
+		}
+		return out;
+	}
+
+	/**
+	 * Lê a resposta da API da Wikipédia e liga cada resumo ao título pedido,
+	 * seguindo as normalizações e redirecionamentos que a própria API informa.
+	 */
+	static Map<String, CompanySummary> parseSummaries(JsonNode body, Collection<String> asked) {
+		JsonNode q = body.path("query");
+		Map<String, String> moved = new HashMap<>();
+		for (String key : List.of("normalized", "redirects")) {
+			for (JsonNode n : q.path(key)) moved.put(n.path("from").asString(""), n.path("to").asString(""));
+		}
+		Map<String, CompanySummary> byFinal = new HashMap<>();
+		for (JsonNode page : q.path("pages")) {
+			if (page.path("missing").asBoolean(false) || page.path("pageprops").has("disambiguation")) continue;
+			String text = shorten(page.path("extract").asString("").strip());
+			String url = page.path("fullurl").asString("");
+			if (text.isEmpty() || !url.startsWith("https://")) continue;
+			byFinal.put(page.path("title").asString(""), new CompanySummary(text, url));
+		}
+		Map<String, CompanySummary> out = new HashMap<>();
+		for (String title : asked) {
+			String t = title;
+			for (int hops = 0; hops < 3 && moved.containsKey(t); hops++) t = moved.get(t);
+			CompanySummary s = byFinal.get(t);
+			if (s != null) out.put(title, s);
+		}
+		return out;
+	}
+
+	/** Corta textos longos no fim da última frase que cabe. */
+	static String shorten(String text) {
+		if (text.length() <= MAX_SUMMARY) return text;
+		int cut = text.lastIndexOf(". ", MAX_SUMMARY);
+		return cut > MAX_SUMMARY / 3 ? text.substring(0, cut + 1) : text.substring(0, MAX_SUMMARY).strip() + "…";
+	}
+
+	private static String enc(String s) {
+		return URLEncoder.encode(s, StandardCharsets.UTF_8);
+	}
+
+	private static String value(JsonNode row, String key) {
+		JsonNode v = row.path(key).path("value");
+		return v.isMissingNode() || v.isNull() ? null : v.asString(null);
+	}
+
+	/** https://pt.wikipedia.org/wiki/Banco_do_Brasil -> "Banco do Brasil". */
+	static String titleOf(String articleUrl) {
+		String last = articleUrl.substring(articleUrl.lastIndexOf("/wiki/") + 6);
+		return URLDecoder.decode(last, StandardCharsets.UTF_8).replace('_', ' ');
+	}
+
+	/** "1953-10-03T00:00:00Z" -> 1953. Datas antes de Cristo ou malformadas ficam de fora. */
+	static Integer yearOf(String date) {
+		if (date == null || date.length() < 4 || date.startsWith("-")) return null;
+		try {
+			return Integer.parseInt(date.substring(0, 4));
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
+}

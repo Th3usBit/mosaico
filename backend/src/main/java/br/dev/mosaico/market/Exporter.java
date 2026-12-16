@@ -1,0 +1,178 @@
+package br.dev.mosaico.market;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Component;
+import tools.jackson.databind.ObjectMapper;
+
+/**
+ * Gera o site estático: roda uma vez, grava os arquivos e termina. Não há servidor.
+ *
+ * <pre>
+ * data/market.json                 mercado (sempre)
+ * data/profile/TICKER.LANG.json    "Sobre" de cada ativo em pt, en e es (só em `parts=all`)
+ * logos/TICKER.svg                 logos (os que faltam; em `parts=all`, todos de novo)
+ * </pre>
+ *
+ * `parts=market` é a atualização do pregão: só preços. Ela reaproveita perfis e logos já gerados
+ * (no GitHub Actions, eles voltam do cache). Se o mercado não carregar, a execução falha e o site anterior fica no ar.
+ */
+@Component
+@ConditionalOnProperty(name = "mosaico.export.dir")
+class Exporter implements ApplicationRunner {
+
+	private static final Logger log = LoggerFactory.getLogger(Exporter.class);
+	static final List<String> LANGS = ProfileService.LANGS;
+	private static final int MAX_LOGO_BYTES = 256 * 1024;
+	/** O código vira nome de arquivo: só o formato da B3, para nada ser gravado fora da pasta do site. */
+	static final Pattern TICKER = Pattern.compile("^[A-Z0-9]{4,8}$");
+	/** SVG de terceiros: nada que execute código ao abrir o arquivo direto. */
+	private static final Pattern UNSAFE_SVG = Pattern.compile(
+			"<script|javascript:|<foreignobject|<iframe|<embed|<object|\\son[a-z]+\\s*=|<!entity"
+					// Link só para dentro do próprio arquivo (#id) ou imagem embutida; nada externo.
+					+ "|href\\s*=\\s*[\"']\\s*(?!#|data:image/(?:png|jpe?g|gif|webp);)");
+
+	/** O que o site lê como mercado: o mesmo formato que a tela sempre leu. */
+	public record MarketFile(Instant updatedAt, int count, String rankBasis, List<Asset> assets) {
+	}
+
+	private final MarketService market;
+	private final LiquidityService liquidity;
+	private final LogoService logos;
+	private final ProfileService profiles;
+	private final ObjectMapper json;
+	private final Path out;
+	private final boolean all;
+
+	Exporter(MarketService market, LiquidityService liquidity, LogoService logos, ProfileService profiles, ObjectMapper json,
+			@Value("${mosaico.export.dir}") String dir, @Value("${mosaico.export.parts:all}") String parts) {
+		this.market = market;
+		this.liquidity = liquidity;
+		this.logos = logos;
+		this.profiles = profiles;
+		this.json = json;
+		this.out = Path.of(dir);
+		this.all = !"market".equalsIgnoreCase(parts.trim());
+	}
+
+	@Override
+	public void run(ApplicationArguments args) {
+		liquidity.reload();
+		market.refresh();
+		var snapshot = market.current().orElseThrow(() -> new IllegalStateException(
+				"Market did not load: nothing is written, the published site stays as it was."));
+
+		List<Asset> valid = snapshot.assets().stream().filter(a -> TICKER.matcher(a.ticker()).matches()).toList();
+		if (valid.size() < snapshot.assets().size()) {
+			log.warn("{} assets with a malformed code were left out.", snapshot.assets().size() - valid.size());
+		}
+		Set<String> withLogo = exportLogos(valid);
+		List<Asset> assets = valid.stream().map(a -> a.withLogo(withLogo.contains(a.ticker()))).toList();
+		write(out.resolve("data/market.json"), new MarketFile(snapshot.updatedAt(), assets.size(), market.rankBasis(), assets));
+		log.info("Market written: {} assets, {} with a logo.", assets.size(), withLogo.size());
+
+		if (all) exportProfiles(assets);
+	}
+
+	/** Grava os logos e devolve os ativos que têm um. Um logo já gravado vale enquanto não houver um novo. */
+	private Set<String> exportLogos(List<Asset> assets) {
+		Path dir = out.resolve("logos");
+		Set<String> found = new HashSet<>();
+		int fetched = 0, refused = 0;
+		for (Asset a : assets) {
+			Path file = dir.resolve(a.ticker() + ".svg");
+			boolean kept = Files.isRegularFile(file);
+			// No pregão só se busca o que falta e a lista diz existir; na carga completa, todos, inclusive os que
+			// a lista diz não ter (muitos têm).
+			if (kept && !all) {
+				found.add(a.ticker());
+				continue;
+			}
+			if (!all && !a.hasLogo()) continue;
+			Optional<byte[]> svg = logos.logoOf(a.ticker());
+			if (svg.isPresent() && safe(svg.get())) {
+				writeBytes(file, svg.get());
+				found.add(a.ticker());
+				fetched++;
+			} else {
+				if (svg.isPresent()) refused++;
+				if (kept) found.add(a.ticker()); // a busca falhou agora: fica o de antes
+			}
+		}
+		log.info("Logos: {} downloaded, {} refused as unsafe, {} in total.", fetched, refused, found.size());
+		return found;
+	}
+
+	static boolean safe(byte[] svg) {
+		if (svg.length == 0 || svg.length > MAX_LOGO_BYTES) return false;
+		String text = new String(svg, StandardCharsets.UTF_8).toLowerCase(Locale.ROOT);
+		return text.contains("<svg") && !UNSAFE_SVG.matcher(text).find();
+	}
+
+	private void exportProfiles(List<Asset> assets) {
+		profiles.reload();
+		if (!profiles.complete()) {
+			// Uma fonte fora do ar deixaria os perfis mais pobres que os da véspera: ficam os que já existem.
+			log.warn("Some profile source did not load: keeping the profiles already published.");
+			return;
+		}
+		Path dir = out.resolve("data/profile");
+		int written = 0;
+		for (Asset a : assets) {
+			for (String lang : LANGS) {
+				// Ficha da B3 e busca por nome só para os ativos do mapa; os demais, só com as cargas em lote.
+				var p = profiles.profileOf(a.ticker(), lang, a.liquid());
+				Path file = dir.resolve(a.ticker() + "." + lang + ".json");
+				if (p.isPresent()) {
+					write(file, p.get());
+					written++;
+				} else {
+					delete(file);
+				}
+			}
+		}
+		log.info("Profiles written: {} files.", written);
+	}
+
+	private void write(Path file, Object value) {
+		writeBytes(file, json.writeValueAsBytes(value));
+	}
+
+	/** Grava num arquivo temporário e troca: quem lê nunca pega um arquivo pela metade. */
+	private static void writeBytes(Path file, byte[] bytes) {
+		try {
+			Files.createDirectories(file.getParent());
+			Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+			Files.write(tmp, bytes);
+			Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static void delete(Path file) {
+		try {
+			Files.deleteIfExists(file);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+}

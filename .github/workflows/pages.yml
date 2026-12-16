@@ -1,0 +1,122 @@
+# Gera os dados do mapa e publica o site no GitHub Pages. Não há servidor: o Java roda aqui, grava os
+# arquivos (data/market.json, data/profile/*.json, logos/*.svg) e termina.
+#
+# Duas cargas:
+#   * completa ("all"): mercado, logos e o "Sobre" de cada ativo. Uma vez por dia, antes do pregão, e a cada push.
+#   * do pregão ("market"): só os preços. Logos, perfis e o histórico da B3 voltam do cache da carga completa.
+#
+# O repositório não guarda dados: tudo é gerado aqui e vai direto para o artefato do Pages. Se o mercado não
+# carregar, o job falha e o site anterior continua no ar. A tela mostra a hora (e a data, se não for de hoje).
+#
+# Sobre o agendamento:
+#   * Execuções agendadas não são garantidas: o GitHub descarta algumas nos horários cheios. O cron abaixo é a
+#     reserva; o gatilho principal do pregão é um `gh workflow run` a cada 15 min, de fora (ver o README).
+#   * O GitHub desliga workflows agendados de repositórios públicos depois de 60 dias sem atividade.
+#     Para religar: aba Actions ou `gh workflow enable "Publicar no Pages"`.
+
+name: Publicar no Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 10 * * 1-5"      # 07:17 em Brasília: carga completa do dia
+    - cron: "47 13-20 * * 1-5"   # de hora em hora no pregão: reserva da carga dos preços
+  workflow_dispatch:
+    inputs:
+      parte:
+        description: "market = só preços; all = tudo"
+        type: choice
+        options: [market, all]
+        default: market
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PARTE: ${{ github.event_name == 'workflow_dispatch' && inputs.parte || (github.event_name == 'schedule' && github.event.schedule == '47 13-20 * * 1-5' && 'market') || 'all' }}
+      MOSAICO_HISTORY_CACHE: ${{ github.workspace }}/.cache/historico
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Testes (só na carga completa)
+        if: env.PARTE == 'all'
+        run: |
+          bash backend/mvnw -B -q -f backend/pom.xml test
+          npm run test:unit
+
+      - name: Compilar o exportador e a tela
+        run: |
+          bash backend/mvnw -B -q -f backend/pom.xml package -DskipTests
+          npm run build
+
+      # Depois do build: o Vite limpa a pasta dist.
+      - name: Trazer logos, perfis e histórico da última carga
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            frontend/dist/logos
+            frontend/dist/data/profile
+            .cache/historico
+          key: mosaico-dados-${{ github.run_id }}
+          restore-keys: mosaico-dados-
+
+      - name: Pregão sem carga anterior vira carga completa
+        if: env.PARTE == 'market'
+        run: |
+          if [ ! -d frontend/dist/data/profile ]; then echo "PARTE=all" >> "$GITHUB_ENV"; fi
+
+      - name: Gerar os dados (${{ env.PARTE }})
+        run: java -jar backend/target/mosaico-api-*.jar --mosaico.export.dir="$PWD/frontend/dist" --mosaico.export.parts="$PARTE"
+
+      - name: Guardar logos, perfis e histórico para as próximas
+        if: env.PARTE == 'all'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            frontend/dist/logos
+            frontend/dist/data/profile
+            .cache/historico
+          key: mosaico-dados-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

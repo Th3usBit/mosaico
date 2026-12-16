@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Mosaico — the Brazilian stock market map",
+    "description": "Every B3 asset on a single map: see what is rising, what is falling and where money is changing hands today."
+  },
+  "header": {
+    "language": "Language",
+    "palette": "Map colors",
+    "paletteClassic": "Green and red",
+    "paletteAccessible": "Blue and orange (color-blind safe)",
+    "theme": "Theme",
+    "themeToDark": "Use dark theme",
+    "themeToLight": "Use light theme"
+  },
+  "search": {
+    "label": "Search asset or company",
+    "placeholder": "Search asset or company",
+    "results": "Search results",
+    "none": "No asset matches “{{query}}”. Try the ticker (PETR4) or part of the name.",
+    "count_one": "{{count}} result",
+    "count_other": "{{count}} results"
+  },
+  "toolbar": {
+    "view": "View",
+    "map": "Map",
+    "table": "Table",
+    "filter": "Asset type",
+    "all": "All",
+    "metric": "Block size",
+    "turnover": "Traded today",
+    "marketCap": "Market cap"
+  },
+  "category": {
+    "stock": "Stocks",
+    "fii": "REITs (FIIs)",
+    "etf": "ETFs",
+    "bdr": "BDRs"
+  },
+  "sector": {
+    "none": "No sector listed",
+    "retail-trade": "Retail",
+    "energy-minerals": "Oil and coal",
+    "health-services": "Health services",
+    "utilities": "Utilities",
+    "finance": "Finance",
+    "consumer-services": "Consumer services",
+    "consumer-non-durables": "Non-durable goods",
+    "non-energy-minerals": "Mining and steel",
+    "commercial-services": "Commercial services",
+    "distribution-services": "Distribution",
+    "transportation": "Transportation",
+    "technology-services": "Technology services",
+    "process-industries": "Process industries",
+    "communications": "Communications",
+    "producer-manufacturing": "Capital goods",
+    "miscellaneous": "Miscellaneous",
+    "electronic-technology": "Electronic technology",
+    "industrial-services": "Industrial services",
+    "health-technology": "Health technology",
+    "consumer-durables": "Durable goods"
+  },
+  "map": {
+    "hint": "Click for details",
+    "aria": "Map with {{count}} assets. Use the arrow keys to move between blocks and Enter to open details.",
+    "drill": "Show only {{name}}",
+    "shownOf": "{{shown}} most traded of {{total}}",
+    "rule": "The most traded assets of the day",
+    "focus": "{{ticker}}, {{name}}, {{change}}. Press Enter for details."
+  },
+  "legend": {
+    "scale": "Color scale for today's change",
+    "range": "{{from}} to {{to}}",
+    "atMost": "up to {{to}}",
+    "atLeast": "{{from}} or more"
+  },
+  "summary": {
+    "title": "Today at a glance",
+    "aria": "{{up}} rising, {{down}} falling, {{flat}} unchanged",
+    "up": "Rising",
+    "flat": "Unchanged",
+    "down": "Falling",
+    "gainers": "Top gainers",
+    "losers": "Top losers",
+    "note": "Rankings only include assets that traded over R$ 1 mi today.",
+    "flatHint": "up to ±0.25%"
+  },
+  "detail": {
+    "close": "Close details",
+    "turnover": "Traded today",
+    "noTrades": "No trades",
+    "volume": "Units traded",
+    "marketCap": "Market cap",
+    "type": "Type",
+    "sector": "Sector",
+    "chart": "View chart",
+    "newTab": "(opens in a new tab)",
+    "rankValue": "#{{rank}} of {{total}}",
+    "rankNone": "Outside the most traded of its type",
+    "rankShort": "Rank in its type",
+    "tags": "Type and sector",
+    "otherLang": "Summary only available in {{lang}}.",
+    "source": "Source: {{name}}",
+    "aboutCompany": "About the company",
+    "aboutFund": "About the fund",
+    "sourceName": {
+      "wikipedia": "Wikipedia",
+      "b3": "B3",
+      "cvm": "CVM"
+    },
+    "activityLang": "B3 text, in Portuguese.",
+    "facts": "Key facts",
+    "f": {
+      "name": "Legal name",
+      "founded": "Founded",
+      "industry": "B3 sector",
+      "listing": "Listing segment",
+      "activity": "Activity",
+      "segment": "Segment",
+      "management": "Management",
+      "administrator": "Administrator",
+      "manager": "Manager",
+      "since": "Operating since",
+      "netWorth": "Net assets",
+      "holders": "Unitholders",
+      "website": "Website",
+      "origin": "Origin",
+      "etfKind": "ETF type"
+    },
+    "foreign": "Foreign company (BDR)",
+    "foreignFund": "Foreign fund (BDR)",
+    "fiiText": "Real estate fund in the {{segment}} segment, with {{management}} management.",
+    "fiiTextNoSeg": "Real estate investment fund traded on B3, with {{management}} management.",
+    "fiiSince": "Operating since {{year}}",
+    "fiiSize": ", it has {{holders}} unitholders and net assets of {{worth}}.",
+    "fiiSizeNoHolders": ", it has net assets of {{worth}}.",
+    "etfWho": "Administered by {{administrator}} and managed by {{manager}}.",
+    "etfWorth": "Net assets of {{worth}}.",
+    "bdrEtfText": "Depositary receipt (BDR) of a foreign index fund, traded on B3 in reais.",
+    "bdrNoText": "Depositary receipt (BDR) for shares of {{name}}, a foreign company, traded on B3 in reais.",
+    "companyNoText": "Company listed on B3.",
+    "segments": {
+      "Multicategoria": "multi-category",
+      "Outros": "other",
+      "Logística": "logistics",
+      "Residencial": "residential",
+      "Escritórios": "office",
+      "Shoppings": "shopping mall",
+      "Hospital": "hospital",
+      "Varejo": "retail",
+      "Hotel": "hotel",
+      "Educacional": "education",
+      "Lajes Corporativas": "corporate office",
+      "Híbrido": "hybrid"
+    },
+    "managements": {
+      "Ativa": "active",
+      "Definida": "defined (passive)"
+    },
+    "etfTexts": {
+      "ETF": "Equity index fund (ETF) traded on B3: each unit tracks a reference portfolio, so you don't need to buy the assets one by one.",
+      "ETF-RF": "Fixed income index fund (ETF) traded on B3: each unit tracks a bond index, such as Treasury bonds, without buying them one by one.",
+      "ETF-CRIPTO": "Crypto index fund (ETF) traded on B3: exposure to cryptocurrencies through the exchange, with no digital wallet or crypto broker needed.",
+      "ETF-FII": "Index fund (ETF) of real estate funds traded on B3: each unit tracks a portfolio of FIIs, without buying them one by one.",
+      "ANY": "Index fund (ETF) traded on B3: each unit tracks a reference index, so you don't need to buy the assets one by one."
+    },
+    "etfKinds": {
+      "ETF": "Equities",
+      "ETF-RF": "Fixed income",
+      "ETF-CRIPTO": "Crypto assets",
+      "ETF-FII": "Real estate funds"
+    },
+    "fiiTextBare": "Real estate investment fund traded on B3: units entitle holders to a share of the fund's properties or real estate securities and, usually, to monthly income."
+  },
+  "table": {
+    "ticker": "Ticker",
+    "name": "Name",
+    "type": "Type",
+    "price": "Price",
+    "change": "Change",
+    "turnover": "Traded today",
+    "marketCap": "Market cap",
+    "caption": "Assets sorted by {{column}}",
+    "chart": "Chart",
+    "chartAria": "View chart for {{ticker}} (opens in a new tab)",
+    "more": "Show more ({{count}} left)",
+    "empty": "No assets match this filter.",
+    "rank": "Rank"
+  },
+  "status": {
+    "updatedOn": "Updated on {{date}} at {{time}} (Brasília time)",
+    "staleOn": "Showing data from {{date}} at {{time}} (Brasília time). We could not refresh right now.",
+    "updated": "Updated at {{time}} (Brasília time)",
+    "delay": "Data delayed by up to 15 minutes",
+    "stale": "Showing data from {{time}} (Brasília time). We could not refresh right now."
+  },
+  "state": {
+    "loading": "Loading the market…",
+    "errorTitle": "We couldn't load the market",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "panelError": "This panel could not be shown. Pick another asset or reload the page."
+  },
+  "skip": "Skip to content"
+}

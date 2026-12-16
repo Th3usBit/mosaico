@@ -1,0 +1,21 @@
+{
+  "name": "mosaico-tests",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:backend": "cd ../backend && mvnw.cmd -q test",
+    "verify:live": "node scripts/verify-live.mjs",
+    "tour": "node scripts/tour.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
