@@ -173,7 +173,7 @@ test.describe('data integrity: the screen shows the real numbers', () => {
     const expected = [...m.assets].sort((a, b) => b.turnover - a.turnover).slice(0, 150);
     const rows = page.locator('tbody tr');
     await expect(rows).toHaveCount(expected.length);
-    const cells = await rows.evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent ?? '')));
+    const cells = await rows.evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => (td.querySelector('.code') ?? td).textContent ?? '')));
     for (const [i, a] of expected.entries()) {
       const c = cells[i].map(nb);
       expect(c[0], `row ${i} ticker`).toBe(a.ticker);
