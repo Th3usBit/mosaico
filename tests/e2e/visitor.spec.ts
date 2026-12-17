@@ -46,7 +46,7 @@ test('a aba mostra o ativo aberto e a variação dele', async ({ page }) => {
   await page.goto('/?asset=PETR4');
   await expect(page).toHaveTitle(/^PETR4 [+−]?\d+,\d{2}% · Mosaico$/);
   await page.locator('.detail .close').click();
-  await expect(page).toHaveTitle(/o mapa do mercado da B3/);
+  await expect(page).toHaveTitle(/o mapa da bolsa brasileira/);
 });
 
 for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
