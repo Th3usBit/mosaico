@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://th3usbit.github.io/mosaico/"><img src="docs/capa.jpg" width="100%" alt="Mosaico: o mercado da B3 de hoje, bloco a bloco. Tela real do site com o mapa das ações, FIIs, ETFs e BDRs."></a>
+<a href="https://th3usbit.github.io/mosaico/"><img src="docs/capa.jpg" width="100%" alt="Mosaico: a bolsa brasileira de hoje, bloco a bloco. Tela real do site com o mapa das ações, FIIs, ETFs e BDRs."></a>
 
-O mapa do mercado da B3: ações, FIIs, ETFs e BDRs numa tela só. O tamanho de cada bloco é quanto foi negociado, a cor é a variação do dia, e cada ativo tem um resumo de quem ele é. Atualizado sozinho durante o pregão, sem servidor, chave de API ou banco de dados.
+O mapa da bolsa brasileira (B3): ações, FIIs, ETFs e BDRs numa tela só. O tamanho de cada bloco é quanto foi negociado, a cor é a variação do dia, e cada ativo tem um resumo de quem ele é. Atualizado sozinho durante o pregão, sem servidor, chave de API ou banco de dados.
 
 <a href="https://th3usbit.github.io/mosaico/"><img src="docs/botao.svg" height="52" alt="Abrir o mosaico"></a>
 
