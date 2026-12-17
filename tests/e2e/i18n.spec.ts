@@ -37,7 +37,7 @@ test.describe('languages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { name: 'Resumen del día' })).toBeVisible();
     await expect(page.locator('.side .source')).toContainText('Cotizaciones de brapi, con hasta 15 min de retraso');
-    await expect(page).toHaveTitle(/mapa del mercado/);
+    await expect(page).toHaveTitle(/mapa de la bolsa brasileña/);
   });
 
   test('numbers follow the language (decimal separator)', async ({ page }) => {
